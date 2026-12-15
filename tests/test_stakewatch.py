@@ -1,0 +1,59 @@
+import io, os, sys, zipfile
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+import stakewatch as sw
+
+HEADER = "要素ID\t項目名\tコンテキストID\t相対年度\t連結・個別\t期間・時点\tユニットID\t単位\t値\n"
+ROWS = [
+    ("jplvh_cor:NameOfIssuer", "発行者の名称", "サンプル工業株式会社"),
+    ("jplvh_cor:SecurityCodeOfIssuer", "証券コード", "99990"),
+    ("jplvh_cor:HoldingRatioOfShareCertificatesEtc", "株券等保有割合", "0.0812"),
+    ("jplvh_cor:HoldingRatioOfShareCertificatesEtcPerLastReport", "直前の報告書に記載された株券等保有割合", "0.0655"),
+    ("jplvh_cor:PurposeOfHolding", "保有目的", "投資及び状況に応じて経営陣への助言、重要提案行為等を行うこと"),
+]
+
+
+def make_zip():
+    body = HEADER + "".join(f"{a}\t{b}\tFilingDateInstant\t当期\t\t時点\t\t\t{c}\n" for a, b, c in ROWS)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("XBRL_TO_CSV/jplvh.csv", body.encode("utf-16"))
+    return buf.getvalue()
+
+
+def test_pipeline_end_to_end():
+    x = sw.extract(sw.parse_csv_zip(make_zip()))
+    assert x["issuer"] == "サンプル工業株式会社"
+    meta = {"docID": "S100TEST", "docTypeCode": "350", "filerName": "Sample Capital", "submitDateTime": "2026-12-11 15:00"}
+    item = sw.summarize(meta, x)
+    assert item["code"] == "9999"
+    assert abs(item["ratio"] - 8.12) < 1e-9 and item["change"] == 1.57
+    assert item["activist_flag"] is True
+    md = sw.render([item], "week ending 2026-12-11")
+    assert "⚑" in md and "+1.57pt" in md and "Public Data License 1.0" in md
+
+
+def test_purpose_mapping():
+    assert sw.purpose_en("純投資") == "Pure investment"
+    assert sw.purpose_en("政策投資") .startswith("Strategic")
+    assert sw.purpose_en("その他") .startswith("Other")
+
+
+def test_quality_guard():
+    import pytest
+    with pytest.raises(sw.QualityError):
+        sw.quality_check(0, [])
+    with pytest.raises(sw.QualityError):
+        sw.quality_check(10, [{"ratio": 5.0, "issuer": "A"}])
+    sw.quality_check(1, [{"ratio": 5.0, "issuer": "A"}])
+
+
+def test_site_build(tmp_path):
+    import json
+    import sitegen
+    x = sw.extract(sw.parse_csv_zip(make_zip()))
+    item = sw.summarize({"docID": "S1", "docTypeCode": "350", "filerName": "F", "submitDateTime": "2026-12-11 15:00"}, x)
+    d = tmp_path / "data"; d.mkdir()
+    (d / "a.json").write_text(json.dumps([item, item], ensure_ascii=False))
+    assert sitegen.build(str(d), str(tmp_path / "docs")) == 1
+    assert "8.12%" in (tmp_path / "docs" / "company" / "9999.html").read_text()
+    assert "sitemap" in (tmp_path / "docs" / "robots.txt").read_text()

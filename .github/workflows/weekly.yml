@@ -1,0 +1,40 @@
+name: stakewatch
+on:
+  schedule:
+    - cron: "0 22 * * 5"     # 毎週土曜 7:00 JST: 無料の週報
+    - cron: "0 22 * * 0-4"   # 月〜金 7:00 JST: 有料読者向けの前日速報
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pytest && python -m pytest -q tests
+      - name: generate and send
+        run: |
+          if [ "$(date -u +%u)" = "5" ]; then export MODE=weekly; else export MODE=daily; fi
+          python src/stakewatch.py
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          SEND_STATUS: ${{ vars.SEND_STATUS || 'draft' }}   # 確認後に about_to_send へ（以後は完全自動）
+          PAID_ENABLED: ${{ vars.PAID_ENABLED || '0' }}
+      - name: save history
+        run: |
+          git config user.name stakewatch-bot && git config user.email bot@users.noreply.github.com
+          git add data && git commit -m "data: $(date -u +%F)" || true
+          git push
+      - name: build site
+        run: python src/sitegen.py data/filings docs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SIGNUP_URL: ${{ vars.SIGNUP_URL }}
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }
+      - uses: actions/deploy-pages@v4
