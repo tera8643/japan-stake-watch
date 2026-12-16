@@ -177,15 +177,22 @@ def quality_check(n_listed: int, items: list[dict], min_parse_rate: float = 0.7)
 
 
 def collect(end: dt.date, days: int, key: str) -> tuple[int, list[dict]]:
-    n, items = 0, []
+    n, items, debug = 0, [], []
     for d in range(days):
         day = (end - dt.timedelta(days=d)).isoformat()
         for meta in list_filings(day, key):
             n += 1
             try:
-                items.append(summarize(meta, extract(fetch_csv_rows(meta["docID"], key))))
+                rows = fetch_csv_rows(meta["docID"], key)
+                if len(debug) < 3:  # 抽出ロジック検証用: 要素IDと項目名の一覧（値は短く切る）
+                    debug.append({"docID": meta["docID"], "docDescription": meta.get("docDescription"),
+                                  "rows": [[r.get("要素ID"), r.get("項目名"), (r.get("値") or "")[:40]] for r in rows]})
+                items.append(summarize(meta, extract(rows)))
             except Exception as e:  # 1件の失敗で全体を止めない
                 print(f"skip {meta.get('docID')}: {e}", file=sys.stderr)
+    if debug:
+        os.makedirs("data/debug", exist_ok=True)
+        json.dump(debug, open(f"data/debug/{end.isoformat()}.json", "w"), ensure_ascii=False, indent=1)
     return n, items
 
 
@@ -193,7 +200,7 @@ def main() -> int:
     global EN_BY_CODE, EN_BY_EDINET
     EN_BY_CODE, EN_BY_EDINET = load_en_names()
     key = os.environ["EDINET_API_KEY"]
-    mode = os.environ.get("MODE", "weekly")  # weekly=無料版 / daily=有料速報
+    mode = os.environ.get("MODE") or "weekly"  # weekly=無料版 / daily=有料速報
     end = dt.date.fromisoformat(os.environ.get("END_DATE", (dt.date.today() - dt.timedelta(days=1 if mode == "daily" else 0)).isoformat()))
     n, items = collect(end, 1 if mode == "daily" else 7, key)
     os.makedirs("data/filings", exist_ok=True)
