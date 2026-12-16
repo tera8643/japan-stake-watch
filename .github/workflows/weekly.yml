@@ -34,7 +34,7 @@ jobs:
         run: python src/sitegen.py data/filings docs
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-          SIGNUP_URL: ${{ vars.SIGNUP_URL }}
+          SIGNUP_URL: ${{ vars.SIGNUP_URL || 'https://buttondown.com/japanstakewatch' }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: docs }
       - uses: actions/deploy-pages@v4
