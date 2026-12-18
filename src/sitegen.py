@@ -4,8 +4,8 @@ from __future__ import annotations
 import glob, html, json, os, sys
 from collections import defaultdict
 
-SITE = os.environ.get("SITE_URL", "https://example.github.io/stakewatch")
-SIGNUP = os.environ.get("SIGNUP_URL", "https://buttondown.com/japanstakewatch")
+SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
+SIGNUP = os.environ.get("SIGNUP_URL") or "https://buttondown.com/japanstakewatch"
 CSS = "body{font-family:system-ui,sans-serif;max-width:860px;margin:auto;padding:16px;line-height:1.6;color:#1d2433}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;font-size:14px}a.btn{background:#1f5eff;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none}"
 FOOT = ("<hr><p><small>Source: EDINET (Financial Services Agency of Japan), Public Data License 1.0. "
         "Translated and edited by Japan Stake Watch; not the original government data. Not investment advice.</small></p>")
@@ -34,7 +34,7 @@ def rows(items):
 
 def build(data_dir="data/filings", out="docs") -> int:
     by_co, seen = defaultdict(list), set()
-    for f in sorted(glob.glob(f"{data_dir}/*.json")):
+    for f in sorted(glob.glob(f"{data_dir}/*.json"), reverse=True):  # 新しいデータ（英語名など修正後）を優先
         for i in json.load(open(f)):
             if i["doc_id"] in seen or not i.get("code"):
                 continue

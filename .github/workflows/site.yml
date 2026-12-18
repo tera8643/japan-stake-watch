@@ -1,0 +1,27 @@
+name: site-only
+# コード変更時にサイトだけ作り直す（EDINET取得もメール送信もしない）
+on:
+  push:
+    branches: [main]
+    paths: ["src/sitegen.py", ".github/workflows/site.yml"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: stakewatch
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python src/sitegen.py data/filings docs
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }
+      - uses: actions/deploy-pages@v4
