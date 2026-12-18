@@ -33,7 +33,7 @@ jobs:
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-          SEND_STATUS: ${{ vars.SEND_STATUS || 'draft' }}   # 確認後に about_to_send へ（以後は完全自動）
+          SEND_STATUS: ${{ vars.SEND_STATUS || 'about_to_send' }}   # 完全自動送信（オーナー指示 2026-12-18）。止めるときは変数 SEND_STATUS=draft
           PAID_ENABLED: ${{ vars.PAID_ENABLED || '0' }}
       - name: save history
         if: always()
