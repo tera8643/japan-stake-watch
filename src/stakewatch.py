@@ -205,7 +205,7 @@ def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | N
               "Translated, summarized and edited by Japan Stake Watch; this is not the original government data. "
               "Names are shown in English where an official English name is available. Every reader receives the same content; "
               "nothing here is investment advice or a recommendation. Check the original filing before making decisions. "
-              f"Spotted an error? Just reply to this email. [Methodology & disclaimer]({SITE}/about.html#disclaimer)*"]
+              f"Spotted an error? Just reply to this email. [Methodology & disclaimer]({SITE}/about.html#disclaimer) · [Terms]({SITE}/terms.html) · [Privacy]({SITE}/privacy.html)*"]
     return "\n".join(lines)
 
 

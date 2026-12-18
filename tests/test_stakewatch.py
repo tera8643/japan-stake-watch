@@ -114,4 +114,8 @@ def test_site_uses_codelist_english_names_and_layout(tmp_path):
     assert "PR TIMES Corporation" in page and "株式会社PR TIMES" in page  # 英語名＋日本語名を併記
     assert "ABC Capital" in page  # 全角を正規化
     assert "embed-subscribe" in page and "Not investment advice" in page
+    assert "privacy.html" in page and "terms.html" in page
+    assert "Not investment advice" in (out / "terms.html").read_text() or "not provide investment" in (out / "terms.html").read_text()
+    assert "Buttondown" in (out / "privacy.html").read_text()
+    assert "privacy.html" in (out / "check" / "index.html").read_text()
     assert (out / "about.html").exists() and (out / "companies.html").exists() and (out / "weeks.html").exists()

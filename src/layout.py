@@ -54,7 +54,7 @@ td.src{white-space:nowrap}td.date{white-space:nowrap;color:var(--muted);font-var
 .legend{font-size:13px;color:var(--muted);margin:6px 2px 0}
 .box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--soft);margin:22px 0}
 .subscribe{background:var(--brand);color:#fff;border:0}.subscribe h3{margin:0 0 4px;color:#fff;font:600 20px/1.3 Georgia,serif}
-.subscribe p{margin:0 0 12px;color:#cfd9e6}.subscribe .fine{font-size:12.5px;color:#a9b8cc;margin:8px 0 0}
+.subscribe p{margin:0 0 12px;color:#cfd9e6}.subscribe .fine{font-size:12.5px;color:#a9b8cc;margin:8px 0 0}.subscribe .fine a{color:#dbe4f0;text-decoration:underline}
 form.sub{display:flex;gap:8px;flex-wrap:wrap;max-width:520px}
 form.sub input[type=email]{flex:1 1 220px;padding:11px 12px;border-radius:8px;border:1px solid #c6cfdb;font-size:15px}
 form.sub button{padding:11px 18px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
@@ -100,7 +100,8 @@ def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | N
             "<input type='email' name='email' placeholder='you@firm.com' required aria-label='Email address'>"
             f"{hidden}<input type='hidden' name='utm_source' value='site'><input type='hidden' name='utm_medium' value='{html.escape(medium)}'>"
             "<button type='submit'>Subscribe free</button></form>"
-            "<p class='fine'>Free. No spam, unsubscribe in one click. Facts from public filings only, not investment advice.</p></div>")
+            "<p class='fine'>Free. No spam, unsubscribe in one click. Facts from public filings only, not investment advice. "
+            f"By subscribing you agree to our <a href='{site}/terms.html'>Terms</a> and <a href='{site}/privacy.html'>Privacy Policy</a>.</p></div>")
 
 
 def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]] | None = None,
@@ -136,5 +137,6 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"<div><h4>Browse</h4><ul><li><a href='{site}/'>Latest filings</a></li><li><a href='{site}/weeks.html'>Weekly archive</a></li>"
         f"<li><a href='{site}/proposals.html'>Proposals to management</a></li><li><a href='{site}/companies.html'>All companies</a></li></ul></div>"
         f"<div><h4>About</h4><ul><li><a href='{site}/about.html'>About &amp; methodology</a></li><li><a href='{site}/about.html#disclaimer'>Disclaimer</a></li>"
+        f"<li><a href='{site}/terms.html'>Terms of Use</a></li><li><a href='{site}/privacy.html'>Privacy Policy</a></li>"
         f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li></ul></div>"
         "</div></footer></body></html>")
