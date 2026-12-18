@@ -87,7 +87,7 @@ def extract(rows: list[dict]) -> dict:
 
 # --- 英語化（定型） ---
 PURPOSE_MAP = [
-    (r"重要提案行為", "Purpose includes making important proposals to management (activist intent)"),
+    (r"重要提案行為", "May make proposals to management"),
     (r"経営参加|経営への関与", "Management participation"),
     (r"政策投資|取引関係", "Strategic / business-relationship holding"),
     (r"純投資", "Pure investment"),
@@ -163,23 +163,31 @@ def summarize(meta: dict, x: dict) -> dict:
     }
 
 
-def render(items: list[dict], week_label: str) -> str:
-    items = sorted(items, key=lambda i: (not i["activist_flag"], -(abs(i["change"] or 0))))
-    lines = [f"# Japan Stake Watch — {week_label}", "",
-             "*New 5%+ shareholding filings (large shareholding reports) in Japan, in plain English. Facts only, not investment advice.*", ""]
-    act = [i for i in items if i["activist_flag"]]
-    lines += [f"**This week:** {len(items)} filings, {len(act)} citing important proposals to management.", ""]
-    lines += ["| Company (code) | Filer | Stake now | Change | Stated purpose |", "|---|---|---|---|---|"]
+def _table(items: list[dict]) -> list[str]:
+    out = ["| Company (code) | Filer | Stake | Change | Purpose |", "|---|---|---|---|---|"]
     for i in items:
-        s = f"{i['ratio']:.2f}%" if i["ratio"] is not None else "n/a"
-        c = (f"{i['change']:+.2f}pt" if i["change"] is not None else "new")
+        st = f"{i['ratio']:.2f}%" if i["ratio"] is not None else "n/a"
+        c = f"{i['change']:+.2f}pt" if i["change"] is not None else "new"
         flag = " ⚑" if i["activist_flag"] else ""
         amend = " (amended)" if i["is_amendment"] else ""
-        lines.append(f"| {i['issuer']} ({i['code']}){flag} | {i['filer']}{amend} | {s} | {c} | {i['purpose']} |")
-    lines += ["", "⚑ = filing states an intent to make important proposals (e.g., activist engagement).", "",
-              "---", "Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
+        out.append(f"| {i['issuer']} ({i['code']}){flag} | {i['filer']}{amend} | {st} | {c} | {i['purpose']} |")
+    return out
+
+
+def render(items: list[dict], week_label: str, top_n: int = 25) -> str:
+    """メールは読み切れる長さに絞る: ⚑の全件＋変動の大きい上位top_n件。"""
+    act = [i for i in items if i["activist_flag"]]
+    rest = sorted((i for i in items if not i["activist_flag"]), key=lambda i: -(abs(i["change"]) if i["change"] is not None else 100))
+    lines = ["*New 5%+ shareholding filings in Japan, in plain English. Facts only, not investment advice.*", "",
+             f"**This week:** {len(items)} filings. {len(act)} state that the filer may make proposals to management (⚑).", ""]
+    if act:
+        lines += ["## ⚑ Filers that may make proposals to management", ""] + _table(act) + [""]
+    if rest:
+        lines += [f"## Biggest moves (top {min(top_n, len(rest))} of {len(rest)})", "",
+                  "\"new\" = first report (crossed 5%).", ""] + _table(rest[:top_n]) + [""]
+    lines += ["---", "Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
               "Translated, summarized and edited by Japan Stake Watch; this is not the original government data. "
-              "Company and filer names are shown as filed. Check the original filing before making decisions."]
+              "Names are shown in English where an official English name is available. Check the original filing before making decisions."]
     return "\n".join(lines)
 
 

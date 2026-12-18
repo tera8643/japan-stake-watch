@@ -29,7 +29,7 @@ def test_pipeline_end_to_end():
     assert abs(item["ratio"] - 8.12) < 1e-9 and item["change"] == 1.57
     assert item["activist_flag"] is True
     md = sw.render([item], "week ending 2026-12-11")
-    assert "⚑" in md and "+1.57pt" in md and "Public Data License 1.0" in md
+    assert "⚑" in md and "+1.57pt" in md and "Public Data License 1.0" in md and "may make proposals" in md
 
 
 def test_purpose_mapping():
