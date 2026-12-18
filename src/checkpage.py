@@ -18,7 +18,7 @@ def _form(site_user: str, where: str) -> str:
             f"<input type='hidden' name='utm_campaign' value='{CAMPAIGN}'>"
             "<button type='submit'>Notify me at launch</button></form>"
             "<p class='small muted' style='margin:8px 0 0'>No payment is taken now. You'll get one email when reports launch, plus the free Japan Stake Watch weekly digest "
-            "(unsubscribe any time).</p></div>")
+            "(unsubscribe any time). See our <a href='../terms.html'>Terms</a> and <a href='../privacy.html'>Privacy Policy</a>.</p></div>")
 
 
 def build(out: str, site: str, css: str, verify_meta: str, site_user: str = "japanstakewatch") -> str:

@@ -215,6 +215,13 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
           ABOUT + layout.subscribe_box(SITE, "about"), crumbs=[(None, "About & methodology")], h1="About & methodology")
     urls.append((f"{SITE}/about.html", None))
 
+    import legal
+    write("privacy.html", "Privacy Policy", "How Japan Stake Watch collects and uses email addresses and other personal data.",
+          legal.PRIVACY, crumbs=[(None, "Privacy Policy")])
+    write("terms.html", "Terms of Use", "Terms of use for the Japan Stake Watch website and email digest. Factual information only, not investment advice.",
+          legal.TERMS, crumbs=[(None, "Terms of Use")])
+    urls += [(f"{SITE}/privacy.html", None), (f"{SITE}/terms.html", None)]
+
     latest_wk = max(weeks) if weeks else None
     latest = sorted(all_items, key=lambda i: i["submitted"], reverse=True)[:50]
     fl_links = "".join(f"<li><a href='{SITE}/filer/{sl}.html'>{html.escape(v[0]['filer'])}</a> <span class='muted'>· {len(v)}</span></li>"
