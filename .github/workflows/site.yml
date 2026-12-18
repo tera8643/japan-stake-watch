@@ -3,7 +3,7 @@ name: site-only
 on:
   push:
     branches: [main]
-    paths: ["src/sitegen.py", "src/checkpage.py", ".github/workflows/site.yml"]
+    paths: ["src/sitegen.py", "src/checkpage.py", "src/layout.py", ".github/workflows/site.yml"]
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -21,6 +21,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: fetch EDINET code list (English company names for older data too)
+        run: |
+          mkdir -p codelist
+          curl -sfL "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip" -o /tmp/codes.zip \
+            && unzip -o -j /tmp/codes.zip -d codelist || echo "code list unavailable; Japanese names will be used"
       - run: python src/sitegen.py data/filings docs
       - uses: actions/upload-pages-artifact@v3
         with: { path: docs }
