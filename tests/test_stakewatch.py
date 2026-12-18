@@ -70,3 +70,27 @@ def test_joint_holders_take_total_and_negative_proposal():
     assert item["activist_flag"] is False
     assert item["filer"] == "YMC CO., LTD."
     assert item["issuer"] == "株式会社GA technologies"
+
+
+def test_site_seo_pages(tmp_path):
+    import json, sys
+    sys.path.insert(0, "src")
+    import sitegen
+    d = tmp_path / "data"; d.mkdir()
+    items = [
+        {"doc_id": "A1", "submitted": "2026-12-15 10:00", "filer": "Oasis Management Company Ltd.", "issuer": "Example Corp",
+         "code": "1234", "ratio": 10.5, "ratio_prev": 9.0, "change": 1.5, "purpose": "May make proposals to management",
+         "activist_flag": True, "is_amendment": False, "url": "https://example.invalid/A1"},
+        {"doc_id": "A2", "submitted": "2026-12-16 10:00", "filer": "山田　太郎", "issuer": "Example Corp",
+         "code": "1234", "ratio": 5.2, "ratio_prev": None, "change": None, "purpose": "Pure investment",
+         "activist_flag": False, "is_amendment": False, "url": "https://example.invalid/A2"},
+    ]
+    (d / "2026-12-19-weekly.json").write_text(json.dumps(items, ensure_ascii=False))
+    out = tmp_path / "docs"
+    assert sitegen.build(str(d), str(out)) == 1
+    assert (out / "filer" / "oasis-management-company-ltd.html").exists()
+    assert len(list((out / "filer").iterdir())) == 1  # 日本語名はページを作らない
+    assert "Oasis" in (out / "proposals.html").read_text()
+    assert "2 filings from 2 filers" in (out / "company" / "1234.html").read_text()
+    assert "<lastmod>2026-12-19</lastmod>" in (out / "sitemap.xml").read_text()
+    assert (out / "week" / "2026-12-19.html").exists()
