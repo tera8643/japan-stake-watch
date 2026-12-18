@@ -163,31 +163,49 @@ def summarize(meta: dict, x: dict) -> dict:
     }
 
 
-def _table(items: list[dict]) -> list[str]:
-    out = ["| Company (code) | Filer | Stake | Change | Purpose |", "|---|---|---|---|---|"]
+SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
+ACTIVIST_LONG = "Purpose includes making important proposals to management (activist intent)"
+
+
+def _table(items: list[dict], with_purpose: bool = True) -> list[str]:
+    """スマホのメールでも読めるよう列は最小限。社名は英語サイトの会社ページへリンク（検索流入とは別に回遊を作る）。"""
+    head = "| Company | Filer | Stake | Change |" + (" Purpose |" if with_purpose else "")
+    out = [head, "|---|---|--:|--:|" + ("---|" if with_purpose else "")]
     for i in items:
         st = f"{i['ratio']:.2f}%" if i["ratio"] is not None else "n/a"
-        c = f"{i['change']:+.2f}pt" if i["change"] is not None else "new"
-        flag = " ⚑" if i["activist_flag"] else ""
+        c = f"{i['change']:+.2f}pt" if i["change"] is not None else "**new**"
         amend = " (amended)" if i["is_amendment"] else ""
-        out.append(f"| {i['issuer']} ({i['code']}){flag} | {i['filer']}{amend} | {st} | {c} | {i['purpose']} |")
+        co = f"[{i['issuer']}]({SITE}/company/{i['code']}.html) {i['code']}" if i.get("code") else i["issuer"]
+        purpose = "Proposals to management ⚑" if i["purpose"] == ACTIVIST_LONG else i["purpose"]
+        out.append(f"| {co} | {i['filer']}{amend} | {st} | {c} |" + (f" {purpose} |" if with_purpose else ""))
     return out
 
 
-def render(items: list[dict], week_label: str, top_n: int = 25) -> str:
+def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | None = None) -> str:
     """メールは読み切れる長さに絞る: ⚑の全件＋変動の大きい上位top_n件。"""
     act = [i for i in items if i["activist_flag"]]
     rest = sorted((i for i in items if not i["activist_flag"]), key=lambda i: -(abs(i["change"]) if i["change"] is not None else 100))
-    lines = ["*New 5%+ shareholding filings in Japan, in plain English. Facts only, not investment advice.*", "",
-             f"**This week:** {len(items)} filings. {len(act)} state that the filer may make proposals to management (⚑).", ""]
+    n_new = sum(1 for i in items if i["change"] is None)
+    n_up = sum(1 for i in items if (i["change"] or 0) > 0)
+    n_down = sum(1 for i in items if (i["change"] or 0) < 0)
+    lines = ["*Japan's large shareholding reports (the 5% rule), summarised in plain English. Facts from public filings only, not investment advice.*", "",
+             f"## At a glance: {week_label}", "",
+             f"- **{len(items)}** filings",
+             f"- **{n_new}** new 5%+ positions, **{n_up}** increases, **{n_down}** decreases",
+             f"- **{len(act)}** filers state that they may make proposals to management (⚑)", "",
+             f"[Full list on the web →]({web_url or SITE}) · [All companies]({SITE}/companies.html) · [How we compile this]({SITE}/about.html)", ""]
     if act:
-        lines += ["## ⚑ Filers that may make proposals to management", ""] + _table(act) + [""]
+        lines += ["## ⚑ Filers that may make proposals to management", "",
+                  "Includes activist investors, but also parent companies and tender offer bidders.", ""] + _table(act, with_purpose=False) + [""]
     if rest:
         lines += [f"## Biggest moves (top {min(top_n, len(rest))} of {len(rest)})", "",
-                  "\"new\" = first report (crossed 5%).", ""] + _table(rest[:top_n]) + [""]
-    lines += ["---", "Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
+                  "Change = points vs. the filer's previous report. **new** = first report (crossed 5%).", ""] + _table(rest[:top_n]) + [""]
+    lines += ["---", "",
+              "*Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
               "Translated, summarized and edited by Japan Stake Watch; this is not the original government data. "
-              "Names are shown in English where an official English name is available. Check the original filing before making decisions."]
+              "Names are shown in English where an official English name is available. Every reader receives the same content; "
+              "nothing here is investment advice or a recommendation. Check the original filing before making decisions. "
+              f"Spotted an error? Just reply to this email. [Methodology & disclaimer]({SITE}/about.html#disclaimer)*"]
     return "\n".join(lines)
 
 
@@ -249,7 +267,8 @@ def main() -> int:
         print("no filings (holiday?)"); return 0
     quality_check(n, items)
     label = f"week ending {end.isoformat()}" if mode == "weekly" else f"daily alert {end.isoformat()}"
-    md = render(items, label)
+    web = f"{SITE}/week/{end.isoformat()}.html" if mode == "weekly" else SITE
+    md = render(items, label, web_url=web)
     tok = os.environ.get("BUTTONDOWN_API_KEY")
     if tok:
         post_buttondown(f"Japan Stake Watch — {label}", md, tok, os.environ.get("SEND_STATUS", "draft"),

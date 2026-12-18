@@ -94,3 +94,24 @@ def test_site_seo_pages(tmp_path):
     assert "2 filings from 2 filers" in (out / "company" / "1234.html").read_text()
     assert "<lastmod>2026-12-19</lastmod>" in (out / "sitemap.xml").read_text()
     assert (out / "week" / "2026-12-19.html").exists()
+
+
+def test_site_uses_codelist_english_names_and_layout(tmp_path):
+    import json, sys
+    sys.path.insert(0, "src")
+    import sitegen
+    d = tmp_path / "data"; d.mkdir()
+    item = {"doc_id": "B1", "submitted": "2026-12-16 10:00", "filer": "ＡＢＣ　Ｃａｐｉｔａｌ", "issuer": "株式会社ＰＲ　ＴＩＭＥＳ",
+            "code": "3922", "ratio": 6.1, "ratio_prev": 5.0, "change": 1.1, "purpose": "Pure investment",
+            "activist_flag": False, "is_amendment": False, "url": "https://example.invalid/B1"}
+    (d / "2026-12-19-weekly.json").write_text(json.dumps([item], ensure_ascii=False))
+    cl = tmp_path / "codes.csv"
+    cl.write_bytes(("ダウンロード実行日,2026年12月18日\n"
+                    "ＥＤＩＮＥＴコード,提出者名（英字）,証券コード\nE30000,PR TIMES Corporation,39220\n").encode("cp932"))
+    out = tmp_path / "docs"
+    sitegen.build(str(d), str(out), str(cl))
+    page = (out / "company" / "3922.html").read_text()
+    assert "PR TIMES Corporation" in page and "株式会社PR TIMES" in page  # 英語名＋日本語名を併記
+    assert "ABC Capital" in page  # 全角を正規化
+    assert "embed-subscribe" in page and "Not investment advice" in page
+    assert (out / "about.html").exists() and (out / "companies.html").exists() and (out / "weeks.html").exists()
