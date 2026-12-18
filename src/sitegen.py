@@ -7,7 +7,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout
-from stakewatch import load_en_names, nfkc
+from stakewatch import load_en_names, nfkc, check_item
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
 SIGNUP = os.environ.get("SIGNUP_URL") or "https://buttondown.com/japanstakewatch"
@@ -128,6 +128,8 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         for i in json.load(open(f)):
             if i["doc_id"] in seen or not i.get("code"):
                 continue
+            if check_item(i):  # 配信と同じ基準: 検証を通らない報告は載せない
+                seen.add(i["doc_id"]); continue
             seen.add(i["doc_id"]); i = _localise(i, en_by_code); by_co[i["code"]].append(i)
             if stem.endswith("-weekly"):
                 weeks.setdefault(stem[:10], []).append(i)
@@ -271,7 +273,7 @@ It is written for investors, analysts and journalists outside Japan who follow o
 <li><b>English names.</b> Company and filer names use the official English names registered on EDINET where available. Otherwise the name is shown as filed, in Japanese.</li>
 <li><b>Purpose.</b> The stated purpose of holding is mapped to a short English category (for example “Pure investment” or “Strategic / business-relationship holding”) by fixed rules, not by a language model. Anything that does not match a rule is labelled “Other (see original filing)”.</li>
 <li><b>⚑ Proposals.</b> A filing is flagged when the stated purpose mentions important proposals (重要提案行為) or the dedicated field is filled in. This category includes activist investors, but also parent companies and tender offer bidders. It describes what the filer disclosed and is not a judgement about the filer.</li>
-<li><b>Quality checks.</b> If the API returns no filings, or fewer than 70% of filings can be read, the weekly email is not sent.</li>
+<li><b>Quality checks.</b> Each filing is checked automatically before publishing. Filings whose values look inconsistent (for example, a stake outside 0–100%, or both the current and previous stake below 5%) are held back until verified. If the API returns no filings, fewer than 70% of filings pass the checks, or more than 25% are held back, the weekly email is not sent.</li>
 </ol>
 
 <h2 id='limits'>Limitations</h2>

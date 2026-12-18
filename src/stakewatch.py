@@ -174,6 +174,10 @@ def _table(items: list[dict], with_purpose: bool = True) -> list[str]:
     for i in items:
         st = f"{i['ratio']:.2f}%" if i["ratio"] is not None else "n/a"
         c = f"{i['change']:+.2f}pt" if i["change"] is not None else "**new**"
+        if i["ratio"] == 0 and i["change"] is not None:
+            c += " (exited)"
+        elif i["ratio"] is not None and i["ratio"] < 5 and (i["ratio_prev"] or 0) >= 5:
+            c += " (fell below 5%)"
         amend = " (amended)" if i["is_amendment"] else ""
         co = f"[{i['issuer']}]({SITE}/company/{i['code']}.html) {i['code']}" if i.get("code") else i["issuer"]
         purpose = "Proposals to management ⚑" if i["purpose"] == ACTIVIST_LONG else i["purpose"]
@@ -183,6 +187,8 @@ def _table(items: list[dict], with_purpose: bool = True) -> list[str]:
 
 def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | None = None) -> str:
     """メールは読み切れる長さに絞る: ⚑の全件＋変動の大きい上位top_n件。"""
+    held = sum(1 for i in items if i.get("check"))
+    items = [i for i in items if not i.get("check")]
     act = [i for i in items if i["activist_flag"]]
     rest = sorted((i for i in items if not i["activist_flag"]), key=lambda i: -(abs(i["change"]) if i["change"] is not None else 100))
     n_new = sum(1 for i in items if i["change"] is None)
@@ -192,7 +198,10 @@ def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | N
              f"## At a glance: {week_label}", "",
              f"- **{len(items)}** filings",
              f"- **{n_new}** new 5%+ positions, **{n_up}** increases, **{n_down}** decreases",
-             f"- **{len(act)}** filers state that they may make proposals to management (⚑)", "",
+             f"- **{len(act)}** filers state that they may make proposals to management (⚑)"]
+    if held:
+        lines.append(f"- {held} filing{'s' if held != 1 else ''} held back for verification (not shown)")
+    lines += ["",
              f"[Full list on the web →]({web_url or SITE}) · [All companies]({SITE}/companies.html) · [How we compile this]({SITE}/about.html)", ""]
     if act:
         lines += ["## ⚑ Filers that may make proposals to management", "",
@@ -220,20 +229,65 @@ def post_buttondown(subject: str, body: str, token: str, status: str = "draft",
     urllib.request.urlopen(req, timeout=60).read()
 
 
+def check_item(i: dict) -> str | None:
+    """配信前の個別チェック。理由を返した報告はメール・サイトに載せず、原データを保存して後で検証する。"""
+    r, p = i.get("ratio"), i.get("ratio_prev")
+    if r is None:
+        return "no ratio"
+    if not (0 <= r <= 100) or (p is not None and not (0 <= p <= 100)):
+        return "ratio out of range"
+    if not i.get("issuer") or not re.fullmatch(r"[0-9A-Z]{4}", i.get("code") or ""):
+        return "missing issuer or code"
+    if r < 5 and (p is None or p < 5):
+        return "both below 5%"  # 通常は5%以上か、5%未満に下がった報告のみ。共同保有の合計を取り違えた可能性
+    return None
+
+
+def _bd_get(path: str, token: str) -> dict:
+    req = urllib.request.Request(f"https://api.buttondown.com/v1/{path}", headers={"Authorization": f"Token {token}"})
+    return json.loads(urllib.request.urlopen(req, timeout=60).read())
+
+
+def record_metrics(token: str, today: str, path: str = "data/metrics.csv") -> None:
+    """週1回、登録者数と直近に送ったメールの反応を記録する（人数・件数だけ。個人情報は保存しない）。
+    失敗しても配信は止めない。"""
+    try:
+        subs = _bd_get("subscribers?type=regular", token).get("count")
+        emails = [e for e in _bd_get("emails", token).get("results", []) if e.get("status") == "sent"]
+        last = max(emails, key=lambda e: e.get("publish_date") or "", default=None)
+        a = _bd_get(f"emails/{last['id']}/analytics", token) if last else {}
+        row = [today, subs, (last or {}).get("publish_date", "")[:10], a.get("recipients"), a.get("deliveries"),
+               a.get("opens"), a.get("clicks"), a.get("unsubscriptions"), a.get("subscriptions")]
+    except Exception as e:  # noqa: BLE001
+        print(f"metrics skipped: {e}", file=sys.stderr)
+        return
+    new = not os.path.exists(path)
+    with open(path, "a") as f:
+        if new:
+            f.write("date,subscribers,last_email_date,recipients,deliveries,opens,clicks,unsubscriptions,new_subscriptions\n")
+        f.write(",".join("" if v is None else str(v) for v in row) + "\n")
+
+
 class QualityError(RuntimeError):
     """品質基準を満たさないときに送信を止める（GitHubがオーナーに失敗メールを自動送信）。"""
 
 
-def quality_check(n_listed: int, items: list[dict], min_parse_rate: float = 0.7) -> None:
+def quality_check(n_listed: int, items: list[dict], min_parse_rate: float = 0.7, max_held: float = 0.25) -> None:
+    """どれか1つでも満たさなければ送信しない（実行が失敗扱いになり、GitHubがオーナーにメールで知らせる）。"""
     if n_listed == 0:
         raise QualityError("対象期間の提出が0件（API障害の可能性）")
-    ok = [i for i in items if i["ratio"] is not None and i["issuer"]]
+    ok = [i for i in items if not i.get("check")]
     if len(ok) / n_listed < min_parse_rate:
-        raise QualityError(f"抽出成功率が低い: {len(ok)}/{n_listed}")
+        raise QualityError(f"検証を通った報告が少ない: {len(ok)}/{n_listed}")
+    if any(i.get("check") == "ratio out of range" for i in items):
+        raise QualityError("0〜100%の範囲外の保有割合がある（抽出の不具合）")
+    held = sum(1 for i in items if i.get("check"))
+    if items and held / len(items) > max_held:
+        raise QualityError(f"保留にした報告が多すぎる: {held}/{len(items)}")
 
 
 def collect(end: dt.date, days: int, key: str) -> tuple[int, list[dict]]:
-    n, items, debug = 0, [], []
+    n, items, debug, anomalies = 0, [], [], []
     for d in range(days):
         day = (end - dt.timedelta(days=d)).isoformat()
         for meta in list_filings(day, key):
@@ -243,12 +297,21 @@ def collect(end: dt.date, days: int, key: str) -> tuple[int, list[dict]]:
                 if len(debug) < 3:  # 抽出ロジック検証用: 要素IDと項目名の一覧（値は短く切る）
                     debug.append({"docID": meta["docID"], "docDescription": meta.get("docDescription"),
                                   "rows": [[r.get("要素ID"), r.get("項目名"), (r.get("値") or "")[:40]] for r in rows]})
-                items.append(summarize(meta, extract(rows)))
+                it = summarize(meta, extract(rows))
+                it["check"] = check_item(it)
+                items.append(it)
+                if it["check"] and len(anomalies) < 40:  # 原因調査用（値は短く切る）
+                    anomalies.append({"docID": meta["docID"], "check": it["check"],
+                                      "rows": [[r.get("要素ID"), r.get("項目名"), r.get("コンテキストID"), (r.get("値") or "")[:40]]
+                                               for r in rows if re.search(r"Ratio|割合|Name|氏名|名称", (r.get("要素ID") or "") + (r.get("項目名") or ""))]})
             except Exception as e:  # 1件の失敗で全体を止めない
                 print(f"skip {meta.get('docID')}: {e}", file=sys.stderr)
     if debug:
         os.makedirs("data/debug", exist_ok=True)
         json.dump(debug, open(f"data/debug/{end.isoformat()}.json", "w"), ensure_ascii=False, indent=1)
+    if anomalies:
+        os.makedirs("data/debug", exist_ok=True)
+        json.dump(anomalies, open(f"data/debug/{end.isoformat()}-held.json", "w"), ensure_ascii=False, indent=1)
     return n, items
 
 
@@ -265,6 +328,8 @@ def main() -> int:
         print("paid tier not enabled; data saved only"); return 0
     if mode == "daily" and n == 0:
         print("no filings (holiday?)"); return 0
+    if mode == "weekly" and os.environ.get("BUTTONDOWN_API_KEY"):
+        record_metrics(os.environ["BUTTONDOWN_API_KEY"], dt.date.today().isoformat())
     quality_check(n, items)
     label = f"week ending {end.isoformat()}" if mode == "weekly" else f"daily alert {end.isoformat()}"
     web = f"{SITE}/week/{end.isoformat()}.html" if mode == "weekly" else SITE

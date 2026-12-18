@@ -119,3 +119,45 @@ def test_site_uses_codelist_english_names_and_layout(tmp_path):
     assert "Buttondown" in (out / "privacy.html").read_text()
     assert "privacy.html" in (out / "check" / "index.html").read_text()
     assert (out / "about.html").exists() and (out / "companies.html").exists() and (out / "weeks.html").exists()
+
+
+def _it(**kw):
+    base = {"doc_id": "X", "submitted": "2026-12-15 10:00", "filer": "Fund A", "issuer": "Example Corp", "code": "1234",
+            "ratio": 6.0, "ratio_prev": 5.0, "change": 1.0, "purpose": "Pure investment", "activist_flag": False,
+            "is_amendment": False, "url": "https://example.invalid/X"}
+    base.update(kw)
+    return base
+
+
+def test_check_item_rules():
+    import stakewatch as sw
+    assert sw.check_item(_it()) is None
+    assert sw.check_item(_it(ratio=0.0, ratio_prev=12.0, change=-12.0)) is None  # 全部売却は正常
+    assert sw.check_item(_it(ratio=4.2, ratio_prev=6.0, change=-1.8)) is None    # 5%割れは正常
+    assert sw.check_item(_it(ratio=0.04, ratio_prev=0.03)) == "both below 5%"
+    assert sw.check_item(_it(ratio=2.3, ratio_prev=None, change=None)) == "both below 5%"
+    assert sw.check_item(_it(ratio=120.0)) == "ratio out of range"
+    assert sw.check_item(_it(code="")) == "missing issuer or code"
+
+
+def test_held_items_not_sent_and_quality_gate():
+    import pytest, stakewatch as sw
+    good = [_it(doc_id=f"G{n}") for n in range(8)]
+    bad = [_it(doc_id="B1", ratio=0.04, ratio_prev=0.03)]
+    for i in good + bad:
+        i["check"] = sw.check_item(i)
+    md = sw.render(good + bad, "week ending 2026-12-19")
+    assert "1 filing held back" in md and "0.04%" not in md
+    sw.quality_check(9, good + bad)  # 1/9は許容
+    worse = good[:2] + [dict(b, doc_id=f"B{n}") for n, b in enumerate(bad * 3)]
+    with pytest.raises(sw.QualityError):
+        sw.quality_check(5, worse)
+    with pytest.raises(sw.QualityError):
+        sw.quality_check(9, good + [dict(_it(ratio=150.0), check="ratio out of range")])
+
+
+def test_exit_wording():
+    import stakewatch as sw
+    md = sw.render([dict(_it(ratio=0.0, ratio_prev=12.0, change=-12.0), check=None),
+                    dict(_it(doc_id="Y", ratio=4.2, ratio_prev=6.0, change=-1.8), check=None)], "w")
+    assert "(exited)" in md and "(fell below 5%)" in md
