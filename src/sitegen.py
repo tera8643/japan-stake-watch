@@ -14,6 +14,7 @@ FOOT = ("<hr><p><small>Source: EDINET (Financial Services Agency of Japan), Publ
 def page(title: str, desc: str, body: str) -> str:
     t = html.escape(title)
     return (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<meta name='google-site-verification' content='N9mMq-gy4V20LB2NUa3iu9hLFDw58RwpY83ELVfB4Us'>"
             f"<title>{t}</title><meta name='description' content='{html.escape(desc)}'><style>{CSS}</style></head><body>"
             f"<p><a href='{SITE}/'>Japan Stake Watch</a></p><h1>{t}</h1>{body}"
             f"<p><a class='btn' href='{SIGNUP}'>Get the free weekly digest</a></p>{FOOT}</body></html>")
