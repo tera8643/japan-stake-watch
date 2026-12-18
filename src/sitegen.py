@@ -8,7 +8,8 @@ SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-wat
 SIGNUP = os.environ.get("SIGNUP_URL") or "https://buttondown.com/japanstakewatch"
 CSS = "body{font-family:system-ui,sans-serif;max-width:860px;margin:auto;padding:16px;line-height:1.6;color:#1d2433}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;font-size:14px}a.btn{background:#1f5eff;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none}"
 FOOT = ("<hr><p><small>Source: EDINET (Financial Services Agency of Japan), Public Data License 1.0. "
-        "Translated and edited by Japan Stake Watch; not the original government data. Not investment advice.</small></p>")
+        "Translated and edited by Japan Stake Watch; not the original government data. Not investment advice. "
+        f"<a href='{SITE}/check/'>Checking a Japanese company? Free guide →</a></small></p>")
 
 
 def page(title: str, desc: str, body: str) -> str:
@@ -154,6 +155,8 @@ def build(data_dir="data/filings", out="docs") -> int:
          "<h2>Latest filings</h2>" + rows(latest, with_company=True)
          + f"<h2>Weekly archive</h2><ul>{wk_links}</ul><h2>Most active filers</h2><ul>{fl_links}</ul><h2>Companies</h2><ul>{links}</ul>"))
     urls.insert(0, (f"{SITE}/", newest))
+    import checkpage  # 需要テスト: 英語チェックレポートの事前登録ページ
+    urls.append((checkpage.build(out, SITE, CSS, "<meta name='google-site-verification' content='N9mMq-gy4V20LB2NUa3iu9hLFDw58RwpY83ELVfB4Us'>"), None))
     open(f"{out}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
     open(f"{out}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
