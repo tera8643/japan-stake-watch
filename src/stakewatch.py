@@ -4,7 +4,7 @@ EDINETの大量保有報告書（5%ルール）を取得し、英語のダイジ
 AI APIは使わず、構造化データを定型文で英語化する（費用0円）。
 """
 from __future__ import annotations
-import csv, io, json, os, re, sys, zipfile, datetime as dt
+import csv, io, json, os, re, sys, unicodedata, zipfile, datetime as dt
 import urllib.request, urllib.parse
 
 API = "https://api.edinet-fsa.go.jp/api/v2"
@@ -45,6 +45,7 @@ def parse_csv_zip(blob: bytes) -> list[dict]:
 # --- 抽出（要素IDが版で変わっても拾えるよう、IDと日本語の項目名の両方で探す） ---
 FIELDS = {
     "issuer": (r"NameOfIssuer", r"発行者の名称"),
+    "filer_en": (r"FilerNameInEnglishDEI", r"英語表記"),
     "sec_code": (r"SecurityCodeOfIssuer", r"証券コード"),
     "ratio": (r"HoldingRatioOfShareCertificatesEtc$", r"株券等保有割合$"),
     "ratio_prev": (r"PerLastReport", r"直前の報告書に記載された株券等保有割合"),
@@ -54,9 +55,26 @@ FIELDS = {
 }
 
 
+RATIO_KEYS = {"ratio", "ratio_prev"}
+
+
 def extract(rows: list[dict]) -> dict:
+    """共同保有者がいる場合、保有割合は保有者別→合計の順に複数出るため最大値（＝合計）を採る。"""
     out: dict = {}
+    for k in RATIO_KEYS:
+        id_pat, label_pat = FIELDS[k]
+        vals = []
+        for r in rows:
+            if re.search(id_pat, r.get("要素ID", "")) or re.search(label_pat, r.get("項目名", "")):
+                try:
+                    vals.append(float((r.get("値") or "").strip()))
+                except ValueError:
+                    pass
+        if vals:
+            out[k] = str(max(vals))
     for k, (id_pat, label_pat) in FIELDS.items():
+        if k in RATIO_KEYS:
+            continue
         for r in rows:
             eid, label = r.get("要素ID", ""), r.get("項目名", "")
             if re.search(id_pat, eid) or re.search(label_pat, label):
@@ -73,6 +91,11 @@ PURPOSE_MAP = [
     (r"経営参加|経営への関与", "Management participation"),
     (r"政策投資|取引関係", "Strategic / business-relationship holding"),
     (r"純投資", "Pure investment"),
+    (r"安定株主|長期(的に|的な|)保有|長期安定", "Long-term stable shareholding"),
+    (r"資本(業務)?提携|業務提携", "Capital / business alliance"),
+    (r"役員|創業者|代表取締役|経営者", "Held by company officer / founder"),
+    (r"資産管理(会社)?|相続|親族", "Family / asset-management holding"),
+    (r"公開買付|子会社化|完全子会社", "Tender offer / making it a subsidiary"),
     (r"投資一任|顧客.*資産", "Discretionary investment for clients"),
     (r"担保", "Held as collateral"),
 ]
@@ -87,13 +110,13 @@ def purpose_en(text: str) -> str:
 
 def pct(v: str | None) -> float | None:
     try:
-        f = float(v)  # EDINETは0.0572形式または5.72形式の可能性
-        return f * 100 if f <= 1 else f
+        f = float(v)  # EDINETは0.0572形式（実データで確認済み）
+        return round(f * 100 if f <= 1 else f, 2)
     except (TypeError, ValueError):
         return None
 
 
-def load_en_names(path: str = "data/EdinetcodeDlInfo.csv") -> tuple[dict, dict]:
+def load_en_names(path: str = "codelist/EdinetcodeDlInfo.csv") -> tuple[dict, dict]:
     """EDINETコードリスト（EDINETサイトで配布、cp932）から英語名を引く。無ければ空。"""
     by_code, by_edinet = {}, {}
     if not os.path.exists(path):
@@ -114,15 +137,22 @@ def load_en_names(path: str = "data/EdinetcodeDlInfo.csv") -> tuple[dict, dict]:
 EN_BY_CODE, EN_BY_EDINET = {}, {}
 
 
+def nfkc(t: str) -> str:
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", t or "")).strip()
+
+
 def summarize(meta: dict, x: dict) -> dict:
     now, prev = pct(x.get("ratio")), pct(x.get("ratio_prev"))
-    activist = bool(re.search(r"重要提案行為", x.get("purpose", ""))) or (
-        x.get("proposal", "") not in ("", "該当事項なし", "なし"))
+    prop = x.get("proposal", "")
+    activist = bool(re.search(r"重要提案行為", x.get("purpose", ""))) or bool(
+        prop and not re.search(r"該当|なし|無|ありません|ない|^－$|^-$", prop))
     return {
         "doc_id": meta["docID"],
         "submitted": meta.get("submitDateTime", ""),
-        "filer": EN_BY_EDINET.get(meta.get("edinetCode", ""), meta.get("filerName", "")),
-        "issuer": EN_BY_CODE.get((x.get("sec_code") or "")[:4], x.get("issuer", "")),
+        "filer": nfkc(x.get("filer_en") or EN_BY_EDINET.get(meta.get("edinetCode", ""), meta.get("filerName", ""))),
+        "issuer": nfkc(EN_BY_CODE.get((x.get("sec_code") or "")[:4], x.get("issuer", ""))),
+        "issuer_ja": nfkc(x.get("issuer", "")),
+        "purpose_ja": (x.get("purpose") or "")[:120],
         "code": (x.get("sec_code") or meta.get("secCode") or "")[:4],
         "ratio": now, "ratio_prev": prev,
         "change": None if (now is None or prev is None) else round(now - prev, 2),

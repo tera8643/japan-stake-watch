@@ -57,3 +57,16 @@ def test_site_build(tmp_path):
     assert sitegen.build(str(d), str(tmp_path / "docs")) == 1
     assert "8.12%" in (tmp_path / "docs" / "company" / "9999.html").read_text()
     assert "sitemap" in (tmp_path / "docs" / "robots.txt").read_text()
+
+
+def test_joint_holders_take_total_and_negative_proposal():
+    rows = [{"要素ID": "jplvh_cor:HoldingRatioOfShareCertificatesEtc", "項目名": "株券等保有割合", "値": v} for v in ("0.1386", "0.0238", "0.1624")]
+    rows += [{"要素ID": "jplvh_cor:ActOfMakingImportantProposalEtc", "項目名": "重要提案行為等", "値": "該当事項無"},
+             {"要素ID": "jplvh_cor:FilerNameInEnglishDEI", "項目名": "氏名又は名称（英語表記）、大量保有DEI", "値": "YMC CO., LTD."},
+             {"要素ID": "jplvh_cor:NameOfIssuer", "項目名": "発行者の名称", "値": "株式会社ＧＡ　ｔｅｃｈｎｏｌｏｇｉｅｓ"}]
+    x = sw.extract(rows)
+    item = sw.summarize({"docID": "S", "docTypeCode": "350", "filerName": "x"}, x)
+    assert item["ratio"] == 16.24
+    assert item["activist_flag"] is False
+    assert item["filer"] == "YMC CO., LTD."
+    assert item["issuer"] == "株式会社GA technologies"
