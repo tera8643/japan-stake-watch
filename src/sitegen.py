@@ -19,17 +19,22 @@ def page(title: str, desc: str, body: str) -> str:
             f"<p><a class='btn' href='{SIGNUP}'>Get the free weekly digest</a></p>{FOOT}</body></html>")
 
 
-def rows(items):
+def rows(items, with_company=False):
     def stake(i):
         return "" if i["ratio"] is None else "%.2f%%" % i["ratio"]
 
     def chg(i):
         return "new" if i["change"] is None else "%+.2fpt" % i["change"]
-    r = "".join(f"<tr><td>{html.escape(i['submitted'][:10])}</td><td>{html.escape(i['filer'])}</td>"
+    def co(i):
+        if not with_company:
+            return ""
+        return f"<td><a href='{SITE}/company/{i['code']}.html'>{html.escape(i['issuer'])} ({i['code']})</a></td>"
+    r = "".join(f"<tr><td>{html.escape(i['submitted'][:10])}</td>{co(i)}<td>{html.escape(i['filer'])}</td>"
                 f"<td>{stake(i)}</td><td>{chg(i)}</td>"
                 f"<td>{html.escape(i['purpose'])}{' ⚑' if i['activist_flag'] else ''}</td>"
                 f"<td><a href='{i['url']}' rel='nofollow'>filing</a></td></tr>" for i in items)
-    return f"<table><tr><th>Date</th><th>Filer</th><th>Stake</th><th>Change</th><th>Purpose</th><th>Source</th></tr>{r}</table>"
+    head_co = "<th>Company</th>" if with_company else ""
+    return f"<table><tr><th>Date</th>{head_co}<th>Filer</th><th>Stake</th><th>Change</th><th>Purpose</th><th>Source</th></tr>{r}</table>"
 
 
 def build(data_dir="data/filings", out="docs") -> int:
@@ -51,7 +56,7 @@ def build(data_dir="data/filings", out="docs") -> int:
     links = "".join(f"<li><a href='company/{c}.html'>{html.escape(v[0]['issuer'])} ({c})</a></li>" for c, v in sorted(by_co.items()))
     open(f"{out}/index.html", "w").write(page("Japan 5% shareholding filings in English",
          "Weekly English digest of Japan's large shareholding reports (5% rule), including activist stakes.",
-         "<h2>Latest filings</h2>" + rows(latest) + f"<h2>Companies</h2><ul>{links}</ul>"))
+         "<h2>Latest filings</h2>" + rows(latest, with_company=True) + f"<h2>Companies</h2><ul>{links}</ul>"))
     open(f"{out}/sitemap.xml", "w").write("<?xml version='1.0' encoding='UTF-8'?><urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>"
                                           + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>")
     open(f"{out}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
