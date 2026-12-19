@@ -33,7 +33,8 @@ jobs:
       - name: generate and send
         run: |
           if [ -n "${{ inputs.mode }}" ]; then export MODE="${{ inputs.mode }}";
-          elif [ "$(date -u +%u)" = "5" ]; then export MODE=weekly; else export MODE=daily; fi
+          elif [ "${{ github.event.schedule }}" = "0 22 * * 5" ]; then export MODE=weekly; else export MODE=daily; fi
+          # 実行時刻ではなく、どの定期設定で起動したかで判定する（GitHubの遅延で日付をまたいでも週報が日次扱いにならない）
           python src/stakewatch.py
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}

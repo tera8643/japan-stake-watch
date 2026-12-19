@@ -47,8 +47,9 @@ FIELDS = {
     "issuer": (r"NameOfIssuer", r"発行者の名称"),
     "filer_en": (r"FilerNameInEnglishDEI", r"英語表記"),
     "sec_code": (r"SecurityCodeOfIssuer", r"証券コード"),
-    "ratio": (r"HoldingRatioOfShareCertificatesEtc$", r"株券等保有割合$"),
-    "ratio_prev": (r"PerLastReport", r"直前の報告書に記載された株券等保有割合"),
+    # 項目名「株券等保有割合」は「直前の報告書に記載された株券等保有割合」と末尾が同じなので、完全一致で区別する
+    "ratio": (r"(^|:)HoldingRatioOfShareCertificatesEtc$", r"^株券等保有割合$"),
+    "ratio_prev": (r"(^|:)HoldingRatioOfShareCertificatesEtcPerLastReport$", r"^直前の報告書に記載された株券等保有割合$"),
     "purpose": (r"PurposeOfHolding", r"保有目的"),
     "proposal": (r"ActOfMakingImportantProposal", r"重要提案行為"),
     "reason": (r"ReasonForFilingChangeReport", r"変更報告書提出事由"),
@@ -65,7 +66,9 @@ def extract(rows: list[dict]) -> dict:
         id_pat, label_pat = FIELDS[k]
         vals = []
         for r in rows:
-            if re.search(id_pat, r.get("要素ID", "")) or re.search(label_pat, r.get("項目名", "")):
+            eid = r.get("要素ID", "") or ""
+            # 要素IDがあればIDだけで判定（項目名の揺れで別の割合を拾わない）。IDが無い行だけ項目名で判定
+            if (re.search(id_pat, eid) if eid else re.search(label_pat, (r.get("項目名") or "").strip())):
                 try:
                     vals.append(float((r.get("値") or "").strip()))
                 except ValueError:

@@ -161,3 +161,22 @@ def test_exit_wording():
     md = sw.render([dict(_it(ratio=0.0, ratio_prev=12.0, change=-12.0), check=None),
                     dict(_it(doc_id="Y", ratio=4.2, ratio_prev=6.0, change=-1.8), check=None)], "w")
     assert "(exited)" in md and "(fell below 5%)" in md
+
+
+def test_ratio_not_confused_with_previous_report():
+    # 実データ S100ZOFT の形: 共同保有者2名＋合計。直前報告の割合（前回の方が大きい）を今回の値として拾わないこと
+    R = "jplvh_cor:HoldingRatioOfShareCertificatesEtc"
+    P = R + "PerLastReport"
+    rows = [{"要素ID": R, "項目名": "株券等保有割合", "値": "0.1386"},
+            {"要素ID": P, "項目名": "直前の報告書に記載された株券等保有割合", "値": "0.1486"},
+            {"要素ID": R, "項目名": "株券等保有割合", "値": "0.0238"},
+            {"要素ID": P, "項目名": "直前の報告書に記載された株券等保有割合", "値": "0.0230"},
+            {"要素ID": R, "項目名": "株券等保有割合", "値": "0.1624"},
+            {"要素ID": P, "項目名": "直前の報告書に記載された株券等保有割合", "値": "0.1716"},
+            {"要素ID": "jplvh_cor:NotesHoldingRatioOfShareCertificatesEtcTextBlock", "項目名": "欄外注記、株券等保有割合 [テキストブロック]", "値": "－"}]
+    x = sw.extract(rows)
+    assert float(x["ratio"]) == 0.1624 and float(x["ratio_prev"]) == 0.1716
+    # 単独保有・減少（S100ZNSD）
+    x = sw.extract([{"要素ID": R, "項目名": "株券等保有割合", "値": "0.0690"},
+                    {"要素ID": P, "項目名": "直前の報告書に記載された株券等保有割合", "値": "0.0806"}])
+    assert float(x["ratio"]) == 0.069 and float(x["ratio_prev"]) == 0.0806
