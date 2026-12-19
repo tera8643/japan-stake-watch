@@ -48,12 +48,13 @@ jobs:
           git add data && git commit -m "data: $(date -u +%F)" || true
           git push
       - name: build site
+        if: ${{ !cancelled() }}   # メール送信に失敗してもサイトは更新する（表示は配信と同じ品質チェックを通した報告のみ）
         run: python src/sitegen.py data/filings docs
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://tera8643.github.io/japan-stake-watch' }}
           SIGNUP_URL: ${{ vars.SIGNUP_URL || 'https://buttondown.com/japanstakewatch' }}
       - uses: actions/upload-pages-artifact@v3
-        if: vars.PAGES_ENABLED != '0'
+        if: ${{ !cancelled() && vars.PAGES_ENABLED != '0' }}
         with: { path: docs }
       - uses: actions/deploy-pages@v4
-        if: vars.PAGES_ENABLED != '0'
+        if: ${{ !cancelled() && vars.PAGES_ENABLED != '0' }}

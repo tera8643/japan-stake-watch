@@ -5,7 +5,7 @@ AI APIは使わず、構造化データを定型文で英語化する（費用0�
 """
 from __future__ import annotations
 import csv, io, json, os, re, sys, unicodedata, zipfile, datetime as dt
-import urllib.request, urllib.parse
+import urllib.request, urllib.parse, urllib.error
 
 API = "https://api.edinet-fsa.go.jp/api/v2"
 LARGE_HOLDING_CODES = {"350", "360"}  # 350=大量保有報告書(変更報告書含む) 360=訂正
@@ -226,10 +226,16 @@ def post_buttondown(subject: str, body: str, token: str, status: str = "draft",
     payload = {"subject": subject, "body": body, "status": status}
     if email_type:  # 例: "premium"（有料読者のみ）。値はButtondown APIで要確認
         payload["email_type"] = email_type
+    headers = {"Authorization": f"Token {token}", "Content-Type": "application/json"}
+    if status == "about_to_send":  # Buttondownは即時送信に確認用ヘッダーを要求する（無いと400 sending_requires_confirmation）
+        headers["X-Buttondown-Live-Dangerously"] = "true"
     req = urllib.request.Request("https://api.buttondown.com/v1/emails", method="POST",
-                                 data=json.dumps(payload).encode(),
-                                 headers={"Authorization": f"Token {token}", "Content-Type": "application/json"})
-    urllib.request.urlopen(req, timeout=60).read()
+                                 data=json.dumps(payload).encode(), headers=headers)
+    try:
+        urllib.request.urlopen(req, timeout=60).read()
+    except urllib.error.HTTPError as e:  # 原因が分かるよう応答本文をログに残す（APIキーは含まれない）
+        print(f"Buttondown error {e.code}: {e.read()[:500]!r}", file=sys.stderr)
+        raise
 
 
 def check_item(i: dict) -> str | None:
