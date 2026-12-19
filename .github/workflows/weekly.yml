@@ -54,7 +54,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://tera8643.github.io/japan-stake-watch' }}
           SIGNUP_URL: ${{ vars.SIGNUP_URL || 'https://buttondown.com/japanstakewatch' }}
       - uses: actions/upload-pages-artifact@v3
-        if: ${{ !cancelled() && vars.PAGES_ENABLED != '0' }}
+        if: ${{ !cancelled() }}
         with: { path: docs }
       - uses: actions/deploy-pages@v4
-        if: ${{ !cancelled() && vars.PAGES_ENABLED != '0' }}
+        if: ${{ !cancelled() }}

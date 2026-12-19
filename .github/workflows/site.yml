@@ -3,7 +3,7 @@ name: site-only
 on:
   push:
     branches: [main]
-    paths: ["src/sitegen.py", "src/checkpage.py", "src/layout.py", ".github/workflows/site.yml"]
+    paths: ["src/**", ".github/workflows/site.yml"]
   workflow_dispatch: {}
 permissions:
   contents: read
