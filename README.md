@@ -1,3 +1,30 @@
+# Japan Stake Watch
+
+Japan's large shareholding reports (the "5% rule" filings) in plain English.
+
+- **Website:** https://tera8643.github.io/japan-stake-watch/ — a page per company and per filer, weekly archive, and a list of filers that say they may make proposals to management.
+- **Free weekly email:** https://buttondown.com/japanstakewatch
+
+## What it does
+Anyone who comes to hold more than 5% of a Japanese listed company must file a report on EDINET, the official disclosure system, and file again when the stake moves by 1 point or more. The filings are in Japanese and hard to scan.
+
+This repository fetches every such filing from the official EDINET API, extracts the issuer, filer, holding ratio (joint total), previous ratio, stated purpose and the "important proposals" field from the structured data, maps names to official English names, and publishes a static site and a weekly digest.
+
+- Runs entirely on GitHub Actions and GitHub Pages; no servers and no language model.
+- Automatic quality checks: inconsistent filings are held back, and the issue is not sent if too many fail.
+- Facts from public filings only; not investment advice.
+
+## Run it yourself
+```
+pip install pytest && pytest -q tests
+EDINET_API_KEY=... MODE=weekly python src/stakewatch.py   # needs a free EDINET API key
+python src/sitegen.py data/filings docs
+```
+
+Source data: EDINET, Financial Services Agency of Japan, used under the Public Data License 1.0. The output is translated, summarised and edited and is not the original government data.
+
+---
+
 # Japan Stake Watch（仮称）— 英語の5%ルール週報
 
 EDINETの大量保有報告書・変更報告書を毎週自動取得し、英語の表にして配信する。
