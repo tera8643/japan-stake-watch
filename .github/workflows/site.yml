@@ -29,6 +29,17 @@ jobs:
       - run: python src/sitegen.py data/filings docs
         env:
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
+      - name: remember the live sitemap (to find new pages for IndexNow)
+        continue-on-error: true
+        run: curl -sfL "${SITE_URL:-https://tera8643.github.io/japan-stake-watch}/sitemap.xml" -o /tmp/old_sitemap.xml || true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: docs }
       - uses: actions/deploy-pages@v4
+      - name: notify search engines (IndexNow, free)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python src/indexnow.py docs /tmp/old_sitemap.xml
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://tera8643.github.io/japan-stake-watch' }}

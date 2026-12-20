@@ -18,9 +18,18 @@ def recent_urls(sitemap: str, days: int = 2, today: dt.date | None = None) -> li
     return out
 
 
-def main(docs: str = "docs") -> int:
+def new_urls(sitemap: str, old_sitemap: str) -> list[str]:
+    """公開中（更新前）のsitemapに無かったURL＝新しく増えたページ。解説ページや過去分の会社ページは lastmod が古くても新規なので送る。"""
+    pat = r"<loc>([^<]+)</loc>"
+    old = set(re.findall(pat, old_sitemap))
+    return [u.replace("&amp;", "&") for u in re.findall(pat, sitemap) if u not in old] if old else []
+
+
+def main(docs: str = "docs", old: str = "") -> int:
     try:
-        urls = recent_urls(open(f"{docs}/sitemap.xml").read())[:10000]
+        sm = open(f"{docs}/sitemap.xml").read()
+        prev = open(old).read() if old and os.path.exists(old) else ""
+        urls = list(dict.fromkeys(new_urls(sm, prev) + recent_urls(sm)))[:10000]
         if not urls:
             print("indexnow: nothing recent"); return 0
         key = indexnow_key()
