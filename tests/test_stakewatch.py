@@ -243,3 +243,32 @@ def test_names_resolution(tmp_path):
     n.cache["7114"] = {"en": "Foodison,Inc."}
     assert n.issuer_en("7114") == ("Foodison,Inc.", "annual-report")
     assert names.latin_name("ＮＯＴＡ株式会社") == "NOTA" and names.latin_name("株式会社海帆") is None
+
+
+def test_week_month_chart_and_backfill(tmp_path, monkeypatch):
+    import json, sitegen, backfill
+    assert sitegen.week_of("2026-12-13") == "2026-12-19" and sitegen.week_of("2026-12-19") == "2026-12-19"
+    a = _it(doc_id="W1", submitted="2025-06-02 10:00", ratio=6.0, ratio_prev=None, change=None)
+    b = _it(doc_id="W2", submitted="2026-12-15 10:00", ratio=8.0, ratio_prev=6.0, change=2.0, activist_flag=True)
+    d = tmp_path / "data" / "filings"; d.mkdir(parents=True)
+    (d / "2025-06-backfill.json").write_text(json.dumps([a]))
+    (d / "2026-12-19-weekly.json").write_text(json.dumps([b]))
+    out = tmp_path / "docs"
+    sitegen.build(str(d), str(out))
+    co = (out / "company" / "1234.html").read_text()
+    assert "Ownership over time" in co and "<svg" in co
+    assert (out / "month" / "2025-06.html").exists() and (out / "week" / "2025-06-07.html").exists()
+    assert "By filer" in (out / "proposals.html").read_text()
+    # backfill: 1日ずつ古い方へ進み、月ごとのファイルに保存し、状態を残す
+    monkeypatch.chdir(tmp_path)
+    import stakewatch as sw
+    monkeypatch.setattr(sw, "list_filings", lambda day, key: [{"docID": "D" + day, "docTypeCode": "350", "submitDateTime": day + " 09:00", "filerName": "F"}] if day == "2025-05-30" else [])
+    monkeypatch.setattr(sw, "fetch_csv_rows", lambda doc, key: [
+        {"要素ID": "jplvh_cor:NameOfIssuer", "値": "サンプル株式会社"}, {"要素ID": "jplvh_cor:SecurityCodeOfIssuer", "値": "12340"},
+        {"要素ID": "jplvh_cor:HoldingRatioOfShareCertificatesEtc", "値": "0.07"}])
+    monkeypatch.setattr(backfill.time, "sleep", lambda s: None)
+    import datetime as dt
+    st = backfill.run("k", dt.date(2025, 6, 3), budget_min=1, target_days=5)
+    assert st["done"] and st["filings"] == 1
+    saved = json.load(open(d / "2025-05-backfill.json"))
+    assert saved[0]["ratio"] == 7.0 and saved[0]["code"] == "1234"

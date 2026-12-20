@@ -463,7 +463,9 @@ def main() -> int:
             pass
     n, items = collect(end, 1 if mode == "daily" else 7, key)
     # 英語名の無い発行者は有価証券報告書の表紙「英訳名」を探す（時間制限つき、失敗しても続行）
-    if names_mod.resolve(NAMES, [i["code"] for i in items if i.get("code")], key, end):
+    # 過去データ（backfill）の会社も含めて探す。今回分を先に並べて優先する
+    codes = [i["code"] for i in items if i.get("code")] + [i["code"] for i in history if i.get("code")]
+    if names_mod.resolve(NAMES, list(dict.fromkeys(codes)), key, end):
         for i in items:
             i["issuer"] = issuer_name(i["code"], i.get("issuer_ja", ""))
     consistency_notes(items, history)

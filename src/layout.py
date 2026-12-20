@@ -99,6 +99,10 @@ ol.brief a{text-decoration-color:var(--rule2)}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);margin:14px 0}
 .pillars div{padding:14px 22px 6px 0;margin-right:22px;border-right:1px solid var(--rule)}.pillars div:last-child{border:0;margin:0}
 .pillars h3{margin:0 0 6px;font:400 19px/1.3 var(--serif)}.pillars p{margin:0;font-size:15.5px;color:var(--ink2)}
+figure.chart{margin:12px 0 8px;max-width:860px}figure.chart svg{width:100%;height:auto;font:11px var(--sans);fill:var(--muted)}
+figure.chart figcaption{font:12.5px/1.5 var(--sans);color:var(--muted);margin-top:6px}
+ul.key{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font:13.5px/1.4 var(--sans)}
+ul.key span{display:inline-block;width:14px;height:3px;margin-right:7px;vertical-align:4px}
 details.faq{border-bottom:1px solid var(--rule);padding:12px 0}details.faq summary{cursor:pointer;font:400 18px/1.4 var(--serif);list-style:none}
 details.faq summary::-webkit-details-marker{display:none}details.faq summary::before{content:"+";display:inline-block;width:22px;color:var(--red)}
 details.faq[open] summary::before{content:"–"}details.faq p{margin:8px 0 0 22px;font-size:16px;color:var(--ink2)}

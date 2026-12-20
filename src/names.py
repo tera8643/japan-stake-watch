@@ -96,7 +96,7 @@ class Names:
     def missing(self, codes) -> list[str]:
         today = dt.date.today()
         out = []
-        for c in sorted(set(codes)):
+        for c in dict.fromkeys(codes):  # 渡された順（今週分が先）を保つ
             if self.issuer_en(c)[0]:
                 continue
             tried = (self.cache.get(c) or {}).get("tried")

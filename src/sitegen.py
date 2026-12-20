@@ -2,7 +2,7 @@
 会社ごとのページ（"Who owns 5%+ of <company>"）を自動で増やし、放置でも検索から読者が来る構造にする。
 デザインは layout.py に共通化（ヘッダー・表・スマホ表示・フッターの免責）。"""
 from __future__ import annotations
-import glob, html, json, os, re, sys
+import datetime as dt, glob, html, json, os, re, sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -119,7 +119,80 @@ def faq_block(qas) -> tuple[str, dict]:
     return body, ld
 
 
-def company_page(name, code, ja, items, by_filer_codes, co_names):
+def proposals_board(flagged) -> str:
+    """提案の可能性を示した提出者ごとの一覧（対象会社と最新の保有比率）。"""
+    by = defaultdict(dict)
+    for i in sorted(flagged, key=lambda i: i["submitted"]):
+        by[i["filer"]][i["code"]] = i
+    if not by:
+        return ""
+    r = "".join(
+        f"<tr><td class='lead-cell' data-label='Filer'>{filer_link({'filer': f})}</td><td class='num' data-label='Companies'>{len(cos)}</td>"
+        f"<td data-label='Latest stakes'>" + ", ".join(f"<a href='{SITE}/company/{i['code']}.html'>{html.escape(i['issuer'])}</a> {_stake(i)}"
+                                                      for i in sorted(cos.values(), key=lambda i: i["submitted"], reverse=True)[:6]) + "</td>"
+        f"<td class='date' data-label='Latest'>{max(i['submitted'][:10] for i in cos.values())}</td></tr>"
+        for f, cos in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0])))
+    return ("<h2>By filer</h2><div class='tbl'><table class='data'><thead><tr><th>Filer</th><th class='num'>Companies</th>"
+            f"<th>Latest reported stakes</th><th>Latest</th></tr></thead><tbody>{r}</tbody></table></div>")
+
+
+def week_of(day: str) -> str:
+    """提出日を含む週（日曜〜土曜）の土曜日。週報の「week ending」と同じ区切り。"""
+    d = dt.date.fromisoformat(day)
+    return (d + dt.timedelta(days=(5 - d.weekday()) % 7)).isoformat()
+
+
+CHART_COLORS = ["#151515", "#a8261b", "#1f5f3f", "#8a6d3b", "#6f6a60"]
+
+
+def ownership_chart(items, newest: str) -> str:
+    """保有比率の推移（提出者ごとの階段グラフ、インラインSVG）。報告が1件しかなければ出さない。"""
+    series = defaultdict(list)
+    for i in sorted(items, key=lambda i: i["submitted"]):
+        if i["ratio"] is not None and not i.get("is_amendment"):  # 訂正報告は過去の報告の訂正なので推移には入れない
+            series[i["filer"]].append((i["submitted"][:10], i["ratio"]))
+    if sum(len(v) for v in series.values()) < 2:
+        return ""
+    top = sorted(series, key=lambda f: -max(r for _, r in series[f]))[:5]
+    dates = [d for f in top for d, _ in series[f]]
+    d0, d1 = dt.date.fromisoformat(min(dates)), dt.date.fromisoformat(max(max(dates), newest))
+    if (d1 - d0).days < 30:
+        d0 = d1 - dt.timedelta(days=30)
+    ymax = max(r for f in top for _, r in series[f])
+    ymax = max(10, (int(ymax * 1.1) // 5 + 1) * 5)
+    W, H, L, R, T, B = 760, 260, 44, 16, 14, 30
+
+    def x(d):
+        return L + (W - L - R) * (dt.date.fromisoformat(d) - d0).days / max(1, (d1 - d0).days)
+
+    def y(v):
+        return T + (H - T - B) * (1 - v / ymax)
+
+    g = []
+    step = 5 if ymax <= 30 else 10 if ymax <= 60 else 20
+    for v in range(0, ymax + 1, step):
+        g.append(f"<line x1='{L}' x2='{W - R}' y1='{y(v):.1f}' y2='{y(v):.1f}' stroke='#d8d1c2' stroke-width='1'/>"
+                 f"<text x='{L - 8}' y='{y(v) + 4:.1f}' text-anchor='end'>{v}%</text>")
+    g.append(f"<line x1='{L}' x2='{W - R}' y1='{y(5):.1f}' y2='{y(5):.1f}' stroke='#a8261b' stroke-width='1' stroke-dasharray='3 3'/>"
+             f"<text x='{W - R}' y='{y(5) - 5:.1f}' text-anchor='end' fill='#a8261b'>5% threshold</text>")
+    g.append(f"<text x='{L}' y='{H - 8}'>{d0.isoformat()}</text><text x='{W - R}' y='{H - 8}' text-anchor='end'>{d1.isoformat()}</text>")
+    legend = []
+    for n, f in enumerate(top):
+        c = CHART_COLORS[n % len(CHART_COLORS)]
+        pts = series[f]
+        path = f"M{x(pts[0][0]):.1f},{y(pts[0][1]):.1f}"
+        for (da, _), (db, rb) in zip(pts, pts[1:]):
+            path += f" H{x(db):.1f} V{y(rb):.1f}"
+        path += f" H{x(d1.isoformat()):.1f}"
+        dots = "".join(f"<circle cx='{x(d):.1f}' cy='{y(r):.1f}' r='3' fill='{c}'><title>{html.escape(f)}: {r:.2f}% ({d})</title></circle>" for d, r in pts)
+        g.append(f"<path d='{path}' fill='none' stroke='{c}' stroke-width='2'/>{dots}")
+        legend.append(f"<li><span style='background:{c}'></span>{html.escape(f)} <b>{pts[-1][1]:.2f}%</b></li>")
+    return ("<figure class='chart'><svg viewBox='0 0 {W} {H}' role='img' aria-label='Reported stakes over time'>".format(W=W, H=H)
+            + "".join(g) + "</svg><ul class='key'>" + "".join(legend) + "</ul>"
+            "<figcaption>Reported stake by filer over time, from the filings tracked here. Each step is a filing; the line holds the last reported value.</figcaption></figure>")
+
+
+def company_page(name, code, ja, items, by_filer_codes, co_names, newest=""):
     """事実だけを並べた英語の解説（推奨・評価はしない）。"""
     holders = latest_by_filer(items)
     current = sorted((h for h in holders.values() if h["ratio"] is not None and h["ratio"] >= 5), key=lambda h: h["ratio"], reverse=True)
@@ -140,6 +213,9 @@ def company_page(name, code, ja, items, by_filer_codes, co_names):
         parts.append(f"<p>The most recent filing was submitted on {html.escape(last['submitted'][:10])} by "
                      f"{filer_link(last)}, reporting a stake of {pct(last['ratio'])} ({move}). "
                      f"Stated purpose: {html.escape(_purpose(last).lower())}.</p>")
+    chart = ownership_chart(items, newest or last["submitted"][:10])
+    if chart:
+        parts.append("<h2>Ownership over time</h2>" + chart)
     if current:
         r = "".join(f"<tr><td class='lead-cell' data-label='Filer'>{filer_link(h)}</td><td class='num' data-label='Stake'>{pct(h['ratio'])}</td>"
                     f"<td class='num' data-label='Change'>{_chg(h)}</td><td data-label='Purpose'>{html.escape(_purpose(h))}</td>"
@@ -202,7 +278,7 @@ names_mod_EMPTY = {"", "-", "－", "―", "—"}
 def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlInfo.csv") -> int:
     nm = names_mod.Names(codelist, cache=os.path.join(os.path.dirname(data_dir.rstrip("/")) or ".", "names_en.json"),
                          override=os.path.join(os.path.dirname(data_dir.rstrip("/")) or ".", "names_override.csv"))
-    by_co, seen, weeks = defaultdict(list), set(), {}
+    by_co, seen, weeks, months = defaultdict(list), set(), {}, {}
     all_raw = []
     for f in sorted(glob.glob(f"{data_dir}/*.json"), reverse=True):  # 新しいデータ（英語名など修正後）を優先
         stem = os.path.basename(f)[:-5]
@@ -215,8 +291,8 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
             i = _localise(i, nm)
             all_raw.append(i)
             by_co[i["code"]].append(i)
-            if stem.endswith("-weekly"):
-                weeks.setdefault(stem[:10], []).append(i)
+            weeks.setdefault(week_of(i["submitted"][:10]), []).append(i)
+            months.setdefault(i["submitted"][:7], []).append(i)
     consistency_notes(all_raw)  # 怪しい値（前回の割合の食い違い）に注意表示
     for d in ("company", "filer", "week"):
         os.makedirs(f"{out}/{d}", exist_ok=True)
@@ -238,7 +314,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         ja = items[0].get("issuer_ja")
         title = f"{name} ({code}): major shareholders and 5% filings"
         sub = f"<p class='muted' lang='ja'>{html.escape(ja)} · TSE {code}</p>" if ja else ""
-        summary, faq, ld, rel = company_page(name, code, ja, items, by_filer_codes, co_names)
+        summary, faq, ld, rel = company_page(name, code, ja, items, by_filer_codes, co_names, newest)
         body = (sub + summary + layout.subscribe_box(SITE, "company", title="Follow this company's 5% filings",
                                                        text="The Saturday edition covers every 5% filing in Japan, this company included. One email a week, free.")
                 + "<h2>All filings</h2>" + rows(items) + rel + faq)
@@ -257,9 +333,10 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     for sl, items in by_filer.items():
         items.sort(key=lambda i: i["submitted"], reverse=True)
         name = items[0]["filer"]
-        latest = {}
+        latest, first = {}, {}
         for i in sorted(items, key=lambda i: i["submitted"]):
             latest[i["code"]] = i
+            first.setdefault(i["code"], i)
         hold = sorted(latest.values(), key=lambda i: -(i["ratio"] or 0))
         n_new = sum(1 for i in items if i["change"] is None)
         n_up = sum(1 for i in items if (i["change"] or 0) > 0)
@@ -272,9 +349,12 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
                  f"<p>Stated purposes: {html.escape('; '.join(p.lower() for p in purposes))}.</p>")
         r = "".join(f"<tr><td class='lead-cell' data-label='Company'><a href='{SITE}/company/{i['code']}.html'>{_name(i['issuer'])}</a> "
                     f"<span class='muted'>{i['code']}</span></td><td class='num' data-label='Stake'>{_stake(i)}</td>"
-                    f"<td class='num' data-label='Last change'>{_chg(i)}</td><td class='date' data-label='As of'>{i['submitted'][:10]}</td></tr>" for i in hold)
+                    f"<td class='num' data-label='Last change'>{_chg(i)}</td>"
+                    f"<td class='num' data-label='First tracked'>{_stake(first[i['code']]) if first[i['code']] is not i else '·'} "
+                    f"<span class='muted small'>{first[i['code']]['submitted'][:10] if first[i['code']] is not i else ''}</span></td>"
+                    f"<td class='date' data-label='As of'>{i['submitted'][:10]}</td></tr>" for i in hold)
         table = ("<h2>Latest reported stake by company</h2><div class='tbl'><table class='data'><thead><tr><th>Company</th><th class='num'>Stake</th>"
-                 f"<th class='num'>Last change</th><th>As of</th></tr></thead><tbody>{r}</tbody></table></div>")
+                 f"<th class='num'>Last change</th><th class='num'>First tracked</th><th>As of</th></tr></thead><tbody>{r}</tbody></table></div>")
         write(f"filer/{sl}.html", f"{name}: Japanese stocks with 5%+ stakes",
               f"Japanese companies where {name} reported holding 5% or more ({len(latest)} companies), from EDINET large shareholding reports, in English.",
               intro + table + layout.subscribe_box(SITE, "filer") + "<h2>All filings</h2>" + rows(items, with_company=True, with_filer=False),
@@ -290,6 +370,8 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
           f"<ul class='cols' id='cl'>{fl_list}</ul>" + FILTER_JS, crumbs=[(None, "Filers")])
     urls.append((f"{SITE}/filers.html", newest))
 
+    newest_wk_done = week_of(newest) if newest and dt.date.fromisoformat(newest).weekday() == 5 else (
+        (dt.date.fromisoformat(week_of(newest)) - dt.timedelta(days=7)).isoformat() if newest else "")
     for wk, items in weeks.items():
         items.sort(key=lambda i: i["submitted"], reverse=True)
         n_up = sum(1 for i in items if (i["change"] or 0) > 0)
@@ -297,7 +379,9 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         n_new = sum(1 for i in items if i["change"] is None)
         n_flag = sum(1 for i in items if i["activist_flag"])
         hl = highlights(items, site=SITE)
-        intro = (f"<p class='lead'>{len(items)} large shareholding reports were tracked for the week ending {wk}: "
+        partial = wk > newest_wk_done
+        intro = ((f"<p class='kicker'>Week in progress: updated each weekday</p>" if partial else "")
+                 + f"<p class='lead'>{len(items)} large shareholding reports were tracked for the week ending {wk}: "
                  f"{n_new} new 5%+ positions, {n_up} increases and {n_down} decreases. "
                  f"{n_flag} filer{'s' if n_flag != 1 else ''} stated that they may make proposals to management.</p>")
         hl_html = ("<h2>In brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else ""
@@ -307,19 +391,53 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
               crumbs=[("weeks.html", "Weekly archive"), (None, f"Week ending {wk}")])
         urls.append((f"{SITE}/week/{wk}.html", wk))
 
-    wk_list = "".join(f"<li><a href='{SITE}/week/{w}.html'>Week ending {w}</a> <span class='muted'>· {len(v)} filings</span></li>"
-                      for w, v in sorted(weeks.items(), reverse=True))
-    write("weeks.html", "Weekly archive of Japan 5% filings", "Every weekly digest of Japanese large shareholding reports, in English.",
-          f"<p class='lead'>Each week's large shareholding reports, as summarised in the Saturday digest.</p><ul class='cols'>{wk_list}</ul>"
-          + layout.subscribe_box(SITE, "weeks"), crumbs=[(None, "Weekly archive")])
+    by_year = defaultdict(list)
+    for w in sorted(weeks, reverse=True):
+        by_year[w[:4]].append(w)
+    wk_list = "".join(f"<h3>{y}</h3><ul class='cols'>" + "".join(
+        f"<li><a href='{SITE}/week/{w}.html'>Week ending {w}</a> <span class='muted'>· {len(weeks[w])}</span></li>" for w in ws) + "</ul>"
+        for y, ws in sorted(by_year.items(), reverse=True))
+    mo_list = "".join(f"<li><a href='{SITE}/month/{m}.html'>{dt.date.fromisoformat(m + '-01').strftime('%B %Y')}</a> <span class='muted'>· {len(v)}</span></li>"
+                      for m, v in sorted(months.items(), reverse=True))
+    write("weeks.html", "Archive of Japan 5% filings by week and month", "Every week and month of Japanese large shareholding reports, in English.",
+          f"<p class='lead'>Every large shareholding report tracked so far, by month and by week ({len(all_items)} filings).</p>"
+          f"<h2>Monthly reviews</h2><ul class='cols'>{mo_list}</ul><h2>Weeks</h2>{wk_list}"
+          + layout.subscribe_box(SITE, "weeks"), crumbs=[(None, "Archive")])
     urls.append((f"{SITE}/weeks.html", newest))
 
+    os.makedirs(f"{out}/month", exist_ok=True)
+    for m, items in months.items():
+        items.sort(key=lambda i: i["submitted"], reverse=True)
+        label = dt.date.fromisoformat(m + "-01").strftime("%B %Y")
+        news = sorted((i for i in items if i["change"] is None and not i.get("is_amendment")), key=lambda i: -(i["ratio"] or 0))[:20]
+        exits = sorted((i for i in items if i["ratio"] is not None and i["ratio"] < 5 and (i["ratio_prev"] or 0) >= 5), key=lambda i: -(i["ratio_prev"] or 0))[:20]
+        flags = [i for i in items if i["activist_flag"]]
+        cnt = defaultdict(int)
+        for i in items:
+            cnt[i["filer"]] += 1
+        busiest = sorted(cnt.items(), key=lambda kv: -kv[1])[:10]
+        hl = highlights(items, site=SITE, limit=8)
+        body = (f"<p class='lead'>{len(items)} large shareholding reports on {len({i['code'] for i in items})} Japanese companies were tracked in {label}.</p>"
+                + stats(items)
+                + (("<h2>The month in brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else "")
+                + (("<h2>Largest new 5%+ positions</h2>" + rows(news, with_company=True)) if news else "")
+                + (("<h2>Filers that may make proposals <span class='dag'>†</span></h2>" + rows(flags, with_company=True)) if flags else "")
+                + (("<h2>Fell below 5% or sold out</h2>" + rows(exits, with_company=True)) if exits else "")
+                + (("<h2>Most active filers</h2><ul class='cols'>" + "".join(
+                    f"<li>{filer_link({'filer': f})} <span class='muted'>· {n}</span></li>" for f, n in busiest) + "</ul>") if busiest else "")
+                + layout.subscribe_box(SITE, "month"))
+        write(f"month/{m}.html", f"Japan 5% shareholding filings in {label}",
+              f"Large shareholding reports in Japan in {label}, in English: largest new stakes, exits and filers that may make proposals to management.",
+              body, crumbs=[("weeks.html", "Archive"), (None, label)])
+        urls.append((f"{SITE}/month/{m}.html", max(i["submitted"][:10] for i in items)))
+
     flagged = sorted((i for i in all_items if i["activist_flag"]), key=lambda i: i["submitted"], reverse=True)
-    write("proposals.html", "Japan 5% filers that may make proposals to management",
+    write("proposals.html", "Activist investors in Japan: 5% filers that may make proposals to management",
           "Large shareholding reports in Japan where the filer states it may make important proposals to management (activist-style disclosures), in English.",
           "<p class='lead'>Filings where the stated purpose or the important-proposal field indicates the filer may make proposals to management. "
           "This includes activist investors but also parent companies and tender offer bidders, so check each filing.</p>"
-          + rows(flagged, with_company=True) + layout.subscribe_box(SITE, "proposals"), crumbs=[(None, "Proposals to management")])
+          + proposals_board(flagged) + "<h2>Latest filings</h2>" + rows(flagged[:150], with_company=True)
+          + (f"<p class='small muted'>Showing the latest 150 of {len(flagged)} filings. Older ones are on each company and filer page.</p>" if len(flagged) > 150 else "") + layout.subscribe_box(SITE, "proposals"), crumbs=[(None, "Proposals to management")])
     urls.append((f"{SITE}/proposals.html", newest))
 
     co_sorted = sorted(by_co.items(), key=lambda kv: kv[1][0]["issuer"].lower())
@@ -380,7 +498,8 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
             + f"<p><a href='{SITE}/proposals.html'>All filers that may make proposals →</a> &nbsp; "
             + (f"<a href='{SITE}/week/{latest_wk}.html'>Full list for the week ending {latest_wk} →</a>" if latest_wk else "") + "</p>"
             + (f"<h2>Most active filers</h2><ul class='cols'>{fl_links}</ul><p><a href='{SITE}/filers.html'>All filers →</a></p>" if fl_links else "")
-            + f"<p><a href='{SITE}/companies.html'>Browse all {len(by_co)} companies →</a> &nbsp; <a href='{SITE}/weeks.html'>Weekly archive →</a></p>"
+            + f"<p><a href='{SITE}/companies.html'>Browse all {len(by_co)} companies →</a> &nbsp; <a href='{SITE}/weeks.html'>Weekly and monthly archive →</a>"
+            + (f" &nbsp; <a href='{SITE}/month/{max(months)}.html'>{dt.date.fromisoformat(max(months) + '-01').strftime('%B %Y')} in review →</a>" if months else "") + "</p>"
             + faq_html + layout.subscribe_box(SITE, "home-bottom"))
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Stake Watch", "url": f"{SITE}/",
                 "description": "Weekly English digest of Japan's large shareholding reports (5% rule)."},
@@ -418,7 +537,7 @@ It is written for investors, analysts and journalists outside Japan who follow o
 <li><b>Change reports</b> (変更報告書): filed when that stake moves by one percentage point or more, or when key details change.</li>
 <li><b>Amendments</b> (訂正報告書): corrections to earlier filings, marked “Amended”.</li>
 </ul>
-<p>The weekly email covers every report filed in the previous seven days. This website keeps a page for each company and for each filer with an English name.</p>
+<p>The weekly email covers every report filed in the previous seven days. This website keeps a page for each company, with a chart of reported stakes over time, a page for each filer with an English name, and weekly and monthly archives. The archive is being extended back about two years from the official EDINET API.</p>
 
 <h2 id='method'>Methodology</h2>
 <ol>

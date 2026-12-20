@@ -46,7 +46,7 @@ jobs:
         run: |
           git config user.name stakewatch-bot && git config user.email bot@users.noreply.github.com
           git add data && git commit -m "data: $(date -u +%F)" || true
-          git push
+          for n in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done   # 過去データ取り込みと同時でも保存できるように
       - name: build site
         if: ${{ !cancelled() }}   # メール送信に失敗してもサイトは更新する（表示は配信と同じ品質チェックを通した報告のみ）
         run: python src/sitegen.py data/filings docs
