@@ -150,10 +150,16 @@ footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:
  ol.brief li{font-size:16.5px;grid-template-columns:28px 1fr}
  form.sub button{flex:1 1 100%}
 }
+ul.results{list-style:none;padding:0;margin:14px 0 30px}ul.results li{padding:9px 0;border-bottom:1px solid var(--rule)}
+ul.results a{font-weight:600}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}.quick a{border:1px solid var(--ink);padding:8px 14px;text-decoration:none;font:13px/1.2 var(--sans);letter-spacing:.03em}
+.quick a:hover{background:var(--ink);color:var(--paper)}
+form.hs{display:flex;gap:8px;margin:16px 0 0}form.hs input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--ink);font:15px var(--sans);background:#fff}
+form.hs button{padding:10px 16px;border:0;background:var(--ink);color:var(--paper);font:13px var(--sans);cursor:pointer}
 """
 
-NAV = [("", "Latest"), ("weeks.html", "Archive"), ("proposals.html", "Proposals"),
-       ("companies.html", "Companies"), ("filers.html", "Filers"), ("guide/", "Guides"), ("about.html", "Method")]
+NAV = [("", "Latest"), ("activists/", "Activists"), ("tender-offers.html", "Tender offers"),
+       ("companies.html", "Companies"), ("filers.html", "Filers"), ("weeks.html", "Archive"), ("guide/", "Guides"), ("about.html", "Method")]
 SAMPLE_URL = ""  # 最新の完了した週のページ（sitegen が設定）。登録フォームの横に「見本を見る」リンクを出して登録をためらう人を減らす
 
 
@@ -180,7 +186,7 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
     t = html.escape(title)
     url = f"{site}/{path}"
     nav = "".join(f"<a href='{site}/{p}'>{label}</a>" for p, label in NAV)
-    nav += f"<a class='cta' href='{site}/#subscribe'>Subscribe</a>"
+    nav += f"<a href='{site}/search.html' aria-label='Search'>Search</a><a class='cta' href='{site}/#subscribe'>Subscribe</a>"
     edition = f"Data through {updated}" if updated else ""
     cr = ""
     if crumbs:
@@ -202,26 +208,28 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
     ld_html = "".join("<script type='application/ld+json'>" + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>" for x in ld)
     return (
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-        f"{VERIFY}<title>{t} | Japan Stake Watch</title><meta name='description' content='{html.escape(desc)}'>"
+        f"{VERIFY}<title>{t} | Japan Ownership Ledger</title><meta name='description' content='{html.escape(desc)}'>"
         f"<link rel='canonical' href='{html.escape(url)}'><link rel='icon' href=\"{FAVICON}\">"
-        f"<link rel='alternate' type='application/rss+xml' title='Japan Stake Watch weekly' href='{site}/feed.xml'>"
-        f"<meta property='og:type' content='{og_type}'><meta property='og:site_name' content='Japan Stake Watch'>"
+        f"<link rel='alternate' type='application/rss+xml' title='Japan Ownership Ledger weekly' href='{site}/feed.xml'>"
+        f"<meta property='og:type' content='{og_type}'><meta property='og:site_name' content='Japan Ownership Ledger'>"
         f"<meta property='og:title' content='{t}'><meta property='og:description' content='{html.escape(desc)}'><meta property='og:url' content='{html.escape(url)}'>"
         f"<meta property='og:image' content='{site}/og.png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'>"
         "<meta name='twitter:card' content='summary_large_image'><meta name='theme-color' content='#faf7f0'>"
         f"<style>{CSS}</style>{ld_html}{analytics_tag()}</head><body>"
-        + (f"<div class='topline'><div class='wrap'><span>Weekly · Tokyo</span><span>{html.escape(edition)}</span></div></div>" if edition else "")
-        + f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/'>{LOGO_SVG}<span><span class='name'>Japan Stake Watch</span>"
+        + (f"<div class='topline'><div class='wrap'><span>Updated every business day · Tokyo</span><span>{html.escape(edition)}</span></div></div>" if edition else "")
+        + f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/'>{LOGO_SVG}<span><span class='name'>Japan Ownership Ledger</span>"
         "<span class='tag'>Japan's 5% shareholding filings, read in English</span></span></a>"
         f"<nav class='main' aria-label='Main'>{nav}</nav></div></header>"
         f"{hero}<main><div class='wrap'>{cr}{head_h1}{body}</div></main>"
         "<footer class='site'><div class='wrap cols3'>"
-        "<div><h4>Japan Stake Watch</h4><p>An independent English digest of large shareholding reports (the “5% rule”) filed with "
+        "<div><h4>Japan Ownership Ledger</h4><p>An independent English digest of large shareholding reports (the “5% rule”) filed with "
         "Japan's Financial Services Agency. Facts from public filings only. Not investment advice, and not a solicitation to buy or sell any security."
         f"{upd}</p><p>Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
-        "Translated, summarised and edited by Japan Stake Watch; this is not the original government data.</p></div>"
+        "Translated, summarised and edited by Japan Ownership Ledger; this is not the original government data.</p></div>"
         f"<div><h4>Browse</h4><ul><li><a href='{site}/'>Latest filings</a></li><li><a href='{site}/weeks.html'>Weekly archive</a></li>"
+        f"<li><a href='{site}/activists/'>Activist tracker</a></li><li><a href='{site}/tender-offers.html'>Tender offers</a></li>"
         f"<li><a href='{site}/proposals.html'>Proposals to management</a></li><li><a href='{site}/companies.html'>All companies</a></li>"
+        f"<li><a href='{site}/search.html'>Search</a></li>"
         f"<li><a href='{site}/filers.html'>All filers</a></li><li><a href='{site}/guide/'>Guides</a></li>"
         f"<li><a href='{site}/rankings/'>Annual rankings</a></li><li><a href='{site}/downloads.html'>Download data (CSV)</a></li></ul></div>"
         f"<div><h4>About</h4><ul><li><a href='{site}/about.html'>About &amp; methodology</a></li><li><a href='{site}/about.html#disclaimer'>Disclaimer</a></li>"

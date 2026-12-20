@@ -38,7 +38,7 @@ def _waitlist_form(medium: str) -> str:
 
 
 def _fine(site: str) -> str:
-    return ("<p class='fine'>No payment is taken now. You'll get one email when reports launch, plus the free Japan Stake Watch weekly digest "
+    return ("<p class='fine'>No payment is taken now. You'll get one email when reports launch, plus the free Japan Ownership Ledger weekly digest "
             f"(unsubscribe any time). <a href='{site}/terms.html'>Terms</a> · <a href='{site}/privacy.html'>Privacy</a></p>")
 
 
@@ -113,7 +113,7 @@ def _sample_body(site: str) -> str:
         f"<li>National Tax Agency, Corporate Number Publication Site: <a href='{nta}' rel='nofollow'>record {s['corp_no']}</a></li>"
         f"<li>National Tax Agency, Qualified Invoice Issuer Publication Site: <a href='{inv}' rel='nofollow'>{s['invoice_no']}</a></li>"
         "<li>Financial Services Agency, EDINET (large shareholding reports, filer code list)</li>"
-        "<li>Data used under the Public Data License 1.0. Translated and arranged by Japan Stake Watch.</li></ul>"
+        "<li>Data used under the Public Data License 1.0. Translated and arranged by Japan Ownership Ledger.</li></ul>"
         f"<div class='offer'><h3>Want this for another Japanese company?</h3><p>Reports will cost {PRICE} per company and arrive in minutes.</p>"
         f"<a class='btn' href='{site}/report/?from=sample'>Join the waitlist</a><p class='fine'>No payment is taken now.</p></div>")
 
@@ -176,6 +176,6 @@ def build(out: str, site: str, css: str = "", verify_meta: str = "", site_user: 
         "<div class='subscribe'><h3>Get notified at launch</h3>" + _waitlist_form("guide") + _fine(site) + "</div>"
         "<p class='small muted'>Sources: National Tax Agency (Corporate Number Publication Site, Qualified Invoice Issuer Publication Site) "
         "and EDINET (Financial Services Agency), Public Data License 1.0. This page is a guide, not legal advice. "
-        "Operated by Japan Stake Watch.</p>")
+        "Operated by Japan Ownership Ledger.</p>")
     open(f"{out}/check/index.html", "w").write(layout.page(site, "check/", title, desc, body, crumbs=[(None, "Company check guide")]))
     return [(f"{site}/check/", None), (f"{site}/{SAMPLE_PATH}", None), (f"{site}/report/", None)]

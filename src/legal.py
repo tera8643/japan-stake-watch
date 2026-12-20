@@ -5,7 +5,7 @@ UPDATED = "2026-12-18"
 
 PRIVACY = f"""<div class='prose'>
 <p class='muted'>Last updated: {UPDATED}</p>
-<p class='lead'>Japan Stake Watch is a small, independently run publication based in Japan. This policy explains what personal data we collect, why, and what you can do about it.</p>
+<p class='lead'>Japan Ownership Ledger is a small, independently run publication based in Japan. This policy explains what personal data we collect, why, and what you can do about it.</p>
 
 <h2>What we collect</h2>
 <ul>
@@ -53,7 +53,7 @@ PRIVACY = f"""<div class='prose'>
 
 TERMS = f"""<div class='prose'>
 <p class='muted'>Last updated: {UPDATED}</p>
-<p class='lead'>These terms apply to the Japan Stake Watch website and email digest (the “Service”). By using the Service you agree to them.</p>
+<p class='lead'>These terms apply to the Japan Ownership Ledger website and email digest (the “Service”). By using the Service you agree to them.</p>
 
 <h2>1. What the Service is</h2>
 <p>The Service publishes factual English summaries of large shareholding reports filed with the Financial Services Agency of Japan on EDINET. It is currently free.</p>
@@ -68,13 +68,13 @@ Nothing in the Service is an offer or solicitation to buy or sell any security. 
 Always check the original filing (linked from every row) before relying on any information. The Service is provided “as is”, without warranties of any kind.</p>
 
 <h2>4. Limitation of liability</h2>
-<p>To the fullest extent permitted by law, Japan Stake Watch is not liable for any loss or damage arising from the use of, or inability to use, the Service or any information in it,
+<p>To the fullest extent permitted by law, Japan Ownership Ledger is not liable for any loss or damage arising from the use of, or inability to use, the Service or any information in it,
 including investment losses. Where liability cannot be excluded, it is limited to the amount you paid for the Service (zero for free use).</p>
 
 <h2>5. Data source and licence</h2>
 <p>Source: EDINET, operated by the Financial Services Agency of Japan, used under the
 <a href='https://www.digital.go.jp/resources/open_data/public_data_license_v1.0' rel='nofollow noopener'>Public Data License 1.0</a>.
-The content has been translated, summarised and edited by Japan Stake Watch; it is not the original government data, and the Financial Services Agency is not responsible for it.</p>
+The content has been translated, summarised and edited by Japan Ownership Ledger; it is not the original government data, and the Financial Services Agency is not responsible for it.</p>
 
 <h2>6. Your use of the content</h2>
 <p>You may read the Service, forward individual emails and quote short excerpts with a link to the source. Do not republish the Service in bulk, resell it, or present it as your own.

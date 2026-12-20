@@ -1,2 +1,4 @@
 until: 2026-12-27
 **Correction:** in the digest for the week ending 2026-12-19, 32 filings made by listed companies were shown under the filer's own name instead of the company whose shares were reported (for example, a filing by Mitsui Chemicals on Moriroku was listed as Mitsui Chemicals). The extraction has been fixed and the website pages have been corrected. We apologise for the error.
+
+**New name:** Japan Stake Watch is now **Japan Ownership Ledger**, to avoid confusion with other publications of similar name. Same email, same website, nothing for you to do. New on the site: an [activist investor tracker](https://tera8643.github.io/japan-stake-watch/activists/), a [tender offer tracker](https://tera8643.github.io/japan-stake-watch/tender-offers.html) and [search](https://tera8643.github.io/japan-stake-watch/search.html) by company name or securities code.

@@ -11,6 +11,7 @@ import datetime as dt, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names as names_mod
 import stakewatch as sw
+import tob
 
 STATE = "data/backfill_state.json"
 
@@ -84,9 +85,13 @@ def run(key: str, today: dt.date, budget_min: float, target_days: int) -> dict:
 def main() -> int:
     key = os.environ["EDINET_API_KEY"]
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    sw.NAMES = names_mod.Names(cache=names_mod.CACHE_BF, extra_caches=(names_mod.CACHE,))
+    # 公開買付の過去分（書類一覧だけなので1日1回の呼び出し。2年分でも数分）
+    ts = tob.backfill(key, dt.date.today(), sw.list_tob, sw.NAMES, budget_sec=int(os.environ.get("TOB_SEC", "300")),
+                      target_days=int(os.environ.get("TARGET_DAYS", "730")))
+    print(f"tender offers backfill: next={ts.get('next')} added={ts.get('added')} done={ts.get('done', False)}")
     if state.get("done"):
         print("backfill already complete"); return 0
-    sw.NAMES = names_mod.Names(cache=names_mod.CACHE_BF, extra_caches=(names_mod.CACHE,))
     st = run(key, dt.date.today(), float(os.environ.get("BUDGET_MIN", "45")), int(os.environ.get("TARGET_DAYS", "730")))
     # 取り込んだ会社の英語名を探す（backfill専用のキャッシュと索引に書く。日次実行のファイルとは別なので同時でも衝突しない）
     codes = [i["code"] for f in sorted(os.listdir("data/filings"), reverse=True) if f.endswith(".json")
