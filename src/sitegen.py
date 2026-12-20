@@ -11,7 +11,7 @@ import names as names_mod
 import checkpage  # 需要テスト: 英語チェックレポート
 import propage  # 需要テスト: 有料版Proの事前登録
 import guides  # 検索流入用の解説・ランキング・CSV
-from stakewatch import nfkc, check_item, highlights, consistency_notes
+from stakewatch import nfkc, check_item, highlights, consistency_notes, purpose_en
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
 SIGNUP = os.environ.get("SIGNUP_URL") or "https://buttondown.com/japanstakewatch"
@@ -270,9 +270,26 @@ def _localise(i, nm: names_mod.Names):
     f = nfkc(i["filer"])
     if f in names_mod_EMPTY:
         f = nfkc(i.get("filer_ja") or "") or "Filer name not provided"
-    i["filer"] = f
+    i["filer"] = person_case(f)
     i["purpose"] = PURPOSE_FIX.get(i["purpose"], i["purpose"])
+    if i["purpose"] != ACTIVIST_LONG and not i["purpose"].startswith("May make"):
+        # 分類ルールの改善を過去データにも反映（保存されている日本語の保有目的から分類し直す）
+        p = purpose_en(i.get("purpose_ja") or "")
+        if p not in ("Other (see original filing)", "Not stated") or i["purpose"].startswith("Other"):
+            i["purpose"] = p
     return i
+
+
+CORP = re.compile(r"\b(CO|LTD|INC|LLC|LLP|PLC|GK|KK|K\.K|CORP|CORPORATION|COMPANY|LIMITED|FUND|LP|L\.P|CAPITAL|HOLDINGS?|PARTNERS|MANAGEMENT|TRUST|BANK|"
+                  r"SECURITIES|INVESTMENTS?|ASSET|GROUP|PTE|SA|AG|AB|GMBH|NV|BV|ASSOCIATION|ADVISORS|FOUNDATION|INTERNATIONAL|JAPAN)\b", re.I)
+
+
+def person_case(name: str) -> str:
+    """「YOSHIKAWA MOTOHIRO」のような全大文字の個人名を「Yoshikawa Motohiro」に揃える（会社名は変えない）。"""
+    w = name.split()
+    if name.isupper() and 2 <= len(w) <= 3 and all(x.isalpha() for x in w) and not CORP.search(name):
+        return " ".join(x.capitalize() for x in w)
+    return name
 
 
 names_mod_EMPTY = {"", "-", "－", "―", "—"}
@@ -280,6 +297,7 @@ names_mod_EMPTY = {"", "-", "－", "―", "—"}
 
 def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlInfo.csv") -> int:
     nm = names_mod.Names(codelist, cache=os.path.join(os.path.dirname(data_dir.rstrip("/")) or ".", "names_en.json"),
+                         extra_caches=(os.path.join(os.path.dirname(data_dir.rstrip("/")) or ".", "names_en_bf.json"),),
                          override=os.path.join(os.path.dirname(data_dir.rstrip("/")) or ".", "names_override.csv"))
     by_co, seen, weeks, months = defaultdict(list), set(), {}, {}
     all_raw = []

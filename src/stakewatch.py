@@ -125,16 +125,21 @@ def extract(rows: list[dict]) -> dict:
 PURPOSE_MAP = [
     (r"重要提案行為", "May make proposals to management"),
     (r"公開買付|非公開化|子会社化|完全子会社|株式交換", "Tender offer / taking private / making it a subsidiary"),
-    (r"経営参加|経営参画|経営に参(画|加)|経営への(関与|参加)|経営権", "Management participation"),
-    (r"金融商品取引業|証券業務|商品在庫|一時保有|一時的な保有|トレーディング|マーケットメイク|貸株|借株", "Securities business (trading inventory / stock lending)"),
-    (r"投資一任|顧客.*(資産|代理)|(代理|委託).*顧客|運用財産|ファンドの運用", "Pure investment for clients (asset manager)"),
-    (r"政策投資|取引関係|戦略的(な)?関係|事業上の関係|業務上の関係|事業面|協業|取引先", "Strategic / business-relationship holding"),
+    (r"経営参加|経営参画|経営支援|事業育成|経営に参(画|加)|経営への(関与|参加)|経営権", "Management participation"),
+    (r"退職給付信託|年金信託", "Retirement benefit (pension) trust"),
+    (r"スポンサー", "REIT sponsor holding"),
+    (r"財団|基本財産|基本財源|社会貢献", "Foundation endowment"),
+    (r"信託財産|信託業務|受託資産|ストックオプションの受託", "Held as trustee (trust assets)"),
+    (r"グループの資産運用|管理下にあるファンド|投資事業(有限責任)?組合", "Pure investment for clients (asset manager)"),
+    (r"金融商品取引業|証券業務|ディーリング|短期売買|借入権|商品在庫|一時保有|一時的な保有|トレーディング|マーケットメイク|貸株|借株", "Securities business (trading inventory / stock lending)"),
+    (r"投資一任|消極的投資|顧客.*(資産|代理)|(代理|委託).*顧客|運用財産|ファンドの運用", "Pure investment for clients (asset manager)"),
+    (r"政策投資|政策保有|取引関係|グループ間取引|業務上の連携|良好な関係|関係(の)?(維持|強化)|シナジー|事業連携|戦略的(な)?関係|事業上の関係|業務上の関係|事業面|協業|取引先", "Strategic / business-relationship holding"),
     (r"資本(業務)?提携|業務提携|資本面.{0,10}提携|提携", "Capital / business alliance"),
     (r"親会社|母体企業|グループ会社|関係会社|持分法", "Parent / group company holding"),
     (r"建設的(な)?対話|エンゲージメント|助言|提案|アクティビズム", "Engagement / dialogue with management"),
-    (r"純投資|投資育成|投資目的|キャピタルゲイン", "Pure investment"),
-    (r"安定株主|長期(的に|的な|)保有|長期安定|経営の安定|安定化|継続保有", "Long-term stable shareholding"),
-    (r"役員|創業者|創業家|代表取締役|経営者|従業員持株|取引先持株|持株会", "Held by company officer / founder / shareholding association"),
+    (r"純投資|投資育成|投資目的|投資利益|キャピタルゲイン|配当(収入|収益)", "Pure investment"),
+    (r"安定株主|長期(的に|的な|)保有|長期安定|経営(全般)?の安定|安定化|継続保有", "Long-term stable shareholding"),
+    (r"役員|取締役として|創業者|創業家|代表取締役|経営者|従業員持株|取引先持株|持株会", "Held by company officer / founder / shareholding association"),
     (r"資産管理(会社)?|相続|親族|贈与", "Family / asset-management holding"),
     (r"新株予約権|転換社債|第三者割当", "Acquired via warrants / third-party allotment"),
     (r"担保", "Held as collateral"),
@@ -145,11 +150,13 @@ def purpose_en(text: str) -> str:
     """最初の文（「なお」「但し」以降の補足を除く）で分類し、決まらなければ全文で分類する。
     補足には「担保契約」「公開買付」など本来の保有目的ではない語がよく出るため。"""
     t = nfkc(text)
-    if not t or re.fullmatch(r"(該当事項(は)?(なし|ありません)|なし|-)。?", t):
+    if not t or re.fullmatch(r"・?(該当(事項)?(は)?(なし|無し|無|ありません)|なし|-)。?", t):
         return "Not stated"
     if re.search(r"重要提案行為", t):
         return PURPOSE_MAP[0][1]
-    main = re.split(r"。|なお、|但し、|ただし、", t)[0]
+    if re.fullmatch(r"(全(て|部)を)?売却(した|しました)(ため|為)。?", t):
+        return "Sold (no longer held)"
+    main = re.split(r"。|なお、|但し、|ただし、", t.lstrip("・"))[0]
     for scope in (main, t):
         for pat, en in PURPOSE_MAP:
             if re.search(pat, scope):
@@ -564,7 +571,7 @@ def write_summary(items: list[dict], n: int) -> None:
 
 def main() -> int:
     global NAMES
-    NAMES = names_mod.Names()
+    NAMES = names_mod.Names(extra_caches=(names_mod.CACHE_BF,))
     key = os.environ["EDINET_API_KEY"]
     mode = os.environ.get("MODE") or "weekly"  # weekly=無料版 / daily=有料速報
     # 週報は日本時間の実行日（土曜）まで7日分、日次は日本時間の前日分。再実行では END_DATE で同じ号を指定する

@@ -9,7 +9,7 @@ from __future__ import annotations
 import datetime as dt, json, os, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import names as names_mod  # noqa: F401  (英語名は日次の実行でまとめて探す。ここで書くと同時実行時に衝突するため)
+import names as names_mod
 import stakewatch as sw
 
 STATE = "data/backfill_state.json"
@@ -86,8 +86,14 @@ def main() -> int:
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     if state.get("done"):
         print("backfill already complete"); return 0
-    sw.NAMES = names_mod.Names()
+    sw.NAMES = names_mod.Names(cache=names_mod.CACHE_BF, extra_caches=(names_mod.CACHE,))
     st = run(key, dt.date.today(), float(os.environ.get("BUDGET_MIN", "45")), int(os.environ.get("TARGET_DAYS", "730")))
+    # 取り込んだ会社の英語名を探す（backfill専用のキャッシュと索引に書く。日次実行のファイルとは別なので同時でも衝突しない）
+    codes = [i["code"] for f in sorted(os.listdir("data/filings"), reverse=True) if f.endswith(".json")
+             for i in load(f"data/filings/{f}") if i.get("code")]
+    n = names_mod.resolve(sw.NAMES, list(dict.fromkeys(codes)), key, dt.date.today(), budget_sec=int(os.environ.get("NAMES_SEC", "600")),
+                          index_path=names_mod.INDEX_BF)
+    print(f"english names found: {n}")
     print(f"backfill: next={st['next']} days={st['days']} filings={st['filings']} done={st.get('done', False)}")
     return 0
 
