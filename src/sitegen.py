@@ -14,6 +14,7 @@ import guides  # 検索流入用の解説・ランキング・CSV
 import edge  # 公開買付・アクティビスト追跡・サイト内検索
 import tob as tob_mod
 import questions as qa_mod  # 読者の質問コーナー
+import ja as ja_mod  # 日本語版（主要ページ）
 import explain  # 初心者向けの読み解き・続きのある話・フォロー
 from stakewatch import nfkc, check_item, highlights, consistency_notes, purpose_en
 
@@ -621,6 +622,28 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
           "Questions from readers about Japanese large shareholding reports, activist investors and tender offers, answered in plain English.",
           qa_mod.page_body(SITE, qa_mod.load(os.path.join(root, "questions.json"))), crumbs=[(None, "Reader questions")])
     urls.append((f"{SITE}/questions.html", None))
+    # 日本語版（トップ・はじめての方へ・進行中の動き・読者の質問）
+    for d in ("ja", "ja/start"):
+        os.makedirs(f"{out}/{d}", exist_ok=True)
+
+    def write_ja(path, title, desc, body, **kw):
+        fn = (path + "index.html") if path.endswith("/") else path
+        open(f"{out}/{fn}", "w").write(layout.page_ja(SITE, path, title, desc, body, updated=newest, **kw))
+        urls.append((f"{SITE}/{path}", newest if path in ("ja/", "ja/developing.html") else None))
+
+    ja_hero, ja_body = ja_mod.top(SITE, latest_wk, weeks.get(latest_wk, []), None, stories, latest, len(all_items), len(by_co), since, newest, highlights)
+    write_ja("ja/", "日本企業の大量保有報告書（5%ルール）を毎日読み解く台帳",
+             "上場企業の株を5%超保有した者の届け出（大量保有報告書・変更報告書）を毎営業日に集め、買い増し・売却・アクティビストの動きを会社ごとに記録。法律上の節目に照らした読み解き付き。",
+             ja_body, hero=ja_hero, h1="")
+    write_ja("ja/start/", "大量保有報告書の読み方：3分でわかる5%ルール",
+             "5%ルールとは何か、届け出の1行の読み方、3分の1・過半数・3分の2・90%という持ち分の節目が持つ意味を、3分で。",
+             ja_mod.start(SITE, ex, len(all_items), len(by_co), since), h1="3分でわかる、台帳の読み方", crumbs=[(None, "はじめての方へ")])
+    write_ja("ja/developing.html", "進行中の動き：買い増しが続く大株主・節目を越えた保有",
+             "何度も買い増しているアクティビストや、3分の1・過半数などの節目を越えたばかりの保有を、規則に基づいて一覧に。次の節目までの距離付き。",
+             ja_mod.developing(SITE, stories), crumbs=[(None, "進行中の動き")])
+    write_ja("ja/questions.html", "読者の質問：大量保有報告書・アクティビスト・TOB",
+             "大量保有報告書やアクティビスト、公開買付についての読者の質問に、わかりやすくお答えします。",
+             ja_mod.questions_page(SITE, qa_mod.load(os.path.join(root, "questions.json"))), crumbs=[(None, "読者の質問")])
     open(f"{out}/ledger.json", "w").write(explain.ledger_json(by_co, by_filer, newest))
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger", "url": f"{SITE}/",
                 "description": "Weekly English digest of Japan's large shareholding reports (5% rule)."},

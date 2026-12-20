@@ -132,7 +132,7 @@ footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:
 }
 @media(max-width:700px){
  body{font-size:16.5px}.wrap{padding:0 18px}
- .topline .wrap span:last-child{display:none}
+ .topline .wrap>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
  header.site .mast{padding-top:16px;padding-bottom:10px;gap:12px}.brand .name{font-size:25px}.brand .tag{font-size:13px}
  nav.main{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-top:4px}nav.main a{white-space:nowrap}
  .lead{font-size:18px}h2{font-size:22px}
@@ -169,6 +169,8 @@ nav.main a:first-child{font-weight:600;color:var(--ink)}
 .askrow input{flex:1 1 220px;border:0;padding:11px 12px;font:15px var(--sans);background:#fff;border-radius:0}
 .askrow button{border:0;background:var(--ink);color:var(--paper);font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:11px 18px;cursor:pointer}
 .askrow button:hover{background:var(--red)}article.qa{border-bottom:1px solid var(--rule);padding:6px 0 14px}article.qa h3{font:400 20px/1.35 var(--serif)}
+.lang{display:flex;gap:0;flex:0 0 auto;text-transform:none;letter-spacing:.02em}
+.lang a,.lang b{padding:0 0 0 12px;text-decoration:none;color:var(--muted)}.lang b{color:var(--ink);font-weight:600}.lang a:hover{color:var(--red)}
 /* ---- 初めての読者・また来る読者のための部品（2026-12 追加） ---- */
 .tip{position:relative;cursor:help;border-bottom:1px dotted var(--muted)}
 .tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:260px;white-space:normal;
@@ -216,7 +218,7 @@ ol.rungs{padding-left:20px;max-width:820px}ol.rungs li{margin:8px 0;font-size:16
 
 # フォロー（ブラウザ内保存のみ・登録不要）と「前回の訪問以降」の印。外部送信は一切しない。
 JS = """<script>(function(){
-var L=window.localStorage,b=document.body,newest=b.getAttribute('data-newest')||'',site=b.getAttribute('data-site')||'';
+var JA=document.documentElement.lang==='ja',L=window.localStorage,b=document.body,newest=b.getAttribute('data-newest')||'',site=b.getAttribute('data-site')||'';
 function get(k,d){try{var v=JSON.parse(L.getItem(k));return v==null?d:v}catch(e){return d}}
 function put(k,v){try{L.setItem(k,JSON.stringify(v))}catch(e){}}
 var prev='';try{prev=sessionStorage.getItem('jol_prev');if(prev===null){prev=get('jol_seen','');sessionStorage.setItem('jol_prev',prev)}}catch(e){prev=''}
@@ -225,7 +227,7 @@ var fol=get('jol_follow',{}),pk=b.getAttribute('data-k');
 if(location.pathname.indexOf('/start/')>=0)put('jol_started',1);
 var nx=document.getElementById('newbar-x');if(nx)nx.addEventListener('click',function(){put('jol_started',1);document.getElementById('newbar').style.display='none'});
 if(pk&&fol[pk]&&newest){fol[pk].s=newest;put('jol_follow',fol)}
-function paint(x){var on=!!fol[x.getAttribute('data-k')];x.textContent=on?'Following':'Follow';x.setAttribute('aria-pressed',on?'true':'false')}
+function paint(x){var on=!!fol[x.getAttribute('data-k')];x.textContent=on?(JA?'フォロー中':'Following'):(JA?'フォローする':'Follow');x.setAttribute('aria-pressed',on?'true':'false')}
 var btns=document.querySelectorAll('button.follow');
 for(var i=0;i<btns.length;i++){(function(x){paint(x);x.addEventListener('click',function(){var k=x.getAttribute('data-k');
  if(fol[k])delete fol[k];else fol[k]={n:x.getAttribute('data-n'),s:newest};put('jol_follow',fol);
@@ -233,23 +235,33 @@ for(var i=0;i<btns.length;i++){(function(x){paint(x);x.addEventListener('click',
 if(prev){var trs=document.querySelectorAll('tr[data-d]');for(var t=0;t<trs.length;t++)if(trs[t].getAttribute('data-d')>prev)trs[t].className+=' fresh'}
 var data=null;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function fmt(r,c){return (r==null?'':r.toFixed(2)+'%')+(c==null?' (new 5%+)':c>0?' (+'+c.toFixed(2)+'pt)':c<0?' ('+c.toFixed(2)+'pt)':'')}
+function fmt(r,c){return (r==null?'':r.toFixed(2)+'%')+(c==null?(JA?'（新規5%超）':' (new 5%+)'):c>0?' (+'+c.toFixed(2)+'pt)':c<0?' ('+c.toFixed(2)+'pt)':'')}
 function render(){var M=document.querySelectorAll('.mine'),S=document.querySelectorAll('.since');if(!M.length&&!S.length)return;
  var keys=Object.keys(fol),fh=document.getElementById('followhint');if(fh)fh.style.display=keys.length?'none':'';
  if(!data){if(prev&&prev<newest||keys.length){fetch(site+'/ledger.json').then(function(r){return r.json()}).then(function(j){data=j;render()}).catch(function(){})}return}
  var n=0;if(prev&&prev<newest)for(var d in data.d)if(d>prev)n+=data.d[d];
- for(var a=0;a<S.length;a++){var s=S[a];s.textContent='';if(n){s.appendChild(el('b',null,n+' new filing'+(n>1?'s':'')+' since your last visit.'));
-  s.appendChild(document.createTextNode(' They are marked in red below.'))}}
+ for(var a=0;a<S.length;a++){var s=S[a];s.textContent='';if(n){s.appendChild(el('b',null,JA?'前回の訪問以降、新しい届け出が'+n+'件。':n+' new filing'+(n>1?'s':'')+' since your last visit.'));
+  s.appendChild(document.createTextNode(JA?' 下の表で赤く印を付けています。':' They are marked in red below.'))}}
  keys.sort(function(a,b){var x=(data[a[0]]||{})[a.slice(2)],y=(data[b[0]]||{})[b.slice(2)];return ((y&&y[1])||'').localeCompare((x&&x[1])||'')});
  for(var q=0;q<M.length;q++){var m=M[q];m.textContent='';if(!keys.length)continue;
- m.appendChild(el('h4',null,'Your ledger'));var ul=el('ul');
+ m.appendChild(el('h4',null,JA?'フォロー中':'Your ledger'));var ul=el('ul');
  keys.forEach(function(k){var t=k[0],id=k.slice(2),r=(data[t]||{})[id],li=el('li');
   var a=el('a',null,r?r[0]:fol[k].n);a.href=site+(t==='c'?'/company/'+id:'/filer/'+id)+'.html';li.appendChild(a);
   if(t==='c')li.appendChild(document.createTextNode(' '+id));
   if(r){var isnew=r[1]>(fol[k].s||'');if(isnew)li.className='new';
-   li.appendChild(el('small',null,(isnew?'New filing · ':'Latest · ')+r[1]+' · '+r[4]+' '+fmt(r[2],r[3])))}
+   li.appendChild(el('small',null,(isnew?(JA?'新しい届け出 · ':'New filing · '):(JA?'最新 · ':'Latest · '))+r[1]+' · '+r[4]+' '+fmt(r[2],r[3])))}
   ul.appendChild(li)});m.appendChild(ul)}}
 render()})()</script>"""
+
+# 日本語版があるページ（英語のパス → 日本語のパス）。それ以外のページの「日本語」は日本語版トップへ
+ALT_JA = {"": "ja/", "start/": "ja/start/", "developing.html": "ja/developing.html", "questions.html": "ja/questions.html"}
+
+
+def lang_switch(site: str, cur: str, en_path: str, ja_path: str) -> str:
+    en = "<b>English</b>" if cur == "en" else f"<a href='{site}/{en_path}' hreflang='en' lang='en'>English</a>"
+    ja = "<b lang='ja'>日本語</b>" if cur == "ja" else f"<a href='{site}/{ja_path}' hreflang='ja' lang='ja'>日本語</a>"
+    return f"<span class='lang' aria-label='Language'>{en}{ja}</span>"
+
 
 NAV = [("start/", "Start here"), ("developing.html", "Developing"), ("activists/", "Activists"), ("tender-offers.html", "Tender offers"),
        ("companies.html", "Companies"), ("filers.html", "Investors"), ("weeks.html", "Archive"), ("guide/", "Guides")]
@@ -303,6 +315,7 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"{VERIFY}<title>{t} | Japan Ownership Ledger</title><meta name='description' content='{html.escape(desc)}'>"
         f"<link rel='canonical' href='{html.escape(url)}'><link rel='icon' href=\"{FAVICON}\">"
+        + (f"<link rel='alternate' hreflang='en' href='{html.escape(url)}'><link rel='alternate' hreflang='ja' href='{site}/{ALT_JA[path]}'>" if path in ALT_JA else "") +
         f"<link rel='alternate' type='application/rss+xml' title='Japan Ownership Ledger weekly' href='{site}/feed.xml'>"
         f"<meta property='og:type' content='{og_type}'><meta property='og:site_name' content='Japan Ownership Ledger'>"
         f"<meta property='og:title' content='{t}'><meta property='og:description' content='{html.escape(desc)}'><meta property='og:url' content='{html.escape(url)}'>"
@@ -310,7 +323,8 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         "<meta name='twitter:card' content='summary_large_image'><meta name='theme-color' content='#faf7f0'>"
         f"<style>{CSS}</style>{ld_html}{analytics_tag()}</head><body data-newest='{html.escape(updated)}' data-site='{html.escape(site)}'"
         + (f" data-k='{html.escape(key)}'" if key else "") + ">"
-        + (f"<div class='topline'><div class='wrap'><span>Updated every business day · Tokyo</span><span>{html.escape(edition)}</span></div></div>" if edition else "")
+        + f"<div class='topline'><div class='wrap'><span>Updated every business day · Tokyo{(' · ' + html.escape(edition)) if edition else ''}</span>"
+        + lang_switch(site, "en", path, ALT_JA.get(path, "ja/")) + "</div></div>"
         + f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/'>{LOGO_SVG}<span><span class='name'>Japan Ownership Ledger</span>"
         "<span class='tag'>Japan's 5% shareholding filings, read in English</span></span></a>"
         f"<nav class='main' aria-label='Main'>{nav}</nav></div></header>"
@@ -337,3 +351,64 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"<li><a href='{site}/terms.html'>Terms of Use</a></li><li><a href='{site}/privacy.html'>Privacy Policy</a></li>"
         f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/questions.html'>Reader questions</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li><li><a href='{site}/pro/'>Pro (in preparation)</a></li></ul></div>"
         "</div></footer>" + JS + "</body></html>")
+
+
+# ---- 日本語版（主要ページのみ）。英語版と同じ紙面デザイン・同じJS（フォロー等）を使う ----
+NAV_JA = [("ja/start/", "はじめての方へ"), ("ja/developing.html", "進行中の動き"), ("ja/#latest", "最新の届け出"),
+          ("ja/questions.html", "読者の質問"), ("search.html", "会社・投資家を探す")]
+EN_OF_JA = {v: k for k, v in ALT_JA.items()}
+
+
+def page_ja(site: str, path: str, title: str, desc: str, body: str, hero: str = "", updated: str = "",
+            h1: str | None = None, crumbs: list[tuple[str, str]] | None = None) -> str:
+    t = html.escape(title)
+    url = f"{site}/{path}"
+    en = EN_OF_JA.get(path, "")
+    nav = "".join(f"<a href='{site}/{p}'>{label}</a>" for p, label in NAV_JA) + f"<a class='cta' href='{site}/ja/#subscribe'>無料で購読</a>"
+    cr = ""
+    if crumbs:
+        cr = f"<p class='crumbs'><a href='{site}/ja/'>トップ</a> / " + " / ".join(
+            (f"<a href='{site}/{p}'>{html.escape(n)}</a>" if p is not None else html.escape(n)) for p, n in crumbs) + "</p>"
+    head_h1 = "" if h1 == "" else f"<h1>{html.escape(h1 or title)}</h1>"
+    return (
+        "<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+        f"{VERIFY}<title>{t} | Japan Ownership Ledger</title><meta name='description' content='{html.escape(desc)}'>"
+        f"<link rel='canonical' href='{html.escape(url)}'><link rel='icon' href=\"{FAVICON}\">"
+        f"<link rel='alternate' hreflang='ja' href='{html.escape(url)}'><link rel='alternate' hreflang='en' href='{site}/{en}'>"
+        f"<meta property='og:type' content='website'><meta property='og:site_name' content='Japan Ownership Ledger'><meta property='og:locale' content='ja_JP'>"
+        f"<meta property='og:title' content='{t}'><meta property='og:description' content='{html.escape(desc)}'><meta property='og:url' content='{html.escape(url)}'>"
+        f"<meta property='og:image' content='{site}/og.png'><meta name='twitter:card' content='summary_large_image'><meta name='theme-color' content='#faf7f0'>"
+        f"<style>{CSS}{CSS_JA}</style>{analytics_tag()}</head><body class='ja' data-newest='{html.escape(updated)}' data-site='{html.escape(site)}'>"
+        f"<div class='topline'><div class='wrap'><span>毎営業日更新 · 東京{(' · ' + html.escape(updated) + ' までのデータ') if updated else ''}</span>"
+        + lang_switch(site, "ja", en, path) + "</div></div>"
+        f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/ja/'>{LOGO_SVG}<span><span class='name'>Japan Ownership Ledger</span>"
+        "<span class='tag'>日本の大株主の届け出を、毎日読み解く台帳</span></span></a>"
+        f"<nav class='main' aria-label='メイン'>{nav}</nav></div></header>"
+        + ("" if path in ("ja/start/", "ja/") else
+           f"<div class='newbar' id='newbar'><div class='wrap'><p><b>はじめての方へ。</b>すべての届け出に共通するルール、1行の読み方、"
+           f"「3分の1」「過半数」の株が持つ力を、3分で。 <a href='{site}/ja/start/'>読み方を見る →</a></p>"
+           "<button type='button' id='newbar-x' aria-label='この案内を閉じる'>閉じる</button></div></div>"
+           "<script>try{if(localStorage.getItem('jol_started'))document.getElementById('newbar').style.display='none'}catch(e){}</script>")
+        + f"{hero}<main><div class='wrap'>{cr}{head_h1}{body}</div></main>"
+        "<footer class='site'><div class='wrap cols3'>"
+        "<div><h4>Japan Ownership Ledger</h4><p>金融庁のEDINETに提出された大量保有報告書（いわゆる5%ルール）を、毎営業日に読み取って整理する独立した台帳です。"
+        "公開された届け出の事実のみを扱い、投資助言や特定の銘柄の売買の勧誘ではありません。</p>"
+        "<p>出典：EDINET（金融庁）、公共データ利用規約（第1.0版）に基づき利用。Japan Ownership Ledger が加工・編集したもので、元の行政データそのものではありません。</p></div>"
+        f"<div><h4>日本語で読む</h4><ul><li><a href='{site}/ja/start/'>はじめての方へ（3分でわかる読み方）</a></li><li><a href='{site}/ja/'>トップ</a></li>"
+        f"<li><a href='{site}/ja/developing.html'>進行中の動き</a></li><li><a href='{site}/ja/questions.html'>読者の質問</a></li></ul></div>"
+        f"<div><h4>英語版（全ページ）</h4><ul><li><a href='{site}/companies.html'>会社一覧</a></li><li><a href='{site}/activists/'>アクティビスト一覧</a></li>"
+        f"<li><a href='{site}/tender-offers.html'>公開買付（TOB）</a></li><li><a href='{site}/weeks.html'>週ごとの記録</a></li>"
+        f"<li><a href='{site}/about.html'>集計方法・免責事項</a></li><li><a href='{site}/terms.html'>利用規約</a></li><li><a href='{site}/privacy.html'>プライバシーポリシー</a></li></ul></div>"
+        "</div></footer>" + JS + "</body></html>")
+
+
+CSS_JA = """
+body.ja tr.fresh td.date::after{content:"前回の訪問以降";letter-spacing:.02em}body.ja button.follow{letter-spacing:.04em}
+body.ja{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;
+ font-size:16px;line-break:strict;overflow-wrap:anywhere;color:var(--ink)}
+body.ja h1,body.ja h2,body.ja h3,body.ja .story h3,body.ja .subscribe h3,body.ja .ask h3,body.ja ol.brief li::before,body.ja .stat b{
+ font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",var(--serif);font-weight:600}
+body.ja h1{font-weight:700}body.ja .lead{font-size:18px}body.ja ol.brief li{font-size:16.5px}body.ja ol.brief .why{font-style:normal}
+body.ja .lead{line-height:1.75}body.ja p,body.ja li{line-height:1.85}body.ja h1{line-height:1.3;letter-spacing:.01em}
+body.ja .kicker,body.ja nav.main{letter-spacing:.06em}body.ja ol.brief li{line-height:1.7}
+"""
