@@ -75,7 +75,7 @@ def next_mark(r: float):
 
 
 # ---- 所有のはしご（サイト共通の図） ----
-def ladder_svg(markers, big: bool = False, caption: str = "") -> str:
+def ladder_svg(markers, big: bool = False, caption: str = "", shorts: dict | None = None) -> str:
     """markers: [(ラベル, 割合)] 最大3つ。0〜100%の目盛りに節目と保有者を置く。"""
     W = 760 if big else 640
     L, R = 14, 14
@@ -92,7 +92,7 @@ def ladder_svg(markers, big: bool = False, caption: str = "") -> str:
         if big or v != 10.0 or not any(m[1] and abs(m[1] - 7.5) < 4 for m in markers):
             g.append(f"<text x='{x(v):.1f}' y='{base + 22}' text-anchor='middle' class='lm'>{MARK_LABEL[v]}{'%' if v in (5.0, 10.0, 90.0) else ''}</text>")
         if big:
-            g.append(f"<text x='{x(v):.1f}' y='{base + (50 if v == 10.0 else 37)}' text-anchor='{'start' if v == 10.0 else 'middle'}' class='ls'>{short}</text>")
+            g.append(f"<text x='{x(v):.1f}' y='{base + (50 if v == 10.0 else 37)}' text-anchor='{'start' if v == 10.0 else 'middle'}' class='ls'>{(shorts or {}).get(v, short)}</text>")
     g.append(f"<text x='{L}' y='{base + 22}' class='lm'>0</text><text x='{W - R}' y='{base + 22}' text-anchor='end' class='lm'>100%</text>")
     for n, (name, v) in enumerate(markers[:3]):
         if v is None:

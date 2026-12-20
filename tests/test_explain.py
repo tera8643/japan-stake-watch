@@ -42,3 +42,12 @@ def test_reader_questions(tmp_path):
     body = questions.page_body("https://s", qs)
     assert "Why &lt;b&gt;?" in body and "href='https://x.example/g'" in body
     assert "reader-question" in questions.ask_box("https://s", "home")
+
+
+def test_japanese_meaning_and_names():
+    import ja
+    i = item(34.0, 30.0, 4.0)
+    assert ja.meaning(i).startswith("3分の1を超えた")
+    i2 = dict(item(6.0, None, None), issuer_ja="株式会社テスト", filer_ja="テスト投資", url="https://x")
+    assert ja.co(i2) == "株式会社テスト" and ja.filer(i2) == "テスト投資"
+    assert "新規5%超" in ja.rows("https://s", [i2])
