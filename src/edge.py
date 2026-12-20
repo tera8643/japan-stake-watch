@@ -155,8 +155,13 @@ def activists(site, out, items, write, rows, filer_link, newest) -> list:
 # --- 1. 公開買付 -----------------------------------------------------------------
 def tender_offers(site, out, tob_items, write, nm, codes_with_page, newest) -> tuple[list, dict]:
     """公開買付の一覧ページを作り、会社ページ用の欄（証券コード→HTML）を返す。"""
-    if not tob_items:
-        return [], {}
+    if not tob_items:  # 取り込み開始直後（ナビのリンク先が404にならないよう、ページだけは作る）
+        write("tender-offers.html", "Tender offers in Japan (TOB tracker, in English)",
+              "Every tender offer (TOB) for a Japanese listed company filed on EDINET: target, bidder, status and links to the filings, updated daily.",
+              "<p class='lead'>Tender offers (TOBs) for Japanese listed companies, from EDINET. We started collecting them in December 2026 and are loading "
+              "the past two years; the list appears here within a few days and is then updated every business-day morning, Tokyo time.</p>"
+              + layout.subscribe_box(site, "tob"), crumbs=[(None, "Tender offers")])
+        return [(f"{site}/tender-offers.html", newest)], {}
 
     def tname(d):
         if d.get("code") and nm is not None:
