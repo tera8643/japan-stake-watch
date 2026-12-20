@@ -320,3 +320,15 @@ def test_source_counts_no_personal_data():
     assert rows[0] == ("regular", "company", "", "", "/company/1234.html", 2)
     assert ("unactivated", "", "", "news.ycombinator.com", "", 1) in rows
     assert "a@x.com" not in repr(rows)
+
+
+def test_cross_shareholding_and_indexnow_new_urls():
+    import guides, indexnow
+    it = {"submitted": "2026-12-10 10:00", "purpose": "Strategic / business-relationship holding", "is_amendment": False, "ratio": 4.5, "ratio_prev": 6.0,
+          "change": -1.5, "code": "1234", "filer": "A Bank, Ltd.", "issuer": "Co", "activist_flag": False, "url": "u", "doc_id": "d"}
+    body, qas = guides.guide_cross("S", [it], lambda v, **k: f"ROWS{len(v)}")
+    assert "fell below 5%" in body and "ROWS1" in body and len(qas) == 3
+    old = "<url><loc>https://x/a.html</loc></url>"
+    new = old + "<url><loc>https://x/b.html</loc><lastmod>2020-01-01</lastmod></url>"
+    assert indexnow.new_urls(new, old) == ["https://x/b.html"]
+    assert indexnow.new_urls(new, "") == []  # 以前のsitemapが取れない時は全件送らない

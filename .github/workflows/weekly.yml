@@ -63,6 +63,12 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://tera8643.github.io/japan-stake-watch' }}
           SIGNUP_URL: ${{ vars.SIGNUP_URL || 'https://buttondown.com/japanstakewatch' }}
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}   # 任意: Cloudflare Web Analytics（無料）。未設定なら解析なし
+      - name: remember the live sitemap (to find new pages for IndexNow)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: curl -sfL "${SITE_URL:-https://tera8643.github.io/japan-stake-watch}/sitemap.xml" -o /tmp/old_sitemap.xml || true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
       - uses: actions/upload-pages-artifact@v3
         if: ${{ !cancelled() }}
         with: { path: docs }
@@ -71,6 +77,6 @@ jobs:
       - name: notify search engines (IndexNow, free)
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python src/indexnow.py docs
+        run: python src/indexnow.py docs /tmp/old_sitemap.xml
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://tera8643.github.io/japan-stake-watch' }}

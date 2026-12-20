@@ -27,7 +27,64 @@ GUIDES = [  # (path, title, short description)
      "Where to look up who owns 5% or more of a Japanese listed company, in English: EDINET, annual reports and this site's company pages."),
     ("guide/activist-investors-in-japan.html", "Activist investors in Japan: who discloses proposals to management",
      "Which filers state in their 5% filings that they may make important proposals to management, which companies they target, and how to read the flag."),
+    ("guide/cross-shareholding-unwinding-japan.html", "Cross-shareholding unwinding in Japan: strategic holders selling down",
+     "Tracking Japanese cross-shareholdings being sold: 5% filings by strategic and business-relationship holders that cut or exit their stakes, updated every week."),
 ]
+
+import re as _re
+_CORP = _re.compile(r"(co\.|ltd|inc\b|corp|bank|k\.k|llc|limited|holdings|company|insurance|group|trust|株式会社|銀行|保険|信託|組合)", _re.I)
+
+
+def is_company(name: str) -> bool:
+    """持ち合いは会社同士の話なので、個人（創業者など）の報告は除く。"""
+    return bool(_CORP.search(name or ""))
+
+
+STRATEGIC = {"Strategic / business-relationship holding", "Long-term stable shareholding", "Capital / business alliance"}
+
+
+def guide_cross(site, items, rows):
+    """持ち合い・政策保有株の売却（保有目的が政策・取引関係・安定株主・提携の報告で、割合が減ったもの）。"""
+    v = [i for i in items if i["purpose"] in STRATEGIC and not i.get("is_amendment") and i["ratio"] is not None and is_company(i["filer"])]
+    newest = max((i["submitted"][:10] for i in items), default="")
+    cut = (dt.date.fromisoformat(newest) - dt.timedelta(days=365)).isoformat() if newest else ""
+    v = [i for i in v if i["submitted"][:10] >= cut]
+    downs = [i for i in v if (i["change"] or 0) < 0]
+    ups = [i for i in v if (i["change"] or 0) > 0]
+    exits = [i for i in downs if i["ratio"] < 5 and (i.get("ratio_prev") or 0) >= 5]
+    by_m = defaultdict(lambda: [0, 0, 0])
+    for i in downs:
+        by_m[i["submitted"][:7]][0] += 1
+    for i in exits:
+        by_m[i["submitted"][:7]][1] += 1
+    for i in ups:
+        by_m[i["submitted"][:7]][2] += 1
+    mt = "".join(f"<tr><td class='lead-cell' data-label='Month'>{dt.date.fromisoformat(m + '-01').strftime('%B %Y')}</td><td class='num' data-label='Cuts'>{a}</td>"
+                 f"<td class='num' data-label='Below 5%'>{b}</td><td class='num' data-label='Increases'>{c}</td></tr>" for m, (a, b, c) in sorted(by_m.items(), reverse=True))
+    biggest = sorted(downs, key=lambda i: i["change"])[:25]
+    latest = sorted(downs, key=lambda i: i["submitted"], reverse=True)[:60]
+    body = f"""<div class='prose'>
+<p class='lead'>Japanese companies have long held shares in their business partners, banks and customers. These cross-shareholdings (政策保有株式) are being reduced
+under the Corporate Governance Code and pressure from investors. When such a holder owns 5% or more, every cut of one point or more shows up in a large shareholding report.
+This page tracks those sales from the filings.</p>
+<p>A filing is counted here when its stated purpose is a strategic or business-relationship holding, a long-term stable shareholding, or a capital or business alliance, the filer is a company (not an individual), and the stake fell.
+Holdings below 5% are not reported, so this shows only the larger blocks.</p></div>
+<div class='stats'><div class='stat'><b>{len(downs)}</b><span>cuts by strategic holders</span></div><div class='stat'><b>{len(exits)}</b><span>fell below 5%</span></div>
+<div class='stat'><b>{len(ups)}</b><span>increases</span></div><div class='stat'><b>{len({i['code'] for i in downs})}</b><span>companies affected</span></div>
+<div class='stat'><b>{len({i['filer'] for i in downs})}</b><span>selling holders</span></div></div>
+<p class='legend'>Last 12 months of filings tracked here ({cut} to {newest}). Amendments excluded.</p>
+""" + ((f"<h2>By month</h2><div class='tbl'><table class='data'><thead><tr><th>Month</th><th class='num'>Cuts</th><th class='num'>Fell below 5%</th>"
+         f"<th class='num'>Increases</th></tr></thead><tbody>{mt}</tbody></table></div>") if mt else "") \
+      + (("<h2>Largest reductions</h2>" + rows(biggest, with_company=True)) if biggest else "") \
+      + (("<h2>Latest sales by strategic holders</h2>" + rows(latest, with_company=True)) if latest else "<p>No sales by strategic holders in the filings tracked so far.</p>")
+    qas = [("What is cross-shareholding in Japan?",
+            "Cross-shareholdings (政策保有株式) are shares a company holds in business partners, banks or customers to support the relationship rather than for investment return. Japan's Corporate Governance Code asks companies to explain and reduce them."),
+           ("How can I track cross-shareholding sales?",
+            "Sales of blocks of 5% or more appear in large shareholding reports. This page lists filings by strategic and business-relationship holders whose stake fell, updated every week. Smaller sales appear only in annual reports."),
+           ("Does a sale by a strategic holder mean the shares were sold on the market?",
+            "Not necessarily. The shares may be sold on the market, through an offering, back to the company, or to another investor. Check the original filing and the company's announcements.")]
+    return body, qas
+
 
 
 def _a(site, path, text):
@@ -335,6 +392,7 @@ def build(site, out, items, write, rows, filer_link, stats, n_companies):
         GUIDES[1][0]: lambda: guide_read(site, items, rows),
         GUIDES[2][0]: lambda: guide_find(site, items, rows, n_companies),
         GUIDES[3][0]: lambda: guide_activists(site, items, rows, filer_link),
+        GUIDES[4][0]: lambda: guide_cross(site, items, rows),
     }
     for path, title, desc in GUIDES:
         body, qas = makers[path]()
