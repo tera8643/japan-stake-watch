@@ -1,0 +1,27 @@
+name: watchdog
+# 見張り役: 週報が送れていなければ再実行、失敗は1回だけ自動再実行、続く失敗や無料枠の接近は Issue で知らせる（費用0円）
+on:
+  schedule:
+    - cron: "30 0,2,5,9 * * 6"   # 土曜 9:30 / 11:30 / 14:00 / 18:00 JST: 週報が送れたか確認
+    - cron: "15 23 * * *"        # 毎日 8:15 JST: 失敗の再実行・無料枠・定期実行の停止を確認
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: write   # 再実行・週報の起動
+  issues: write    # 知らせる
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python src/watchdog.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER_MENTION: "@${{ github.repository_owner }}"

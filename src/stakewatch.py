@@ -5,7 +5,7 @@ AI APIは使わず、構造化データを定型文で英語化する（費用0�
 """
 from __future__ import annotations
 import csv, glob, html, io, json, os, re, sys, unicodedata, zipfile, datetime as dt
-import urllib.request, urllib.parse, urllib.error
+import time, urllib.request, urllib.parse, urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names as names_mod
@@ -14,10 +14,36 @@ API = "https://api.edinet-fsa.go.jp/api/v2"
 LARGE_HOLDING_CODES = {"350", "360"}  # 350=大量保有報告書(変更報告書含む) 360=訂正
 
 
+JST = dt.timezone(dt.timedelta(hours=9))
+
+
+def today_jst() -> dt.date:
+    """日付は日本時間で決める（GitHubの起動が数時間遅れても、同じ号が同じ日付になる）。"""
+    return dt.datetime.now(JST).date()
+
+
+def _retry(fn, tries: int = 4, wait: float = 5.0):
+    """一時的な障害（混雑・タイムアウト・5xx・429）は待って再試行する。4xxの誤りはすぐ失敗させる。"""
+    for n in range(tries):
+        try:
+            return fn()
+        except urllib.error.HTTPError as e:
+            if e.code < 500 and e.code != 429 or n == tries - 1:
+                raise
+            print(f"retry after HTTP {e.code}", file=sys.stderr)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            if n == tries - 1:
+                raise
+            print(f"retry after {e}", file=sys.stderr)
+        time.sleep(wait * (3 ** n))
+
+
 def _get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "stakewatch/0.1"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+    def once():
+        req = urllib.request.Request(url, headers={"User-Agent": "stakewatch/0.1"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read()
+    return _retry(once)
 
 
 def list_filings(date: str, key: str) -> list[dict]:
@@ -362,7 +388,24 @@ def check_item(i: dict) -> str | None:
 
 def _bd_get(path: str, token: str) -> dict:
     req = urllib.request.Request(f"https://api.buttondown.com/v1/{path}", headers={"Authorization": f"Token {token}"})
-    return json.loads(urllib.request.urlopen(req, timeout=60).read())
+    return _retry(lambda: json.loads(urllib.request.urlopen(req, timeout=60).read()), tries=3)
+
+
+def already_sent(subject: str, token: str) -> bool:
+    """同じ件名のメールがButtondownに既にあるか（再実行で二重送信しないため）。確認できないときは例外にして送らない。"""
+    emails = _bd_get("emails", token).get("results", [])
+    return any(e.get("subject") == subject and e.get("status") not in ("draft",) for e in emails)
+
+
+def marker_path(end: dt.date, mode: str) -> str:
+    return f"data/sent/{end.isoformat()}-{mode}.json"
+
+
+def write_marker(end: dt.date, mode: str, status: str, reason: str = "") -> None:
+    """配信の結果を残す（sent=送信済み / stopped=安全装置で停止）。見張り役（watchdog）が読み、再実行や通知を判断する。"""
+    os.makedirs("data/sent", exist_ok=True)
+    json.dump({"status": status, "reason": reason, "at": dt.datetime.now(JST).isoformat(timespec="minutes")},
+              open(marker_path(end, mode), "w"), ensure_ascii=False)
 
 
 def record_metrics(token: str, today: str, path: str = "data/metrics.csv") -> None:
@@ -386,16 +429,47 @@ def record_metrics(token: str, today: str, path: str = "data/metrics.csv") -> No
 
 
 class QualityError(RuntimeError):
-    """品質基準を満たさないときに送信を止める（GitHubがオーナーに失敗メールを自動送信）。"""
+    """品質基準を満たさないときに送信を止める（GitHubがオーナーに失敗メールを自動送信）。
+    transient=True は一時的な障害の可能性が高いもの（時間をおいて再実行すれば直りうる）。"""
+    def __init__(self, msg: str, transient: bool = False):
+        super().__init__(msg)
+        self.transient = transient
 
 
-def quality_check(n_listed: int, items: list[dict], min_parse_rate: float = 0.7, max_held: float = 0.25) -> None:
+def weekly_baseline(history: list[dict], end: dt.date, weeks: int = 26) -> float | None:
+    """過去の週ごとの提出件数の中央値（直近26週、8週以上そろったときだけ）。急減を検知する基準にする。"""
+    counts: dict[str, int] = {}
+    start = end - dt.timedelta(days=7 * weeks)
+    seen = set()
+    for i in history:
+        if i.get("doc_id") in seen:  # 日次・週報・過去取り込みで同じ報告が重複して保存されている
+            continue
+        seen.add(i.get("doc_id"))
+        d = (i.get("submitted") or "")[:10]
+        try:
+            day = dt.date.fromisoformat(d)
+        except ValueError:
+            continue
+        if start < day <= end - dt.timedelta(days=7):
+            wk = (day + dt.timedelta(days=(4 - day.weekday()) % 7)).isoformat()  # その週の金曜で集計
+            counts[wk] = counts.get(wk, 0) + 1
+    vals = sorted(counts.values())
+    if len(vals) < 8:
+        return None
+    return float(vals[len(vals) // 2])
+
+
+def quality_check(n_listed: int, items: list[dict], min_parse_rate: float = 0.7, max_held: float = 0.25,
+                  baseline: float | None = None) -> None:
     """どれか1つでも満たさなければ送信しない（実行が失敗扱いになり、GitHubがオーナーにメールで知らせる）。"""
+    if baseline and n_listed < 0.3 * baseline:
+        raise QualityError(f"提出件数が普段より極端に少ない: {n_listed}件（過去26週の中央値 {baseline:.0f}件）", transient=True)
     if n_listed == 0:
-        raise QualityError("対象期間の提出が0件（API障害の可能性）")
+        raise QualityError("対象期間の提出が0件（API障害の可能性）", transient=True)
     ok = [i for i in items if not i.get("check")]
     if len(ok) / n_listed < min_parse_rate:
-        raise QualityError(f"検証を通った報告が少ない: {len(ok)}/{n_listed}")
+        # 取得失敗（items に入らなかった分）が多いなら一時的な障害、そうでなければ抽出の不具合
+        raise QualityError(f"検証を通った報告が少ない: {len(ok)}/{n_listed}", transient=len(items) < 0.9 * n_listed)
     if any(i.get("check") == "ratio out of range" for i in items):
         raise QualityError("0〜100%の範囲外の保有割合がある（抽出の不具合）")
     held = sum(1 for i in items if i.get("check"))
@@ -454,7 +528,12 @@ def main() -> int:
     NAMES = names_mod.Names()
     key = os.environ["EDINET_API_KEY"]
     mode = os.environ.get("MODE") or "weekly"  # weekly=無料版 / daily=有料速報
-    end = dt.date.fromisoformat(os.environ.get("END_DATE", (dt.date.today() - dt.timedelta(days=1 if mode == "daily" else 0)).isoformat()))
+    # 週報は日本時間の実行日（土曜）まで7日分、日次は日本時間の前日分。再実行では END_DATE で同じ号を指定する
+    end = dt.date.fromisoformat(os.environ.get("END_DATE") or (today_jst() - dt.timedelta(days=1 if mode == "daily" else 0)).isoformat())
+    if os.path.exists(marker_path(end, mode)) and os.environ.get("FORCE") != "1":
+        m = json.load(open(marker_path(end, mode)))
+        if m.get("status") in ("sent", "draft"):
+            print(f"{mode} {end} already done ({m['status']}); nothing to do"); return 0
     history = []
     for f in sorted(glob.glob("data/filings/*.json")):
         try:
@@ -471,21 +550,32 @@ def main() -> int:
     consistency_notes(items, history)
     write_summary(items, n)
     os.makedirs("data/filings", exist_ok=True)
-    json.dump(items, open(f"data/filings/{end.isoformat()}-{mode}.json", "w"), ensure_ascii=False, indent=1)
+    if items or n == 0:  # 一時的な障害で全件取得に失敗したときは、前回の保存データを空で上書きしない
+        json.dump(items, open(f"data/filings/{end.isoformat()}-{mode}.json", "w"), ensure_ascii=False, indent=1)
     if mode == "daily" and os.environ.get("PAID_ENABLED", "0") != "1":
         print("paid tier not enabled; data saved only"); return 0
     if mode == "daily" and n == 0:
         print("no filings (holiday?)"); return 0
     if mode == "weekly" and os.environ.get("BUTTONDOWN_API_KEY"):
-        record_metrics(os.environ["BUTTONDOWN_API_KEY"], dt.date.today().isoformat())
-    quality_check(n, items)
+        record_metrics(os.environ["BUTTONDOWN_API_KEY"], today_jst().isoformat())
+    try:
+        quality_check(n, items, baseline=weekly_baseline(history, end) if mode == "weekly" else None)
+    except QualityError as e:
+        if not e.transient:  # 抽出の不具合など、再実行しても直らないもの → 停止を記録（見張り役が通知し、再実行しない）
+            write_marker(end, mode, "stopped", str(e))
+        raise
     label = f"week ending {end.isoformat()}" if mode == "weekly" else f"daily alert {end.isoformat()}"
     web = f"{SITE}/week/{end.isoformat()}.html" if mode == "weekly" else SITE
     md = render(items, label, web_url=web)
     tok = os.environ.get("BUTTONDOWN_API_KEY")
+    subject = f"Japan Stake Watch | {label}"
     if tok:
-        post_buttondown(f"Japan Stake Watch | {label}", md, tok, os.environ.get("SEND_STATUS", "draft"),
-                        "premium" if mode == "daily" else None)
+        status = os.environ.get("SEND_STATUS", "draft")
+        if status != "draft" and already_sent(subject, tok):
+            print("already sent (found in Buttondown); not sending again")
+        else:
+            post_buttondown(subject, md, tok, status, "premium" if mode == "daily" else None)
+        write_marker(end, mode, "sent" if status != "draft" else "draft")
     print(f"{len(items)}/{n} filings")
     return 0
 
