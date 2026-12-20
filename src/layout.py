@@ -205,7 +205,8 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"<link rel='alternate' type='application/rss+xml' title='Japan Stake Watch weekly' href='{site}/feed.xml'>"
         f"<meta property='og:type' content='{og_type}'><meta property='og:site_name' content='Japan Stake Watch'>"
         f"<meta property='og:title' content='{t}'><meta property='og:description' content='{html.escape(desc)}'><meta property='og:url' content='{html.escape(url)}'>"
-        "<meta name='twitter:card' content='summary'><meta name='theme-color' content='#faf7f0'>"
+        f"<meta property='og:image' content='{site}/og.png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'>"
+        "<meta name='twitter:card' content='summary_large_image'><meta name='theme-color' content='#faf7f0'>"
         f"<style>{CSS}</style>{ld_html}{analytics_tag()}</head><body>"
         + (f"<div class='topline'><div class='wrap'><span>Weekly · Tokyo</span><span>{html.escape(edition)}</span></div></div>" if edition else "")
         + f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/'>{LOGO_SVG}<span><span class='name'>Japan Stake Watch</span>"

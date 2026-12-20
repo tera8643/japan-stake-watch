@@ -527,6 +527,11 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     urls.extend(guides.build(SITE, out, all_items, write, rows, filer_link, stats, len(by_co)))
     open(f"{out}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
+    import shutil  # SNSで共有されたときの画像など（static/ の中身をそのまま公開）
+    sdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
+    if os.path.isdir(sdir):
+        for fn in os.listdir(sdir):
+            shutil.copy(os.path.join(sdir, fn), os.path.join(out, fn))
     open(f"{out}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     write_feed(out, weeks)
     open(f"{out}/{indexnow_key()}.txt", "w").write(indexnow_key())  # IndexNow（Bing等への更新通知）の所有確認ファイル
