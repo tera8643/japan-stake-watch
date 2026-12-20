@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout
 import names as names_mod
 import checkpage  # 需要テスト: 英語チェックレポート
+import guides  # 検索流入用の解説・ランキング・CSV
 from stakewatch import nfkc, check_item, highlights, consistency_notes
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
@@ -300,9 +301,14 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     urls = []  # (url, lastmod)
     all_items = [i for v in by_co.values() for i in v]
     newest = max((i["submitted"][:10] for i in all_items), default="")
+    if weeks:
+        _today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()  # 日本時間。土曜を過ぎた週＝配信済みの号
+        _done = [w for w in weeks if w <= _today]
+        layout.SAMPLE_URL = f"{SITE}/week/{max(_done or weeks)}.html"
 
     def write(path, title, desc, body, **kw):
-        open(f"{out}/{path or 'index.html'}", "w").write(layout.page(SITE, path, title, desc, body, updated=newest, **kw))
+        fn = (path + "index.html") if path.endswith("/") else (path or "index.html")  # 'guide/' → guide/index.html（URLは末尾スラッシュ）
+        open(f"{out}/{fn}", "w").write(layout.page(SITE, path, title, desc, body, updated=newest, **kw))
 
     by_filer_codes = defaultdict(set)
     for i in all_items:
@@ -501,6 +507,8 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
             + (f"<h2>Most active filers</h2><ul class='cols'>{fl_links}</ul><p><a href='{SITE}/filers.html'>All filers →</a></p>" if fl_links else "")
             + f"<p><a href='{SITE}/companies.html'>Browse all {len(by_co)} companies →</a> &nbsp; <a href='{SITE}/weeks.html'>Weekly and monthly archive →</a>"
             + (f" &nbsp; <a href='{SITE}/month/{max(months)}.html'>{dt.date.fromisoformat(max(months) + '-01').strftime('%B %Y')} in review →</a>" if months else "") + "</p>"
+            + "<h2>Guides</h2><ul class='cols'>" + "".join(f"<li><a href='{SITE}/{p}'>{html.escape(t)}</a></li>" for p, t, _ in guides.GUIDES)
+            + f"<li><a href='{SITE}/rankings/'>Annual rankings</a></li><li><a href='{SITE}/downloads.html'>Download the data (CSV)</a></li></ul>"
             + faq_html + layout.subscribe_box(SITE, "home-bottom"))
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Stake Watch", "url": f"{SITE}/",
                 "description": "Weekly English digest of Japan's large shareholding reports (5% rule)."},
@@ -508,6 +516,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
                 "description": "Large shareholding reports (5% rule) filed on EDINET, with holding ratio, change and stated purpose, translated into English.",
                 "url": f"{SITE}/", "isAccessibleForFree": True, "creator": {"@type": "Organization", "name": "Japan Stake Watch"},
                 "license": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+                "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}/downloads/japan-5pct-filings.csv"}],
                 "temporalCoverage": f"{min((i['submitted'][:10] for i in all_items), default=newest)}/{newest}"},
                faq_ld]
     write("", "Japan 5% shareholding filings in English",
@@ -515,6 +524,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
           body, hero=hero, h1="", jsonld=site_ld)
     urls.insert(0, (f"{SITE}/", newest))
     urls.extend(checkpage.build(out, SITE))
+    urls.extend(guides.build(SITE, out, all_items, write, rows, filer_link, stats, len(by_co)))
     open(f"{out}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
     open(f"{out}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

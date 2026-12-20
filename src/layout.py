@@ -111,7 +111,7 @@ ol.brief li::before{content:counter(b);font:400 22px/1.1 var(--serif);color:var(
 ol.brief a{text-decoration-color:var(--rule2)}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);margin:14px 0}
 .pillars div{padding:14px 22px 6px 0;margin-right:22px;border-right:1px solid var(--rule)}.pillars div:last-child{border:0;margin:0}
-.pillars h3{margin:0 0 6px;font:400 19px/1.3 var(--serif)}.pillars p{margin:0;font-size:15.5px;color:var(--ink2)}
+.pillars.two{grid-template-columns:1fr 1fr}.pillars h3{margin:0 0 6px;font:400 19px/1.3 var(--serif)}.pillars p{margin:0;font-size:15.5px;color:var(--ink2)}
 figure.chart{margin:12px 0 8px;max-width:860px}figure.chart svg{width:100%;height:auto;font:11px var(--sans);fill:var(--muted)}
 figure.chart figcaption{font:12.5px/1.5 var(--sans);color:var(--muted);margin-top:6px}
 ul.key{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font:13.5px/1.4 var(--sans)}
@@ -125,7 +125,7 @@ footer.site h4{margin:0 0 8px;font:600 11px/1 var(--sans);letter-spacing:.12em;t
 footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--red)}footer.site ul{list-style:none;margin:0;padding:0}footer.site li{padding:2px 0}
 @media(max-width:860px){
  .hero .wrap{grid-template-columns:1fr;gap:10px}.hero .side{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
- .pillars{grid-template-columns:1fr}.pillars div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}
+ .pillars,.pillars.two{grid-template-columns:1fr}.pillars div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}
  .facts{grid-template-columns:1fr 1fr}.facts div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}
 }
 @media(max-width:700px){
@@ -151,7 +151,8 @@ footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:
 """
 
 NAV = [("", "Latest"), ("weeks.html", "Archive"), ("proposals.html", "Proposals"),
-       ("companies.html", "Companies"), ("filers.html", "Filers"), ("about.html", "Method")]
+       ("companies.html", "Companies"), ("filers.html", "Filers"), ("guide/", "Guides"), ("about.html", "Method")]
+SAMPLE_URL = ""  # 最新の完了した週のページ（sitegen が設定）。登録フォームの横に「見本を見る」リンクを出して登録をためらう人を減らす
 
 
 def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | None = None, text: str | None = None) -> str:
@@ -165,7 +166,8 @@ def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | N
             "<input type='email' name='email' placeholder='Your work email' required aria-label='Email address'>"
             f"{hidden}<input type='hidden' name='utm_source' value='site'><input type='hidden' name='utm_medium' value='{html.escape(medium)}'>"
             "<button type='submit'>Subscribe</button></form>"
-            "<p class='fine'>One email a week. Unsubscribe at any time. Factual summaries of public filings, not investment advice. "
+            "<p class='fine'>" + (f"<a href='{html.escape(SAMPLE_URL)}'>See what last week's edition covered</a> · " if SAMPLE_URL else "")
+            + "One email a week. Unsubscribe at any time. Factual summaries of public filings, not investment advice. "
             f"<a href='{site}/terms.html'>Terms</a> · <a href='{site}/privacy.html'>Privacy</a></p></div>")
 
 
@@ -217,7 +219,8 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         "Translated, summarised and edited by Japan Stake Watch; this is not the original government data.</p></div>"
         f"<div><h4>Browse</h4><ul><li><a href='{site}/'>Latest filings</a></li><li><a href='{site}/weeks.html'>Weekly archive</a></li>"
         f"<li><a href='{site}/proposals.html'>Proposals to management</a></li><li><a href='{site}/companies.html'>All companies</a></li>"
-        f"<li><a href='{site}/filers.html'>All filers</a></li></ul></div>"
+        f"<li><a href='{site}/filers.html'>All filers</a></li><li><a href='{site}/guide/'>Guides</a></li>"
+        f"<li><a href='{site}/rankings/'>Annual rankings</a></li><li><a href='{site}/downloads.html'>Download data (CSV)</a></li></ul></div>"
         f"<div><h4>About</h4><ul><li><a href='{site}/about.html'>About &amp; methodology</a></li><li><a href='{site}/about.html#disclaimer'>Disclaimer</a></li>"
         f"<li><a href='{site}/terms.html'>Terms of Use</a></li><li><a href='{site}/privacy.html'>Privacy Policy</a></li>"
         f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li></ul></div>"

@@ -290,3 +290,33 @@ def test_company_check_demand_test_pages(tmp_path):
     # 解析タグは変数を設定した時だけ。プライバシーポリシーの記述も切り替わる
     assert "cloudflareinsights" not in co
     assert "Cloudflare Web Analytics" in legal.privacy(True) and "Cloudflare" not in legal.privacy(False)
+
+
+def test_guides_rankings_downloads(tmp_path):
+    import json
+    import sitegen
+    x = sw.extract(sw.parse_csv_zip(make_zip()))
+    item = sw.summarize({"docID": "S9", "docTypeCode": "350", "filerName": "Sample Capital", "submitDateTime": "2026-12-11 15:00"}, x)
+    d = tmp_path / "data"; d.mkdir()
+    (d / "a.json").write_text(json.dumps([item], ensure_ascii=False))
+    out = tmp_path / "docs"
+    sitegen.build(str(d), str(out))
+    g = (out / "guide" / "japan-5-percent-rule.html").read_text()
+    assert "five business days" in g and "FAQPage" in g and "embed-subscribe" in g
+    assert (out / "guide" / "index.html").exists() and "/guide/'" in (out / "guide" / "index.html").read_text()  # canonical は末尾スラッシュ
+    assert "Sample Capital" in (out / "guide" / "activist-investors-in-japan.html").read_text()
+    assert "8.12%" in (out / "rankings" / "2026.html").read_text()
+    csv_text = (out / "downloads" / "japan-5pct-filings.csv").read_text()
+    assert csv_text.splitlines()[0].startswith("submitted,code") and "S9" in csv_text
+    sm = (out / "sitemap.xml").read_text()
+    assert "guide/japan-5-percent-rule.html" in sm and "rankings/2026.html" in sm and "downloads.html" in sm
+
+
+def test_source_counts_no_personal_data():
+    subs = [{"email_address": "a@x.com", "type": "regular", "utm_medium": "company", "referrer_url": "https://tera8643.github.io/japan-stake-watch/company/1234.html"},
+            {"email_address": "b@x.com", "type": "regular", "utm_medium": "company", "referrer_url": "https://tera8643.github.io/japan-stake-watch/company/1234.html?x=1"},
+            {"email_address": "c@x.com", "type": "unactivated", "utm_medium": "", "referrer_url": "https://news.ycombinator.com/item?id=1"}]
+    rows = sw.source_counts(subs)
+    assert rows[0] == ("regular", "company", "", "", "/company/1234.html", 2)
+    assert ("unactivated", "", "", "news.ycombinator.com", "", 1) in rows
+    assert "a@x.com" not in repr(rows)
