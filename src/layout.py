@@ -157,11 +157,16 @@ ul.results a{font-weight:600}
 form.hs{display:flex;gap:8px;margin:16px 0 0}form.hs input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--ink);font:15px var(--sans);background:#fff}
 form.hs button{padding:10px 16px;border:0;background:var(--ink);color:var(--paper);font:13px var(--sans);cursor:pointer}
 
+.newbar{background:var(--ink);color:var(--paper);font:14.5px/1.5 var(--sans)}
+.newbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:11px;padding-bottom:11px}
+.newbar p{margin:0;max-width:none}.newbar a{color:var(--paper);text-decoration-color:var(--red);text-decoration-thickness:2px;font-weight:600;white-space:nowrap}
+.newbar a:hover{color:#fff}.newbar button{background:none;border:1px solid #6f6a60;color:#cfc8b8;font:12px var(--sans);padding:4px 10px;cursor:pointer;flex:0 0 auto}
+nav.main a:first-child{font-weight:600;color:var(--ink)}
 /* ---- 初めての読者・また来る読者のための部品（2026-12 追加） ---- */
 .tip{position:relative;cursor:help;border-bottom:1px dotted var(--muted)}
 .tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:260px;white-space:normal;
  background:var(--ink);color:var(--paper);font:400 13px/1.45 var(--sans);letter-spacing:0;text-transform:none;padding:10px 12px}
-details.howto{margin:8px 0 0;font:13px/1.55 var(--sans);color:var(--muted)}details.howto summary{cursor:pointer;color:var(--ink2);font-weight:600}
+details.howto{margin:4px 0 10px;font:13px/1.55 var(--sans);color:var(--muted)}details.howto summary{cursor:pointer;color:var(--ink2);font-weight:600}
 details.howto p{margin:6px 0;max-width:none}
 tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--red);padding-left:10px}
 tr.fresh td.date::after{content:"New since your last visit";display:block;font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
@@ -171,7 +176,7 @@ button.follow[aria-pressed=true]{background:var(--ink);color:var(--paper)}button
 .titlebar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}.titlebar h1{margin-bottom:10px}.titlebar .follow{margin-bottom:18px}
 .trust{font:12.5px/1.5 var(--sans);color:var(--muted);letter-spacing:.03em;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:9px 0;max-width:none}
 .trust b{color:var(--ink);font-weight:600}
-.newhere{font:15px/1.5 var(--sans);margin:14px 0 0}.newhere a{color:var(--red);text-decoration-color:var(--red);font-weight:600}
+.newhere{font:15px/1.5 var(--sans);margin:14px 0 0}.newhere a.btn{color:var(--paper);background:var(--red);margin:4px 0 0}.newhere a.btn:hover{background:var(--ink);color:var(--paper)}
 .live{display:inline-block;width:9px;height:9px;background:var(--red);margin-right:10px;vertical-align:3px}
 .story-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
 .story{padding:6px 22px 18px 0;margin-right:22px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -210,6 +215,8 @@ function put(k,v){try{L.setItem(k,JSON.stringify(v))}catch(e){}}
 var prev='';try{prev=sessionStorage.getItem('jol_prev');if(prev===null){prev=get('jol_seen','');sessionStorage.setItem('jol_prev',prev)}}catch(e){prev=''}
 if(newest&&newest>get('jol_seen',''))put('jol_seen',newest);
 var fol=get('jol_follow',{}),pk=b.getAttribute('data-k');
+if(location.pathname.indexOf('/start/')>=0)put('jol_started',1);
+var nx=document.getElementById('newbar-x');if(nx)nx.addEventListener('click',function(){put('jol_started',1);document.getElementById('newbar').style.display='none'});
 if(pk&&fol[pk]&&newest){fol[pk].s=newest;put('jol_follow',fol)}
 function paint(x){var on=!!fol[x.getAttribute('data-k')];x.textContent=on?'Following':'Follow';x.setAttribute('aria-pressed',on?'true':'false')}
 var btns=document.querySelectorAll('button.follow');
@@ -300,7 +307,13 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         + f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/'>{LOGO_SVG}<span><span class='name'>Japan Ownership Ledger</span>"
         "<span class='tag'>Japan's 5% shareholding filings, read in English</span></span></a>"
         f"<nav class='main' aria-label='Main'>{nav}</nav></div></header>"
-        f"{hero}<main><div class='wrap'>{cr}{head_h1}{body}</div></main>"
+        + ("" if path in ("start/", "") else  # トップはヒーロー内に入門ボタンがあるので帯は出さない
+           f"<div class='newbar' id='newbar'><div class='wrap'><p><b>New to Japanese ownership filings?</b> "
+           "The one rule behind every filing, how to read a line, and what a stake of a third or a half lets a holder do. "
+           f"<a href='{site}/start/'>Start here, three minutes →</a></p>"
+           "<button type='button' id='newbar-x' aria-label='Hide this note'>Hide</button></div></div>"
+           "<script>try{if(localStorage.getItem('jol_started'))document.getElementById('newbar').style.display='none'}catch(e){}</script>")
+        + f"{hero}<main><div class='wrap'>{cr}{head_h1}{body}</div></main>"
         "<footer class='site'><div class='wrap cols3'>"
         "<div><h4>Japan Ownership Ledger</h4><p>An independent English digest of large shareholding reports (the “5% rule”) filed with "
         "Japan's Financial Services Agency. Facts from public filings only. Not investment advice, and not a solicitation to buy or sell any security."
