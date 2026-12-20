@@ -116,6 +116,8 @@ figure.chart{margin:12px 0 8px;max-width:860px}figure.chart svg{width:100%;heigh
 figure.chart figcaption{font:12.5px/1.5 var(--sans);color:var(--muted);margin-top:6px}
 ul.key{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font:13.5px/1.4 var(--sans)}
 ul.key span{display:inline-block;width:14px;height:3px;margin-right:7px;vertical-align:4px}
+.pro-teaser{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin:26px 0 0;font-size:16px}
+.pro-teaser .kicker{display:inline;margin-right:10px}
 details.faq{border-bottom:1px solid var(--rule);padding:12px 0}details.faq summary{cursor:pointer;font:400 18px/1.4 var(--serif);list-style:none}
 details.faq summary::-webkit-details-marker{display:none}details.faq summary::before{content:"+";display:inline-block;width:22px;color:var(--red)}
 details.faq[open] summary::before{content:"–"}details.faq p{margin:8px 0 0 22px;font-size:16px;color:var(--ink2)}
@@ -224,5 +226,5 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"<li><a href='{site}/rankings/'>Annual rankings</a></li><li><a href='{site}/downloads.html'>Download data (CSV)</a></li></ul></div>"
         f"<div><h4>About</h4><ul><li><a href='{site}/about.html'>About &amp; methodology</a></li><li><a href='{site}/about.html#disclaimer'>Disclaimer</a></li>"
         f"<li><a href='{site}/terms.html'>Terms of Use</a></li><li><a href='{site}/privacy.html'>Privacy Policy</a></li>"
-        f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li></ul></div>"
+        f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li><li><a href='{site}/pro/'>Pro (in preparation)</a></li></ul></div>"
         "</div></footer></body></html>")
