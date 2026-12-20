@@ -80,8 +80,7 @@ def rows(items, with_company=False, with_filer=True):
                    f"<td class='src' data-label='Source'><a href='{html.escape(i['url'])}' rel='nofollow noopener'>EDINET ↗</a></td></tr>")
     head = ("<th>Filed</th>" + ("<th>Company</th>" if with_company else "") + ("<th>Filer</th>" if with_filer else "")
             + "<th class='num'>Stake</th><th class='num'>Change</th><th>Purpose</th><th>Source</th>")
-    return (f"<div class='tbl'><table class='data'><thead><tr>{head}</tr></thead><tbody>{''.join(out)}</tbody></table></div>"
-            + HOWTO)
+    return (HOWTO + f"<div class='tbl'><table class='data'><thead><tr>{head}</tr></thead><tbody>{''.join(out)}</tbody></table></div>")
 
 
 HOWTO = ("<details class='howto'><summary>How to read this table</summary>"
@@ -380,7 +379,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         sub = f"<p class='muted' lang='ja'>{html.escape(ja)} · TSE {code}</p>" if ja else ""
         summary, faq, ld, rel = company_page(name, code, ja, items, by_filer_codes, co_names, newest)
         fb = f"<button class='follow' type='button' data-k='c:{code}' data-n='{html.escape(name)}'>Follow</button>"
-        body = (f"<div class='titlebar'><h1>{html.escape(title)}</h1>{fb}</div>" + sub + summary + checkpage.offer_box(SITE, name, code) + layout.subscribe_box(SITE, "company", title="Follow this company's 5% filings",
+        body = (f"<div class='titlebar'><h1>{html.escape(title)}</h1>{fb}</div>" + sub + summary + checkpage.offer_box(SITE, name, code) + layout.subscribe_box(SITE, "company", title="Every 5% filing by email, this company included",
                                                        text="The Saturday edition covers every 5% filing in Japan, this company included. One email a week, free.")
                 + tob_sections.get(code, "") + "<h2>All filings</h2>" + rows(items) + rel + faq)
         top = sorted((h for h in latest_by_filer(items).values() if h["ratio"] is not None), key=lambda h: -h["ratio"])[:2]
@@ -545,9 +544,9 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
             "<p class='lead'>Japanese law makes anyone who takes more than 5% of a listed company declare it within five business days, "
             "and declare it again with every point they buy or sell. We read every one of those declarations each business-day morning "
             "and keep them here, company by company, in plain English.</p>"
+            f"<p class='newhere'><a class='btn' href='{SITE}/start/'>New here? Read the ledger in three minutes →</a></p>"
             f"<form class='hs' action='{SITE}/search.html' method='get' role='search'><input type='search' name='q' "
             "placeholder='Company, code (e.g. 7203) or investor' aria-label='Search companies and investors'><button type='submit'>Search</button></form>"
-            f"<p class='newhere'>New to this? <a href='{SITE}/start/'>Read the ledger in three minutes →</a></p>"
             "<div id='subscribe'>" + layout.subscribe_box(SITE, "home") + "</div></div>"
             + ("<aside class='side'><div class='since'></div><div class='mine'></div>"
                f"<p class='edition'>Week ending {latest_wk}</p>" + stats(weeks[latest_wk])
