@@ -51,6 +51,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://tera8643.github.io/japan-stake-watch' }}
           SIGNUP_URL: ${{ vars.SIGNUP_URL || 'https://buttondown.com/japanstakewatch' }}
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}   # 任意: Cloudflare Web Analytics（無料）。未設定なら解析なし
       - uses: actions/upload-pages-artifact@v3
         if: steps.chk.outputs.done != '1' && !cancelled()
         with: { path: docs }

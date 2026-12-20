@@ -5,6 +5,17 @@ import html, json
 
 VERIFY = "<meta name='google-site-verification' content='N9mMq-gy4V20LB2NUa3iu9hLFDw58RwpY83ELVfB4Us'>"
 BD_USER = "japanstakewatch"
+# 任意のアクセス解析（Cloudflare Web Analytics、無料・Cookieなし）。Actionsの変数 CF_BEACON_TOKEN を入れた時だけ有効。
+import os as _os
+CF_BEACON = _os.environ.get("CF_BEACON_TOKEN", "").strip()
+
+
+def analytics_tag() -> str:
+    if not CF_BEACON:
+        return ""
+    tok = json.dumps({"token": CF_BEACON})
+    return ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+            f"data-cf-beacon='{html.escape(tok)}'></script>")
 
 # 印章（はんこ）をモチーフにした朱色の角印。文字は描かず図形だけ（フォントに依存しない）
 LOGO_SVG = ("<svg class='seal' width='26' height='26' viewBox='0 0 26 26' aria-hidden='true'>"
@@ -75,6 +86,8 @@ td.lead-cell a{font-weight:600}
 .legend{font:12.5px/1.5 var(--sans);color:var(--muted);margin:8px 0 0;max-width:none}
 .box{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin:26px 0}
 .note{font-size:15.5px;color:var(--ink2)}
+.offer{border:1px solid var(--ink);background:var(--paper2);padding:16px 18px;margin:26px 0}.offer h3{margin:0 0 6px}.offer p{margin:6px 0}
+a.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:9px 16px;font:600 14px/1.2 var(--sans);text-decoration:none;margin:6px 12px 2px 0}a.btn:hover{background:var(--red)}
 .subscribe{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:22px 0 20px;margin:34px 0;background:none}
 .subscribe h3{margin:0 0 6px;font:400 24px/1.2 var(--serif)}
 .subscribe p{margin:0 0 14px;color:var(--ink2);font-size:16px}
@@ -190,7 +203,7 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"<meta property='og:type' content='{og_type}'><meta property='og:site_name' content='Japan Stake Watch'>"
         f"<meta property='og:title' content='{t}'><meta property='og:description' content='{html.escape(desc)}'><meta property='og:url' content='{html.escape(url)}'>"
         "<meta name='twitter:card' content='summary'><meta name='theme-color' content='#faf7f0'>"
-        f"<style>{CSS}</style>{ld_html}</head><body>"
+        f"<style>{CSS}</style>{ld_html}{analytics_tag()}</head><body>"
         + (f"<div class='topline'><div class='wrap'><span>Weekly · Tokyo</span><span>{html.escape(edition)}</span></div></div>" if edition else "")
         + f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/'>{LOGO_SVG}<span><span class='name'>Japan Stake Watch</span>"
         "<span class='tag'>Japan's 5% shareholding filings, read in English</span></span></a>"

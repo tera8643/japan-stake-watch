@@ -32,7 +32,8 @@ PRIVACY = f"""<div class='prose'>
 <p>Because these providers are in the United States, your data is transferred outside Japan and, if you are in the EU/UK, outside the EEA/UK. By subscribing you consent to this transfer. These providers process data under their own published safeguards.</p>
 
 <h2>Cookies and tracking on this website</h2>
-<p>This website does not set its own cookies and does not use advertising or third-party analytics scripts.</p>
+<p>This website does not set its own cookies and does not use advertising.</p>
+<!--ANALYTICS-->
 
 <h2>How long we keep it</h2>
 <p>We keep your email address while you are subscribed. When you unsubscribe, you stop receiving emails; you can also ask us to delete your data completely.</p>
@@ -92,3 +93,13 @@ If paid features are introduced later, their prices and terms will be shown befo
 <h2>10. Changes and contact</h2>
 <p>We may update these terms; the date above shows the latest version. Questions: reply to any digest email.</p>
 </div>"""
+
+
+ANALYTICS_ON = ("<p>We use Cloudflare Web Analytics (Cloudflare, Inc., United States) to count page views. It does not use cookies or "
+                "fingerprinting and does not track you across websites. "
+                "<a href='https://www.cloudflare.com/web-analytics/' rel='nofollow noopener'>About Cloudflare Web Analytics</a>.</p>")
+ANALYTICS_OFF = "<p>We do not use third-party analytics scripts.</p>"
+
+
+def privacy(analytics: bool) -> str:
+    return PRIVACY.replace("<!--ANALYTICS-->", ANALYTICS_ON if analytics else ANALYTICS_OFF)

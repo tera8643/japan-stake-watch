@@ -27,6 +27,8 @@ jobs:
           curl -sfL "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip" -o /tmp/codes.zip \
             && unzip -o -j /tmp/codes.zip -d codelist || echo "code list unavailable; Japanese names will be used"
       - run: python src/sitegen.py data/filings docs
+        env:
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: docs }
       - uses: actions/deploy-pages@v4

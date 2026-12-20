@@ -8,6 +8,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout
 import names as names_mod
+import checkpage  # 需要テスト: 英語チェックレポート
 from stakewatch import nfkc, check_item, highlights, consistency_notes
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
@@ -315,7 +316,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         title = f"{name} ({code}): major shareholders and 5% filings"
         sub = f"<p class='muted' lang='ja'>{html.escape(ja)} · TSE {code}</p>" if ja else ""
         summary, faq, ld, rel = company_page(name, code, ja, items, by_filer_codes, co_names, newest)
-        body = (sub + summary + layout.subscribe_box(SITE, "company", title="Follow this company's 5% filings",
+        body = (sub + summary + checkpage.offer_box(SITE, name, code) + layout.subscribe_box(SITE, "company", title="Follow this company's 5% filings",
                                                        text="The Saturday edition covers every 5% filing in Japan, this company included. One email a week, free.")
                 + "<h2>All filings</h2>" + rows(items) + rel + faq)
         top = sorted((h for h in latest_by_filer(items).values() if h["ratio"] is not None), key=lambda h: -h["ratio"])[:2]
@@ -457,7 +458,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
 
     import legal
     write("privacy.html", "Privacy Policy", "How Japan Stake Watch collects and uses email addresses and other personal data.",
-          legal.PRIVACY, crumbs=[(None, "Privacy Policy")])
+          legal.privacy(bool(layout.CF_BEACON)), crumbs=[(None, "Privacy Policy")])
     write("terms.html", "Terms of Use", "Terms of use for the Japan Stake Watch website and email digest. Factual information only, not investment advice.",
           legal.TERMS, crumbs=[(None, "Terms of Use")])
     urls += [(f"{SITE}/privacy.html", None), (f"{SITE}/terms.html", None)]
@@ -513,8 +514,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
           "Free weekly English digest of every large shareholding report (5% rule) filed in Japan: new stakes, increases, exits and activist-style disclosures.",
           body, hero=hero, h1="", jsonld=site_ld)
     urls.insert(0, (f"{SITE}/", newest))
-    import checkpage  # 需要テスト: 英語チェックレポートの事前登録ページ
-    urls.append((checkpage.build(out, SITE, CSS, layout.VERIFY), None))
+    urls.extend(checkpage.build(out, SITE))
     open(f"{out}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
     open(f"{out}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
