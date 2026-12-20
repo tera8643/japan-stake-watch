@@ -373,6 +373,11 @@ def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | N
                   "Change = points vs. the filer's previous report. **new** = first report (crossed 5%). "
                   "Where a filer reported several times on one company this week, only the latest report is shown.", ""] + _table(rest[:top_n]) + [""]
     lines += tob.render_md(tob_items or [], SITE)
+    try:  # 読者の質問への回答（直近2週間に公開したものを1つ）
+        import questions as _qa
+        lines += _qa.email_md(SITE, _qa.load(), today_jst().isoformat())
+    except Exception as e:  # noqa: BLE001  質問欄の不具合で週報を止めない
+        print(f"reader question skipped: {e}", file=sys.stderr)
     lines += ["---", "",
               f"**Forwarded this email?** [Subscribe free]({SIGNUP}) to get it every Saturday. "
               "Know someone who follows Japanese companies? Forward this to them.", "",
@@ -484,6 +489,8 @@ def record_sources(token: str, today: str, path: str = "data/signups_by_source.c
                     break
                 page += 1
         rows = source_counts(subs)
+        nq = sum(1 for x in subs if "reader-question" in (x.get("tags") or []) and (x.get("metadata") or {}).get("question"))
+        print(f"reader questions in Buttondown (tag reader-question): {nq}")  # 中身はButtondownの管理画面で確認（公開ログに書かない）
     except Exception as e:  # noqa: BLE001
         print(f"sources skipped: {e}", file=sys.stderr)
         return

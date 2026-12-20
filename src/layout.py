@@ -162,6 +162,13 @@ form.hs button{padding:10px 16px;border:0;background:var(--ink);color:var(--pape
 .newbar p{margin:0;max-width:none}.newbar a{color:var(--paper);text-decoration-color:var(--red);text-decoration-thickness:2px;font-weight:600;white-space:nowrap}
 .newbar a:hover{color:#fff}.newbar button{background:none;border:1px solid #6f6a60;color:#cfc8b8;font:12px var(--sans);padding:4px 10px;cursor:pointer;flex:0 0 auto}
 nav.main a:first-child{font-weight:600;color:var(--ink)}
+.ask{border:1px solid var(--ink);padding:18px 20px;margin:30px 0;background:var(--paper2)}.ask h3{margin:0 0 6px;font:400 22px/1.2 var(--serif)}
+.ask p{margin:0 0 12px;font-size:16px;color:var(--ink2)}.ask .fine{font:12px/1.5 var(--sans);color:var(--muted);margin:10px 0 0}
+.askf textarea{width:100%;max-width:640px;display:block;border:1px solid var(--ink);background:#fff;font:15px/1.5 var(--sans);padding:10px 12px;border-radius:0;resize:vertical}
+.askrow{display:flex;flex-wrap:wrap;max-width:640px;margin-top:8px;border:1px solid var(--ink)}
+.askrow input{flex:1 1 220px;border:0;padding:11px 12px;font:15px var(--sans);background:#fff;border-radius:0}
+.askrow button{border:0;background:var(--ink);color:var(--paper);font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:11px 18px;cursor:pointer}
+.askrow button:hover{background:var(--red)}article.qa{border-bottom:1px solid var(--rule);padding:6px 0 14px}article.qa h3{font:400 20px/1.35 var(--serif)}
 /* ---- 初めての読者・また来る読者のための部品（2026-12 追加） ---- */
 .tip{position:relative;cursor:help;border-bottom:1px dotted var(--muted)}
 .tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:260px;white-space:normal;
@@ -204,7 +211,7 @@ ol.rungs{padding-left:20px;max-width:820px}ol.rungs li{margin:8px 0;font-size:16
 
 .top-slot{display:none}@media(max-width:860px){.top-slot{display:block;margin-top:14px}.side .mine,.side .since{display:none}.story-grid{grid-template-columns:1fr}.story{border-right:0;margin-right:0}
  .anatomy{grid-template-columns:1fr 1fr}.anatomy div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
-@media(max-width:700px){.tip:hover::after,.tip:focus::after{width:220px}.titlebar .follow{margin-bottom:6px}}
+@media(max-width:700px){.askrow button{flex:1 1 100%}.tip:hover::after,.tip:focus::after{width:220px}.titlebar .follow{margin-bottom:6px}}
 """
 
 # フォロー（ブラウザ内保存のみ・登録不要）と「前回の訪問以降」の印。外部送信は一切しない。
@@ -328,5 +335,5 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"<li><a href='{site}/rankings/'>Annual rankings</a></li><li><a href='{site}/downloads.html'>Download data (CSV)</a></li></ul></div>"
         f"<div><h4>About</h4><ul><li><a href='{site}/about.html'>About &amp; methodology</a></li><li><a href='{site}/about.html#disclaimer'>Disclaimer</a></li>"
         f"<li><a href='{site}/terms.html'>Terms of Use</a></li><li><a href='{site}/privacy.html'>Privacy Policy</a></li>"
-        f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li><li><a href='{site}/pro/'>Pro (in preparation)</a></li></ul></div>"
+        f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/questions.html'>Reader questions</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li><li><a href='{site}/pro/'>Pro (in preparation)</a></li></ul></div>"
         "</div></footer>" + JS + "</body></html>")

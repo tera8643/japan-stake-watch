@@ -286,6 +286,7 @@ def start_page(site: str, example, n_filings: int, n_cos: int, since: str, subsc
         "<h2>Make the ledger yours</h2>"
         "<p>Press <b>Follow</b> on any company or investor page. The next time you open this site, the companies you follow are at the top of the front page, "
         "with anything filed since your last visit marked. Nothing to sign up for: the list is kept in this browser only.</p>"
+        f"<h2>Still unsure?</h2><p>Ask. Readers' questions are answered in the Saturday edition and on the <a href='{site}/questions.html'>reader questions</a> page.</p>"
         "<h2>What this is not</h2><p>The ledger reports what holders have declared. It does not recommend, rate or predict anything, "
         "and every line links to the original filing so you can check it yourself.</p>"
         + subscribe)
