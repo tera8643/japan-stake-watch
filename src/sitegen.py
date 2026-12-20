@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout
 import names as names_mod
 import checkpage  # 需要テスト: 英語チェックレポート
+import propage  # 需要テスト: 有料版Proの事前登録
 import guides  # 検索流入用の解説・ランキング・CSV
 from stakewatch import nfkc, check_item, highlights, consistency_notes
 
@@ -500,6 +501,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         ("Is this investment advice?", "No. We publish factual summaries of public filings. We do not recommend or rate any security, and every reader receives the same content."),
     ])
     body = ((("<h2>This week in brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else "")
+            + propage.teaser(SITE)
             + why
             + "<h2>Latest filings</h2>" + rows(latest, with_company=True)
             + f"<p><a href='{SITE}/proposals.html'>All filers that may make proposals →</a> &nbsp; "
@@ -524,6 +526,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
           body, hero=hero, h1="", jsonld=site_ld)
     urls.insert(0, (f"{SITE}/", newest))
     urls.extend(checkpage.build(out, SITE))
+    urls.append((propage.build(out, SITE), None))
     urls.extend(guides.build(SITE, out, all_items, write, rows, filer_link, stats, len(by_co)))
     open(f"{out}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
