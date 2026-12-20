@@ -1,7 +1,7 @@
 """サイト共通のデザイン（ヘッダー・ナビ・フッター・CSS・登録フォーム）。
 海外の機関投資家・アナリスト向けに、落ち着いた配色と読みやすい表を共通化する。外部CSS/フォント/JSは使わない（費用0円・高速）。"""
 from __future__ import annotations
-import html
+import html, json
 
 VERIFY = "<meta name='google-site-verification' content='N9mMq-gy4V20LB2NUa3iu9hLFDw58RwpY83ELVfB4Us'>"
 BD_USER = "japanstakewatch"
@@ -62,7 +62,15 @@ form.sub button:hover{background:#a50e26}
 .cols{columns:3 240px;column-gap:28px;padding:0;list-style:none;margin:8px 0}.cols li{break-inside:avoid;padding:3px 0;font-size:14.5px}
 .filter{width:100%;max-width:360px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;margin:4px 0 8px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 32px}
-.prose{max-width:760px}.prose li{margin:4px 0}
+.prose{max-width:760px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:10px 14px}.facts dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.facts dd{margin:2px 0 0;font-weight:600}
+ul.hl{padding-left:20px;margin:8px 0}ul.hl li{margin:6px 0}
+.b-note{background:#fff4e5;color:#8a4b00}.b-exit{background:#f3f4f6;color:#374151}
+details.faq{border-bottom:1px solid var(--line);padding:10px 0}details.faq summary{cursor:pointer;font-weight:600}details.faq p{margin:8px 0 0}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.why div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}.why b{display:block;color:var(--brand);margin-bottom:4px}.prose li{margin:4px 0}
 footer.site{border-top:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--muted);padding:26px 0 34px}
 footer.site .cols3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
 footer.site h4{margin:0 0 6px;font-size:13px;color:var(--ink)}footer.site a{color:var(--muted)}footer.site ul{list-style:none;margin:0;padding:0}
@@ -86,7 +94,7 @@ footer.site h4{margin:0 0 6px;font-size:13px;color:var(--ink)}footer.site a{colo
 """
 
 NAV = [("", "Latest"), ("weeks.html", "Weekly archive"), ("proposals.html", "Proposals ⚑"),
-       ("companies.html", "Companies"), ("about.html", "About &amp; method")]
+       ("companies.html", "Companies"), ("filers.html", "Filers"), ("about.html", "About &amp; method")]
 
 
 def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | None = None, text: str | None = None) -> str:
@@ -105,7 +113,8 @@ def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | N
 
 
 def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]] | None = None,
-         hero: str = "", updated: str = "", h1: str | None = None) -> str:
+         hero: str = "", updated: str = "", h1: str | None = None, jsonld: list[dict] | None = None,
+         og_type: str = "website") -> str:
     """path はサイトルートからの相対パス（例 'company/1234.html'、トップは ''）。"""
     t = html.escape(title)
     url = f"{site}/{path}"
@@ -117,14 +126,26 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
             (f"<a href='{site}/{p}'>{html.escape(n)}</a>" if p is not None else html.escape(n)) for p, n in crumbs) + "</p>"
     head_h1 = "" if h1 == "" else f"<h1>{html.escape(h1 or title)}</h1>"
     upd = f" Data updated through {html.escape(updated)}." if updated else ""
+    ld = list(jsonld or [])
+    if crumbs:  # パンくずの構造化データ（検索結果にサイト内の位置が表示される）
+        items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": f"{site}/"}]
+        for n, (p, name) in enumerate(crumbs, start=2):
+            e = {"@type": "ListItem", "position": n, "name": name}
+            if p is not None:
+                e["item"] = f"{site}/{p}"
+            elif n == len(crumbs) + 1:
+                e["item"] = url
+            items.append(e)
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items})
+    ld_html = "".join("<script type='application/ld+json'>" + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>" for x in ld)
     return (
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"{VERIFY}<title>{t} | Japan Stake Watch</title><meta name='description' content='{html.escape(desc)}'>"
         f"<link rel='canonical' href='{html.escape(url)}'><link rel='icon' href=\"{FAVICON}\">"
-        f"<meta property='og:type' content='website'><meta property='og:site_name' content='Japan Stake Watch'>"
+        f"<meta property='og:type' content='{og_type}'><meta property='og:site_name' content='Japan Stake Watch'>"
         f"<meta property='og:title' content='{t}'><meta property='og:description' content='{html.escape(desc)}'><meta property='og:url' content='{html.escape(url)}'>"
         "<meta name='twitter:card' content='summary'><meta name='theme-color' content='#0b2545'>"
-        f"<style>{CSS}</style></head><body>"
+        f"<style>{CSS}</style>{ld_html}</head><body>"
         f"<header class='site'><div class='wrap'><a class='brand' href='{site}/'>{LOGO_SVG}<span>Japan Stake Watch"
         "<small>Japan's 5% shareholding filings, in English</small></span></a>"
         f"<nav class='main' aria-label='Main'>{nav}</nav></div></header>"
@@ -135,7 +156,8 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"{upd}</p><p>Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
         "Translated, summarised and edited by Japan Stake Watch; this is not the original government data.</p></div>"
         f"<div><h4>Browse</h4><ul><li><a href='{site}/'>Latest filings</a></li><li><a href='{site}/weeks.html'>Weekly archive</a></li>"
-        f"<li><a href='{site}/proposals.html'>Proposals to management</a></li><li><a href='{site}/companies.html'>All companies</a></li></ul></div>"
+        f"<li><a href='{site}/proposals.html'>Proposals to management</a></li><li><a href='{site}/companies.html'>All companies</a></li>"
+        f"<li><a href='{site}/filers.html'>All filers</a></li></ul></div>"
         f"<div><h4>About</h4><ul><li><a href='{site}/about.html'>About &amp; methodology</a></li><li><a href='{site}/about.html#disclaimer'>Disclaimer</a></li>"
         f"<li><a href='{site}/terms.html'>Terms of Use</a></li><li><a href='{site}/privacy.html'>Privacy Policy</a></li>"
         f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li></ul></div>"
