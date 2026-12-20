@@ -29,7 +29,7 @@ def test_pipeline_end_to_end():
     assert abs(item["ratio"] - 8.12) < 1e-9 and item["change"] == 1.57
     assert item["activist_flag"] is True
     md = sw.render([item], "week ending 2026-12-11")
-    assert "⚑" in md and "+1.57pt" in md and "Public Data License 1.0" in md and "may make proposals" in md
+    assert "†" in md and "+1.57pt" in md and "Public Data License 1.0" in md and "may make proposals" in md
 
 
 def test_purpose_mapping():
@@ -69,7 +69,8 @@ def test_joint_holders_take_total_and_negative_proposal():
     assert item["ratio"] == 16.24
     assert item["activist_flag"] is False
     assert item["filer"] == "YMC CO., LTD."
-    assert item["issuer"] == "株式会社GA technologies"
+    assert item["issuer"] == "GA technologies"  # 会社の種類を除くと英字だけ → 英字名を使う
+    assert item["issuer_ja"] == "株式会社GA technologies"
 
 
 def test_site_seo_pages(tmp_path):
@@ -159,7 +160,7 @@ def test_held_items_not_sent_and_quality_gate():
 def test_exit_wording():
     import stakewatch as sw
     md = sw.render([dict(_it(ratio=0.0, ratio_prev=12.0, change=-12.0), check=None),
-                    dict(_it(doc_id="Y", ratio=4.2, ratio_prev=6.0, change=-1.8), check=None)], "w")
+                    dict(_it(doc_id="Y", filer="Fund B", ratio=4.2, ratio_prev=6.0, change=-1.8), check=None)], "w")
     assert "(exited)" in md and "(fell below 5%)" in md
 
 
@@ -180,3 +181,94 @@ def test_ratio_not_confused_with_previous_report():
     x = sw.extract([{"要素ID": R, "項目名": "株券等保有割合", "値": "0.0690"},
                     {"要素ID": P, "項目名": "直前の報告書に記載された株券等保有割合", "値": "0.0806"}])
     assert float(x["ratio"]) == 0.069 and float(x["ratio_prev"]) == 0.0806
+
+
+def test_issuer_code_not_confused_with_filer_dei_code():
+    # 実データ S100ZNO5（三井化学が森六株式を報告）: DEIの証券コードは提出者自身のもの。発行者の証券コードを採ること
+    rows = [{"要素ID": "jpdei_cor:SecurityCodeDEI", "項目名": "証券コード、DEI", "値": "41830"},
+            {"要素ID": "jplvh_cor:SecurityCodeDEI", "項目名": "証券コード、大量保有DEI", "値": "41830"},
+            {"要素ID": "jplvh_cor:FilerNameInEnglishDEI", "項目名": "氏名又は名称（英語表記）、大量保有DEI", "値": "-"},
+            {"要素ID": "jplvh_cor:NameOfIssuer", "項目名": "発行者の名称", "値": "森六株式会社"},
+            {"要素ID": "jplvh_cor:SecurityCodeOfIssuer", "項目名": "発行者の証券コード", "値": "42160"}]
+    x = sw.extract(rows)
+    assert x["sec_code"] == "42160" and "filer_en" not in x
+    item = sw.summarize({"docID": "S", "docTypeCode": "350", "filerName": "三井化学株式会社", "edinetCode": "E00897"}, x)
+    assert item["code"] == "4216" and item["filer"] == "三井化学株式会社"
+
+
+def test_purpose_uses_main_clause():
+    assert sw.purpose_en("安定株主として長期的に保有しております。なお、（6）当該株券等に関する担保契約等重要な契約に記載のとおり") == "Long-term stable shareholding"
+    assert sw.purpose_en("証券業務に係る商品在庫として保有している。").startswith("Securities business")
+    assert sw.purpose_en("純投資（投資一任契約に基づく顧客の資産運用）").startswith("Pure investment for clients")
+    assert sw.purpose_en("該当事項なし") == "Not stated"
+    assert sw.purpose_en("純投資及び状況に応じて重要提案行為等を行うこと") == "May make proposals to management"
+
+
+def test_highlights_and_notes():
+    a = _it(doc_id="H1", filer="Fund A", ratio=9.0, ratio_prev=None, change=None, submitted="2026-12-16 10:00")
+    b = _it(doc_id="H2", filer="Fund B", code="2222", issuer="Other Corp", ratio=0.0, ratio_prev=7.0, change=-7.0)
+    hl = sw.highlights([a, b], site="https://x")
+    assert any("new **9.00%** stake" in h for h in hl) and any("sold out of" in h for h in hl)
+    old = _it(doc_id="P1", filer="Fund A", ratio=8.0, submitted="2026-12-01 10:00")
+    new = _it(doc_id="P2", filer="Fund A", ratio=10.0, ratio_prev=6.0, change=4.0, submitted="2026-12-16 10:00")
+    sw.consistency_notes([new], [old])
+    assert "8.00%" in new["note"]
+    ok = _it(doc_id="P3", filer="Fund A", ratio=9.0, ratio_prev=8.0, change=1.0, submitted="2026-12-16 10:00")
+    sw.consistency_notes([ok], [old])
+    assert "note" not in ok
+
+
+def test_notice(tmp_path):
+    p = tmp_path / "n.md"
+    p.write_text("until: 2026-12-27\nCorrection: test")
+    assert sw.notice("2026-12-26", str(p)) == "Correction: test"
+    assert sw.notice("2026-12-28", str(p)) is None
+
+
+def test_names_resolution(tmp_path):
+    import names
+    cl = tmp_path / "codes.csv"
+    cl.write_bytes(("ダウンロード実行日,2026年12月18日\n"
+                    "ＥＤＩＮＥＴコード,提出者名,提出者名（英字）,証券コード\n"
+                    "E1,森六株式会社,MORIROKU HOLDINGS,42160\nE2,三井化学株式会社,\"Mitsui Chemicals, Inc.\",41830\n"
+                    "E3,株式会社フーディソン,,71140\n").encode("cp932"))
+    n = names.Names(str(cl), cache=str(tmp_path / "c.json"), override=str(tmp_path / "none.csv"))
+    assert n.fix_code("4183", "森六株式会社") == "4216"   # 古いデータの取り違えを修復
+    assert n.fix_code("4183", "三井化学株式会社") == "4183"
+    assert n.issuer_en("7114", "株式会社フーディソン") == (None, "")
+    assert n.missing(["7114", "4216"]) == ["7114"]
+    rows = [{"要素ID": "jpdei_cor:FilerNameInEnglishDEI", "項目名": "x", "値": "－"},
+            {"要素ID": "jpcrp_cor:CompanyNameInEnglishCoverPage", "項目名": "英訳名、表紙", "値": "Foodison,Inc."}]
+    assert names.english_from_rows(rows) == "Foodison,Inc."
+    n.cache["7114"] = {"en": "Foodison,Inc."}
+    assert n.issuer_en("7114") == ("Foodison,Inc.", "annual-report")
+    assert names.latin_name("ＮＯＴＡ株式会社") == "NOTA" and names.latin_name("株式会社海帆") is None
+
+
+def test_week_month_chart_and_backfill(tmp_path, monkeypatch):
+    import json, sitegen, backfill
+    assert sitegen.week_of("2026-12-13") == "2026-12-19" and sitegen.week_of("2026-12-19") == "2026-12-19"
+    a = _it(doc_id="W1", submitted="2025-06-02 10:00", ratio=6.0, ratio_prev=None, change=None)
+    b = _it(doc_id="W2", submitted="2026-12-15 10:00", ratio=8.0, ratio_prev=6.0, change=2.0, activist_flag=True)
+    d = tmp_path / "data" / "filings"; d.mkdir(parents=True)
+    (d / "2025-06-backfill.json").write_text(json.dumps([a]))
+    (d / "2026-12-19-weekly.json").write_text(json.dumps([b]))
+    out = tmp_path / "docs"
+    sitegen.build(str(d), str(out))
+    co = (out / "company" / "1234.html").read_text()
+    assert "Ownership over time" in co and "<svg" in co
+    assert (out / "month" / "2025-06.html").exists() and (out / "week" / "2025-06-07.html").exists()
+    assert "By filer" in (out / "proposals.html").read_text()
+    # backfill: 1日ずつ古い方へ進み、月ごとのファイルに保存し、状態を残す
+    monkeypatch.chdir(tmp_path)
+    import stakewatch as sw
+    monkeypatch.setattr(sw, "list_filings", lambda day, key: [{"docID": "D" + day, "docTypeCode": "350", "submitDateTime": day + " 09:00", "filerName": "F"}] if day == "2025-05-30" else [])
+    monkeypatch.setattr(sw, "fetch_csv_rows", lambda doc, key: [
+        {"要素ID": "jplvh_cor:NameOfIssuer", "値": "サンプル株式会社"}, {"要素ID": "jplvh_cor:SecurityCodeOfIssuer", "値": "12340"},
+        {"要素ID": "jplvh_cor:HoldingRatioOfShareCertificatesEtc", "値": "0.07"}])
+    monkeypatch.setattr(backfill.time, "sleep", lambda s: None)
+    import datetime as dt
+    st = backfill.run("k", dt.date(2025, 6, 3), budget_min=1, target_days=5)
+    assert st["done"] and st["filings"] == 1
+    saved = json.load(open(d / "2025-05-backfill.json"))
+    assert saved[0]["ratio"] == 7.0 and saved[0]["code"] == "1234"

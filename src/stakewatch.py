@@ -4,8 +4,11 @@ EDINETの大量保有報告書（5%ルール）を取得し、英語のダイジ
 AI APIは使わず、構造化データを定型文で英語化する（費用0円）。
 """
 from __future__ import annotations
-import csv, io, json, os, re, sys, unicodedata, zipfile, datetime as dt
+import csv, glob, html, io, json, os, re, sys, unicodedata, zipfile, datetime as dt
 import urllib.request, urllib.parse, urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import names as names_mod
 
 API = "https://api.edinet-fsa.go.jp/api/v2"
 LARGE_HOLDING_CODES = {"350", "360"}  # 350=大量保有報告書(変更報告書含む) 360=訂正
@@ -42,47 +45,51 @@ def parse_csv_zip(blob: bytes) -> list[dict]:
     return rows
 
 
-# --- 抽出（要素IDが版で変わっても拾えるよう、IDと日本語の項目名の両方で探す） ---
+# --- 抽出 ---
+# 要素IDがある行はIDの完全一致だけで判定する。項目名の部分一致だと「証券コード、DEI」（＝提出者自身の証券コード）を
+# 発行者の証券コードと取り違える（2026-12-19号で上場企業が提出した報告の約12%が提出者の社名で表示された不具合）。
+# 要素IDが無い古い形式の行だけ、項目名の完全一致で判定する。
 FIELDS = {
-    "issuer": (r"NameOfIssuer", r"発行者の名称"),
-    "filer_en": (r"FilerNameInEnglishDEI", r"英語表記"),
-    "sec_code": (r"SecurityCodeOfIssuer", r"証券コード"),
-    # 項目名「株券等保有割合」は「直前の報告書に記載された株券等保有割合」と末尾が同じなので、完全一致で区別する
+    "issuer": (r"(^|:)NameOfIssuer$", r"^発行者の名称$"),
+    "filer_en": (r"(^|:)FilerNameInEnglishDEI$", r"^(氏名又は名称|提出者名)（英語表記）"),
+    "sec_code": (r"(^|:)SecurityCodeOfIssuer$", r"^発行者の証券コード$"),
     "ratio": (r"(^|:)HoldingRatioOfShareCertificatesEtc$", r"^株券等保有割合$"),
     "ratio_prev": (r"(^|:)HoldingRatioOfShareCertificatesEtcPerLastReport$", r"^直前の報告書に記載された株券等保有割合$"),
-    "purpose": (r"PurposeOfHolding", r"保有目的"),
-    "proposal": (r"ActOfMakingImportantProposal", r"重要提案行為"),
-    "reason": (r"ReasonForFilingChangeReport", r"変更報告書提出事由"),
+    "purpose": (r"(^|:)PurposeOfHolding$", r"^保有目的$"),
+    "proposal": (r"(^|:)ActOfMakingImportantProposal\w*$", r"^重要提案行為"),
+    "reason": (r"(^|:)ReasonForFilingChangeReport\w*$", r"^変更報告書提出事由"),
 }
 
-
 RATIO_KEYS = {"ratio", "ratio_prev"}
+EMPTY = {"", "－", "-", "―", "ー", "—"}
+
+
+def _match(r: dict, k: str) -> bool:
+    id_pat, label_pat = FIELDS[k]
+    eid = (r.get("要素ID") or "").strip()
+    return bool(re.search(id_pat, eid)) if eid else bool(re.search(label_pat, (r.get("項目名") or "").strip()))
 
 
 def extract(rows: list[dict]) -> dict:
     """共同保有者がいる場合、保有割合は保有者別→合計の順に複数出るため最大値（＝合計）を採る。"""
     out: dict = {}
     for k in RATIO_KEYS:
-        id_pat, label_pat = FIELDS[k]
         vals = []
         for r in rows:
-            eid = r.get("要素ID", "") or ""
-            # 要素IDがあればIDだけで判定（項目名の揺れで別の割合を拾わない）。IDが無い行だけ項目名で判定
-            if (re.search(id_pat, eid) if eid else re.search(label_pat, (r.get("項目名") or "").strip())):
+            if _match(r, k):
                 try:
                     vals.append(float((r.get("値") or "").strip()))
                 except ValueError:
                     pass
         if vals:
             out[k] = str(max(vals))
-    for k, (id_pat, label_pat) in FIELDS.items():
+    for k in FIELDS:
         if k in RATIO_KEYS:
             continue
         for r in rows:
-            eid, label = r.get("要素ID", ""), r.get("項目名", "")
-            if re.search(id_pat, eid) or re.search(label_pat, label):
+            if _match(r, k):
                 v = (r.get("値") or "").strip()
-                if v and v != "－":
+                if v not in EMPTY:
                     out[k] = v
                     break
     return out
@@ -91,23 +98,36 @@ def extract(rows: list[dict]) -> dict:
 # --- 英語化（定型） ---
 PURPOSE_MAP = [
     (r"重要提案行為", "May make proposals to management"),
-    (r"経営参加|経営への関与", "Management participation"),
-    (r"政策投資|取引関係", "Strategic / business-relationship holding"),
-    (r"純投資", "Pure investment"),
-    (r"安定株主|長期(的に|的な|)保有|長期安定", "Long-term stable shareholding"),
-    (r"資本(業務)?提携|業務提携", "Capital / business alliance"),
-    (r"役員|創業者|代表取締役|経営者", "Held by company officer / founder"),
-    (r"資産管理(会社)?|相続|親族", "Family / asset-management holding"),
-    (r"公開買付|子会社化|完全子会社", "Tender offer / making it a subsidiary"),
-    (r"投資一任|顧客.*資産", "Discretionary investment for clients"),
+    (r"公開買付|非公開化|子会社化|完全子会社|株式交換", "Tender offer / taking private / making it a subsidiary"),
+    (r"経営参加|経営参画|経営に参(画|加)|経営への(関与|参加)|経営権", "Management participation"),
+    (r"金融商品取引業|証券業務|商品在庫|一時保有|一時的な保有|トレーディング|マーケットメイク|貸株|借株", "Securities business (trading inventory / stock lending)"),
+    (r"投資一任|顧客.*(資産|代理)|(代理|委託).*顧客|運用財産|ファンドの運用", "Pure investment for clients (asset manager)"),
+    (r"政策投資|取引関係|戦略的(な)?関係|事業上の関係|業務上の関係|事業面|協業|取引先", "Strategic / business-relationship holding"),
+    (r"資本(業務)?提携|業務提携|資本面.{0,10}提携|提携", "Capital / business alliance"),
+    (r"親会社|母体企業|グループ会社|関係会社|持分法", "Parent / group company holding"),
+    (r"建設的(な)?対話|エンゲージメント|助言|提案|アクティビズム", "Engagement / dialogue with management"),
+    (r"純投資|投資育成|投資目的|キャピタルゲイン", "Pure investment"),
+    (r"安定株主|長期(的に|的な|)保有|長期安定|経営の安定|安定化|継続保有", "Long-term stable shareholding"),
+    (r"役員|創業者|創業家|代表取締役|経営者|従業員持株|取引先持株|持株会", "Held by company officer / founder / shareholding association"),
+    (r"資産管理(会社)?|相続|親族|贈与", "Family / asset-management holding"),
+    (r"新株予約権|転換社債|第三者割当", "Acquired via warrants / third-party allotment"),
     (r"担保", "Held as collateral"),
 ]
 
 
 def purpose_en(text: str) -> str:
-    for pat, en in PURPOSE_MAP:
-        if re.search(pat, text or ""):
-            return en
+    """最初の文（「なお」「但し」以降の補足を除く）で分類し、決まらなければ全文で分類する。
+    補足には「担保契約」「公開買付」など本来の保有目的ではない語がよく出るため。"""
+    t = nfkc(text)
+    if not t or re.fullmatch(r"(該当事項(は)?(なし|ありません)|なし|-)。?", t):
+        return "Not stated"
+    if re.search(r"重要提案行為", t):
+        return PURPOSE_MAP[0][1]
+    main = re.split(r"。|なお、|但し、|ただし、", t)[0]
+    for scope in (main, t):
+        for pat, en in PURPOSE_MAP:
+            if re.search(pat, scope):
+                return en
     return "Other (see original filing)"
 
 
@@ -138,10 +158,16 @@ def load_en_names(path: str = "codelist/EdinetcodeDlInfo.csv") -> tuple[dict, di
 
 
 EN_BY_CODE, EN_BY_EDINET = {}, {}
+NAMES: names_mod.Names | None = None
 
 
 def nfkc(t: str) -> str:
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", t or "")).strip()
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", html.unescape(t or ""))).strip()
+
+
+def issuer_name(code: str, ja: str) -> str:
+    en = NAMES.issuer_en(code, ja)[0] if NAMES else (EN_BY_CODE.get(code) or names_mod.latin_name(ja))
+    return nfkc(en or ja)
 
 
 def summarize(meta: dict, x: dict) -> dict:
@@ -152,8 +178,11 @@ def summarize(meta: dict, x: dict) -> dict:
     return {
         "doc_id": meta["docID"],
         "submitted": meta.get("submitDateTime", ""),
-        "filer": nfkc(x.get("filer_en") or EN_BY_EDINET.get(meta.get("edinetCode", ""), meta.get("filerName", ""))),
-        "issuer": nfkc(EN_BY_CODE.get((x.get("sec_code") or "")[:4], x.get("issuer", ""))),
+        "filer": nfkc(x.get("filer_en") or EN_BY_EDINET.get(meta.get("edinetCode", ""))
+                      or (NAMES.en_by_edinet.get(meta.get("edinetCode", "")) if NAMES else None) or meta.get("filerName", "")),
+        "filer_ja": nfkc(meta.get("filerName", "")),
+        "filer_edinet": meta.get("edinetCode", ""),
+        "issuer": issuer_name((x.get("sec_code") or "")[:4], x.get("issuer", "")),
         "issuer_ja": nfkc(x.get("issuer", "")),
         "purpose_ja": (x.get("purpose") or "")[:120],
         "code": (x.get("sec_code") or meta.get("secCode") or "")[:4],
@@ -181,19 +210,91 @@ def _table(items: list[dict], with_purpose: bool = True) -> list[str]:
             c += " (exited)"
         elif i["ratio"] is not None and i["ratio"] < 5 and (i["ratio_prev"] or 0) >= 5:
             c += " (fell below 5%)"
+        if i.get("note"):
+            c += " (check filing)"
         amend = " (amended)" if i["is_amendment"] else ""
         co = f"[{i['issuer']}]({SITE}/company/{i['code']}.html) {i['code']}" if i.get("code") else i["issuer"]
-        purpose = "Proposals to management ⚑" if i["purpose"] == ACTIVIST_LONG else i["purpose"]
+        purpose = "Proposals to management †" if i["purpose"] == ACTIVIST_LONG else i["purpose"]
         out.append(f"| {co} | {i['filer']}{amend} | {st} | {c} |" + (f" {purpose} |" if with_purpose else ""))
     return out
 
 
+def _latest_pairs(items: list[dict]) -> list[dict]:
+    """同じ提出者×同じ会社の報告が複数あれば最新だけ残す（ハイライトの重複を防ぐ）。"""
+    out: dict = {}
+    for i in sorted(items, key=lambda i: i.get("submitted", "")):
+        out[(i.get("filer_edinet") or i["filer"], i.get("code"))] = i
+    return list(out.values())
+
+
+def highlights(items: list[dict], site: str | None = None, limit: int = 6) -> list[str]:
+    """今週の注目点を事実だけの短い英文で作る（Markdown）。評価・推奨の言葉は使わない。"""
+    site = site or SITE
+    items = [i for i in _latest_pairs(items) if not i.get("check") and i.get("ratio") is not None and not i.get("is_amendment")]
+
+    def co(i):
+        return f"[{i['issuer']}]({site}/company/{i['code']}.html) ({i['code']})"
+
+    out: list[str] = []
+    seen: set = set()
+
+    def add(i, text):
+        if (i["code"], i["filer"]) in seen or len(out) >= limit:
+            return
+        seen.add((i["code"], i["filer"]))
+        out.append(text)
+
+    for i in sorted((i for i in items if i["activist_flag"] and i["change"] is not None and i["change"] > 0), key=lambda i: -i["change"])[:2]:
+        add(i, f"**{i['filer']}** raised its stake in {co(i)} to **{i['ratio']:.2f}%** (+{i['change']:.2f}pt) and states it may make proposals to management †")
+    for i in sorted((i for i in items if i["change"] is None), key=lambda i: -i["ratio"])[:3]:
+        flag = " †" if i["activist_flag"] else ""
+        add(i, f"**{i['filer']}** disclosed a new **{i['ratio']:.2f}%** stake in {co(i)}. Stated purpose: {i['purpose'].lower()}{flag}")
+    for i in sorted((i for i in items if (i["change"] or 0) > 0), key=lambda i: -i["change"])[:2]:
+        add(i, f"**{i['filer']}** raised its stake in {co(i)} from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**")
+    for i in sorted((i for i in items if (i["change"] or 0) < 0), key=lambda i: i["change"])[:2]:
+        verb = "sold out of" if i["ratio"] == 0 else "cut its stake in"
+        tail = "" if i["ratio"] == 0 else f" from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**"
+        add(i, f"**{i['filer']}** {verb} {co(i)}{tail}" + (f" (previously {i['ratio_prev']:.2f}%)" if i["ratio"] == 0 else ""))
+    return out
+
+
+def consistency_notes(items: list[dict], history: list[dict] | None = None, tol: float = 0.5) -> None:
+    """怪しい値の検出（保留まではしない注意喚起）。同じ提出者×会社について、今回の報告に書かれた「前回の割合」が、
+    こちらで記録している前回の報告の割合と食い違う場合に note を付ける。"""
+    last: dict = {}
+    pool = {i["doc_id"]: i for i in (history or []) + items}
+    for i in sorted(pool.values(), key=lambda i: i.get("submitted", "")):
+        k = (i.get("filer_edinet") or i.get("filer"), i.get("code"))
+        p = last.get(k)
+        if (p and not i.get("is_amendment") and i.get("ratio_prev") is not None and p.get("ratio") is not None
+                and abs(i["ratio_prev"] - p["ratio"]) > tol):
+            i["note"] = (f"This filing states a previous stake of {i['ratio_prev']:.2f}%, but the filer's last report we recorded "
+                         f"({p.get('submitted', '')[:10]}) showed {p['ratio']:.2f}%. Check the original filing.")
+        if i.get("ratio") is not None and not i.get("check"):
+            last[k] = i
+
+
+def notice(today: str | None = None, path: str = "data/notice.md") -> str | None:
+    """お知らせ（訂正など）を次号の冒頭に載せる。1行目は 'until: YYYY-MM-DD'（この日を過ぎたら載せない）。"""
+    if not os.path.exists(path):
+        return None
+    lines = open(path, encoding="utf-8").read().strip().splitlines()
+    if not lines:
+        return None
+    if lines[0].startswith("until:"):
+        if (today or dt.date.today().isoformat()) > lines[0].split(":", 1)[1].strip():
+            return None
+        lines = lines[1:]
+    return "\n".join(lines).strip() or None
+
+
 def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | None = None) -> str:
-    """メールは読み切れる長さに絞る: ⚑の全件＋変動の大きい上位top_n件。"""
+    """メールは読み切れる長さに絞る: †の全件＋変動の大きい上位top_n件。"""
     held = sum(1 for i in items if i.get("check"))
     items = [i for i in items if not i.get("check")]
-    act = [i for i in items if i["activist_flag"]]
-    rest = sorted((i for i in items if not i["activist_flag"]), key=lambda i: -(abs(i["change"]) if i["change"] is not None else 100))
+    pairs = _latest_pairs(items)  # 同じ提出者×会社の連続した報告は最新の1行にまとめる
+    act = [i for i in pairs if i["activist_flag"]]
+    rest = sorted((i for i in pairs if not i["activist_flag"]), key=lambda i: -(abs(i["change"]) if i["change"] is not None else 100))
     n_new = sum(1 for i in items if i["change"] is None)
     n_up = sum(1 for i in items if (i["change"] or 0) > 0)
     n_down = sum(1 for i in items if (i["change"] or 0) < 0)
@@ -201,17 +302,24 @@ def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | N
              f"## At a glance: {week_label}", "",
              f"- **{len(items)}** filings",
              f"- **{n_new}** new 5%+ positions, **{n_up}** increases, **{n_down}** decreases",
-             f"- **{len(act)}** filers state that they may make proposals to management (⚑)"]
+             f"- **{len(act)}** filers state that they may make proposals to management (†)"]
     if held:
         lines.append(f"- {held} filing{'s' if held != 1 else ''} held back for verification (not shown)")
     lines += ["",
              f"[Full list on the web →]({web_url or SITE}) · [All companies]({SITE}/companies.html) · [How we compile this]({SITE}/about.html)", ""]
+    note = notice()
+    if note:
+        lines = [f"> {l}" if l else ">" for l in note.splitlines()] + [""] + lines
+    hl = highlights(items)
+    if hl:
+        lines += ["## This week in brief", ""] + [f"- {h}" for h in hl] + [""]
     if act:
-        lines += ["## ⚑ Filers that may make proposals to management", "",
+        lines += ["## † Filers that may make proposals to management", "",
                   "Includes activist investors, but also parent companies and tender offer bidders.", ""] + _table(act, with_purpose=False) + [""]
     if rest:
         lines += [f"## Biggest moves (top {min(top_n, len(rest))} of {len(rest)})", "",
-                  "Change = points vs. the filer's previous report. **new** = first report (crossed 5%).", ""] + _table(rest[:top_n]) + [""]
+                  "Change = points vs. the filer's previous report. **new** = first report (crossed 5%). "
+                  "Where a filer reported several times on one company this week, only the latest report is shown.", ""] + _table(rest[:top_n]) + [""]
     lines += ["---", "",
               "*Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
               "Translated, summarized and edited by Japan Stake Watch; this is not the original government data. "
@@ -324,13 +432,44 @@ def collect(end: dt.date, days: int, key: str) -> tuple[int, list[dict]]:
     return n, items
 
 
+def write_summary(items: list[dict], n: int) -> None:
+    """GitHub Actionsの実行結果画面に、保留・注意の件数と内容を表示する（オーナーが開いたときに一目で分かるように）。"""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    held = [i for i in items if i.get("check")]
+    noted = [i for i in items if i.get("note")]
+    ja = sorted({f"{i['code']} {i['issuer']}" for i in items if i.get("code") and not names_mod.is_english(i["issuer"])})
+    lines = [f"## Japan Stake Watch: {len(items)}/{n} filings", "",
+             f"- held back: {len(held)}", f"- notes (check filing): {len(noted)}", f"- issuers without English name: {len(ja)}", ""]
+    lines += [f"- HELD {i['doc_id']} {i.get('code')} {i['issuer']} / {i['filer']}: {i['check']}" for i in held[:30]]
+    lines += [f"- NOTE {i['doc_id']} {i.get('code')} {i['issuer']} / {i['filer']}: {i['note']}" for i in noted[:30]]
+    lines += [f"- NO-EN {x}" for x in ja[:50]]
+    with open(path, "a") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def main() -> int:
-    global EN_BY_CODE, EN_BY_EDINET
-    EN_BY_CODE, EN_BY_EDINET = load_en_names()
+    global NAMES
+    NAMES = names_mod.Names()
     key = os.environ["EDINET_API_KEY"]
     mode = os.environ.get("MODE") or "weekly"  # weekly=無料版 / daily=有料速報
     end = dt.date.fromisoformat(os.environ.get("END_DATE", (dt.date.today() - dt.timedelta(days=1 if mode == "daily" else 0)).isoformat()))
+    history = []
+    for f in sorted(glob.glob("data/filings/*.json")):
+        try:
+            history += json.load(open(f))
+        except Exception:  # noqa: BLE001
+            pass
     n, items = collect(end, 1 if mode == "daily" else 7, key)
+    # 英語名の無い発行者は有価証券報告書の表紙「英訳名」を探す（時間制限つき、失敗しても続行）
+    # 過去データ（backfill）の会社も含めて探す。今回分を先に並べて優先する
+    codes = [i["code"] for i in items if i.get("code")] + [i["code"] for i in history if i.get("code")]
+    if names_mod.resolve(NAMES, list(dict.fromkeys(codes)), key, end):
+        for i in items:
+            i["issuer"] = issuer_name(i["code"], i.get("issuer_ja", ""))
+    consistency_notes(items, history)
+    write_summary(items, n)
     os.makedirs("data/filings", exist_ok=True)
     json.dump(items, open(f"data/filings/{end.isoformat()}-{mode}.json", "w"), ensure_ascii=False, indent=1)
     if mode == "daily" and os.environ.get("PAID_ENABLED", "0") != "1":
@@ -345,7 +484,7 @@ def main() -> int:
     md = render(items, label, web_url=web)
     tok = os.environ.get("BUTTONDOWN_API_KEY")
     if tok:
-        post_buttondown(f"Japan Stake Watch — {label}", md, tok, os.environ.get("SEND_STATUS", "draft"),
+        post_buttondown(f"Japan Stake Watch | {label}", md, tok, os.environ.get("SEND_STATUS", "draft"),
                         "premium" if mode == "daily" else None)
     print(f"{len(items)}/{n} filings")
     return 0
