@@ -428,6 +428,42 @@ def record_metrics(token: str, today: str, path: str = "data/metrics.csv") -> No
         f.write(",".join("" if v is None else str(v) for v in row) + "\n")
 
 
+def source_counts(subscribers: list[dict]) -> list[tuple]:
+    """登録者を「どのページのフォームから来たか」で数える（人数だけ。メールアドレス等は残さない）。
+    utm_medium = ページの種類（company / guide / week など）、page = 登録したページのパス。"""
+    from urllib.parse import urlparse
+    cnt: dict[tuple, int] = {}
+    for s in subscribers:
+        ref = urlparse(s.get("referrer_url") or "")
+        page = ref.path.rstrip("/").split("/japan-stake-watch", 1)[-1] or ("/" if ref.netloc else "")
+        k = (s.get("type") or "", s.get("utm_medium") or "", s.get("utm_campaign") or "",
+             ref.netloc if ref.netloc and "github.io" not in ref.netloc else "", page if "github.io" in ref.netloc else "")
+        cnt[k] = cnt.get(k, 0) + 1
+    return sorted(((*k, n) for k, n in cnt.items()), key=lambda r: -r[-1])
+
+
+def record_sources(token: str, today: str, path: str = "data/signups_by_source.csv") -> None:
+    """週1回、登録の入口別の人数を上書き保存する（履歴はgitに残る）。regular=確認済み、unactivated=確認メール未クリック。"""
+    try:
+        subs = []
+        for t in ("regular", "unactivated"):
+            page = 1
+            while page <= 50:
+                r = _bd_get(f"subscribers?type={t}&page={page}", token)
+                subs += r.get("results", [])
+                if not r.get("next"):
+                    break
+                page += 1
+        rows = source_counts(subs)
+    except Exception as e:  # noqa: BLE001
+        print(f"sources skipped: {e}", file=sys.stderr)
+        return
+    with open(path, "w") as f:
+        f.write("as_of,type,utm_medium,utm_campaign,other_site,page,subscribers\n")
+        for r in rows:
+            f.write(",".join([today] + [str(x).replace(",", " ") for x in r]) + "\n")
+
+
 class QualityError(RuntimeError):
     """品質基準を満たさないときに送信を止める（GitHubがオーナーに失敗メールを自動送信）。
     transient=True は一時的な障害の可能性が高いもの（時間をおいて再実行すれば直りうる）。"""
@@ -558,6 +594,7 @@ def main() -> int:
         print("no filings (holiday?)"); return 0
     if mode == "weekly" and os.environ.get("BUTTONDOWN_API_KEY"):
         record_metrics(os.environ["BUTTONDOWN_API_KEY"], today_jst().isoformat())
+        record_sources(os.environ["BUTTONDOWN_API_KEY"], today_jst().isoformat())
     try:
         quality_check(n, items, baseline=weekly_baseline(history, end) if mode == "weekly" else None)
     except QualityError as e:
