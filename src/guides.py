@@ -103,8 +103,8 @@ def _faq(qas):
 def _article_ld(site, path, title, desc, modified):
     return {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
             "mainEntityOfPage": f"{site}/{path}", "dateModified": modified, "inLanguage": "en",
-            "publisher": {"@type": "Organization", "name": "Japan Stake Watch", "url": f"{site}/"},
-            "author": {"@type": "Organization", "name": "Japan Stake Watch"}}
+            "publisher": {"@type": "Organization", "name": "Japan Ownership Ledger", "url": f"{site}/"},
+            "author": {"@type": "Organization", "name": "Japan Ownership Ledger"}}
 
 
 def _related(site, current):
@@ -156,7 +156,7 @@ See {_a(site, 'guide/activist-investors-in-japan.html', 'activist investors in J
 <p class='small muted'>{LAW_NOTE} Sources: <a href='{FSA_FAQ}' rel='nofollow noopener'>FSA, FAQ on the Financial Instruments and Exchange Act (large shareholding reports)</a>;
 <a href='https://www.dlapiper.com/en/insights/publications/2026/01/recent-developments-on-tob-rules-and-shareholding-transparency-in-japan' rel='nofollow noopener'>DLA Piper, January 2026</a>.</p>
 <h2>How to follow the filings in English</h2>
-<p>EDINET publishes a couple of hundred of these reports in a typical week, almost all in Japanese. Japan Stake Watch reads every one, extracts the stake, the change and the stated purpose,
+<p>EDINET publishes a couple of hundred of these reports in a typical week, almost all in Japanese. Japan Ownership Ledger reads every one, extracts the stake, the change and the stated purpose,
 and publishes them in English: {_a(site, '', 'the latest filings')}, {_a(site, 'companies.html', 'a page per company')} and {_a(site, 'filers.html', 'a page per filer')}.</p>
 </div>"""
     qas = [("What is the 5% rule in Japan?",
@@ -164,7 +164,7 @@ and publishes them in English: {_a(site, '', 'the latest filings')}, {_a(site, '
            ("How quickly must a large shareholding report be filed?",
             "Within five business days of the day the holding exceeds 5%. Institutional investors using the special reporting system report twice a month instead, unless they hold the shares to make important proposals."),
            ("Are large shareholding reports available in English?",
-            "The official filings are almost all in Japanese. Japan Stake Watch publishes English summaries of every filing each week, free."),
+            "The official filings are almost all in Japanese. Japan Ownership Ledger publishes English summaries of every filing each week, free."),
            ("Does a 5% filing mean the investor is an activist?",
             "No. Most filings are from asset managers holding for pure investment. Look at the stated purpose and whether the filer says it may make important proposals to management.")]
     return body, qas
@@ -210,7 +210,7 @@ def guide_read(site, items, rows):
 <li><b>Ratio in the previous report</b> (直前の報告書に記載された株券等保有割合): the change is the difference between the two.</li>
 <li><b>Purpose of holding</b> (保有目的) and <b>important proposals</b> (重要提案行為等): what the filer says it intends to do.</li>
 </ul>
-<p>Japan Stake Watch extracts these fields from the structured data attached to each filing and shows them on {_a(site, 'companies.html', 'each company page')}, with a link to the original on EDINET.</p>
+<p>Japan Ownership Ledger extracts these fields from the structured data attached to each filing and shows them on {_a(site, 'companies.html', 'each company page')}, with a link to the original on EDINET.</p>
 </div>
 <h2>Glossary: Japanese terms in 5% filings</h2>
 <div class='tbl'><table class='data'><thead><tr><th>Japanese</th><th>Reading</th><th>English</th><th>Meaning</th></tr></thead><tbody>{g}</tbody></table></div>
@@ -246,7 +246,7 @@ and custodian banks often appear instead of the real investors. Many companies p
 <p>Holders below 5% do not have to file, so no public source shows every shareholder.</p>
 </div>"""
     qas = [("How can I see who owns a Japanese company?",
-            "Check the large shareholding reports (for holders above 5%) and the major shareholders table in the annual securities report. Japan Stake Watch shows the 5% holders of each company in English."),
+            "Check the large shareholding reports (for holders above 5%) and the major shareholders table in the annual securities report. Japan Ownership Ledger shows the 5% holders of each company in English."),
            ("Is there an English version of EDINET?",
             "EDINET has an English interface, but most large shareholding reports themselves are written in Japanese. This site translates the key fields."),
            ("Can I find shareholders below 5%?", "Generally no. Only the top ten shareholders in the annual report and holders above 5% are disclosed.")]
@@ -271,7 +271,7 @@ def guide_activists(site, items, rows, filer_link):
              f"<p class='legend'>{len(recent)} filings from {len(by)} filers between {cut} and {newest}, from the filings tracked here. Parent companies and tender offer bidders are included because they make the same disclosure.</p>") if top else ""
     body = f"""<div class='prose'>
 <p class='lead'>Activist investors in Japan rarely announce themselves in a press release first. The earliest public sign is usually a large shareholding report in which the filer states
-that it may make important proposals to management. This page lists those filers from the filings tracked by Japan Stake Watch, and explains how to read the disclosure.</p>
+that it may make important proposals to management. This page lists those filers from the filings tracked by Japan Ownership Ledger, and explains how to read the disclosure.</p>
 <h2>How to spot an activist position</h2>
 <ul>
 <li><b>Purpose of holding</b> (保有目的) mentions “important proposals” (重要提案行為), advice to management, or dialogue aimed at improving corporate value.</li>
@@ -324,7 +324,7 @@ def rankings(site, items, write, rows, filer_link, stats):
                       f"<td class='num' data-label='Filers'>{len(f)}</td></tr>" for c, f in crowded)
         partial = y == years[0]
         body = (f"<p class='lead'>Rankings of Japan's large shareholding reports filed in {y}"
-                + (" so far" if partial else "") + f" ({len(v):,} reports, {span}), from the filings tracked by Japan Stake Watch."
+                + (" so far" if partial else "") + f" ({len(v):,} reports, {span}), from the filings tracked by Japan Ownership Ledger."
                 + (" Updated every week." if partial else "") + "</p>" + stats(v)
                 + (("<h2>Largest new 5%+ positions</h2>" + rows(news, with_company=True)) if news else "")
                 + layout.subscribe_box(site, "rankings")
@@ -343,7 +343,7 @@ def rankings(site, items, write, rows, filer_link, stats):
     li = "".join(f"<li>{_a(site, f'rankings/{y}.html', f'{y}')} <span class='muted'>· {len(by_year[y]):,} reports</span></li>" for y in years)
     write("rankings/", "Rankings of Japan's 5% shareholding filings by year",
           "Yearly rankings of Japanese large shareholding reports: largest new stakes, biggest increases, most active investors and most-held companies.",
-          f"<p class='lead'>Yearly rankings built from every large shareholding report tracked by Japan Stake Watch.</p><ul class='cols'>{li}</ul>"
+          f"<p class='lead'>Yearly rankings built from every large shareholding report tracked by Japan Ownership Ledger.</p><ul class='cols'>{li}</ul>"
           + layout.subscribe_box(site, "rankings"), crumbs=[(None, "Rankings")])
     urls.append((f"{site}/rankings/", max((i["submitted"][:10] for i in items), default=None)))
     return urls
@@ -368,14 +368,14 @@ def downloads(site, out, items, write):
     cols = "".join(f"<li><code>{c}</code></li>" for c in CSV_FIELDS)
     write("downloads.html", "Download Japan's 5% shareholding filings as CSV",
           "Free CSV download of Japanese large shareholding reports (5% rule) in English: issuer, filer, holding ratio, change, purpose and proposals flag.",
-          f"<div class='prose'><p class='lead'>Every large shareholding report tracked by Japan Stake Watch, in one CSV file ({len(items):,} rows, data through {newest}). Updated every weekday.</p>"
+          f"<div class='prose'><p class='lead'>Every large shareholding report tracked by Japan Ownership Ledger, in one CSV file ({len(items):,} rows, data through {newest}). Updated every weekday.</p>"
           f"<p><a class='btn' href='{site}/downloads/japan-5pct-filings.csv' download>Download CSV</a></p>"
           f"<h2>Columns</h2><ul class='cols'>{cols}</ul>"
           "<p><code>ratio</code>, <code>ratio_prev</code> and <code>change</code> are in percent / percentage points. <code>change</code> is empty for a first report (new 5%+ position). "
           "<code>proposals_flag</code> is 1 when the filer states it may make important proposals to management.</p>"
           "<h2>Licence and attribution</h2><p>Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
-          "Translated, summarised and edited by Japan Stake Watch; this is not the original government data. If you use the data, please cite "
-          f"“Japan Stake Watch ({site}/), based on EDINET” and link to this page. Figures are as reported by filers; check the original filing via the <code>url</code> column.</p></div>"
+          "Translated, summarised and edited by Japan Ownership Ledger; this is not the original government data. If you use the data, please cite "
+          f"“Japan Ownership Ledger ({site}/), based on EDINET” and link to this page. Figures are as reported by filers; check the original filing via the <code>url</code> column.</p></div>"
           + layout.subscribe_box(site, "downloads"), crumbs=[(None, "Download data")])
     return [(f"{site}/downloads.html", newest)]
 

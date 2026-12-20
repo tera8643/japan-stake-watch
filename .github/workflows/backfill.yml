@@ -23,7 +23,7 @@ jobs:
       - name: skip when complete
         id: chk
         run: |
-          if grep -q '"done": true' data/backfill_state.json 2>/dev/null; then echo "done=1" >> "$GITHUB_OUTPUT"; fi
+          if grep -q '"done": true' data/backfill_state.json 2>/dev/null && grep -q '"done": true' data/tob_state.json 2>/dev/null; then echo "done=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.chk.outputs.done != '1'
         with: { python-version: "3.12" }

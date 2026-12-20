@@ -1,4 +1,4 @@
-"""Japan Stake Watch (working title)
+"""Japan Ownership Ledger (working title)
 EDINETの大量保有報告書（5%ルール）を取得し、英語のダイジェストを自動生成する。
 データ出典: EDINET（金融庁）。公共データ利用規約（PDL1.0）に基づき出典と加工の旨を明記する。
 AI APIは使わず、構造化データを定型文で英語化する（費用0円）。
@@ -9,6 +9,7 @@ import time, urllib.request, urllib.parse, urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names as names_mod
+import tob
 
 API = "https://api.edinet-fsa.go.jp/api/v2"
 LARGE_HOLDING_CODES = {"350", "360"}  # 350=大量保有報告書(変更報告書含む) 360=訂正
@@ -46,12 +47,27 @@ def _get(url: str) -> bytes:
     return _retry(once)
 
 
+_DOCS: dict = {}  # 日付→その日の書類一覧（大量保有と公開買付で同じ一覧を使い、API呼び出しを増やさない）
+
+
+def day_documents(date: str, key: str) -> list[dict]:
+    if date not in _DOCS:
+        q = urllib.parse.urlencode({"date": date, "type": 2, "Subscription-Key": key})
+        if len(_DOCS) > 40:
+            _DOCS.clear()
+        _DOCS[date] = json.loads(_get(f"{API}/documents.json?{q}")).get("results", []) or []
+    return _DOCS[date]
+
+
 def list_filings(date: str, key: str) -> list[dict]:
-    q = urllib.parse.urlencode({"date": date, "type": 2, "Subscription-Key": key})
-    data = json.loads(_get(f"{API}/documents.json?{q}"))
-    return [d for d in data.get("results", [])
+    return [d for d in day_documents(date, key)
             if d.get("docTypeCode") in LARGE_HOLDING_CODES
             and d.get("withdrawalStatus") == "0" and d.get("csvFlag") == "1"]
+
+
+def list_tob(date: str, key: str) -> list[dict]:
+    """公開買付関係の書類（同じ書類一覧から。追加の呼び出しなし）。"""
+    return [d for d in day_documents(date, key) if d.get("docTypeCode") in tob.KIND]
 
 
 def fetch_csv_rows(doc_id: str, key: str) -> list[dict]:
@@ -322,7 +338,7 @@ def notice(today: str | None = None, path: str = "data/notice.md") -> str | None
     return "\n".join(lines).strip() or None
 
 
-def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | None = None) -> str:
+def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | None = None, tob_items: list[dict] | None = None) -> str:
     """メールは読み切れる長さに絞る: †の全件＋変動の大きい上位top_n件。"""
     held = sum(1 for i in items if i.get("check"))
     items = [i for i in items if not i.get("check")]
@@ -354,11 +370,12 @@ def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | N
         lines += [f"## Biggest moves (top {min(top_n, len(rest))} of {len(rest)})", "",
                   "Change = points vs. the filer's previous report. **new** = first report (crossed 5%). "
                   "Where a filer reported several times on one company this week, only the latest report is shown.", ""] + _table(rest[:top_n]) + [""]
+    lines += tob.render_md(tob_items or [], SITE)
     lines += ["---", "",
               f"**Forwarded this email?** [Subscribe free]({SIGNUP}) to get it every Saturday. "
               "Know someone who follows Japanese companies? Forward this to them.", "",
               "*Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
-              "Translated, summarized and edited by Japan Stake Watch; this is not the original government data. "
+              "Translated, summarized and edited by Japan Ownership Ledger; this is not the original government data. "
               "Names are shown in English where an official English name is available. Every reader receives the same content; "
               "nothing here is investment advice or a recommendation. Check the original filing before making decisions. "
               f"Spotted an error? Just reply to this email. [Methodology & disclaimer]({SITE}/about.html#disclaimer) · [Terms]({SITE}/terms.html) · [Privacy]({SITE}/privacy.html)*"]
@@ -560,7 +577,7 @@ def write_summary(items: list[dict], n: int) -> None:
     held = [i for i in items if i.get("check")]
     noted = [i for i in items if i.get("note")]
     ja = sorted({f"{i['code']} {i['issuer']}" for i in items if i.get("code") and not names_mod.is_english(i["issuer"])})
-    lines = [f"## Japan Stake Watch: {len(items)}/{n} filings", "",
+    lines = [f"## Japan Ownership Ledger: {len(items)}/{n} filings", "",
              f"- held back: {len(held)}", f"- notes (check filing): {len(noted)}", f"- issuers without English name: {len(ja)}", ""]
     lines += [f"- HELD {i['doc_id']} {i.get('code')} {i['issuer']} / {i['filer']}: {i['check']}" for i in held[:30]]
     lines += [f"- NOTE {i['doc_id']} {i.get('code')} {i['issuer']} / {i['filer']}: {i['note']}" for i in noted[:30]]
@@ -595,6 +612,16 @@ def main() -> int:
             i["issuer"] = issuer_name(i["code"], i.get("issuer_ja", ""))
     consistency_notes(items, history)
     write_summary(items, n)
+    days = 1 if mode == "daily" else 7
+    try:  # 公開買付（書類一覧は取得済み。失敗しても週報は続ける）
+        got = []
+        for d in range(days):
+            got += tob.collect(list_tob((end - dt.timedelta(days=d)).isoformat(), key), NAMES)
+        print(f"tender offer filings: {len(got)} (new {tob.save(got)})")
+    except Exception as e:  # noqa: BLE001
+        print(f"tender offers skipped: {e}", file=sys.stderr)
+    lo = (end - dt.timedelta(days=days - 1)).isoformat()
+    tob_week = [t for t in tob.load() if lo <= t["submitted"][:10] <= end.isoformat()]
     os.makedirs("data/filings", exist_ok=True)
     if items or n == 0:  # 一時的な障害で全件取得に失敗したときは、前回の保存データを空で上書きしない
         json.dump(items, open(f"data/filings/{end.isoformat()}-{mode}.json", "w"), ensure_ascii=False, indent=1)
@@ -613,9 +640,9 @@ def main() -> int:
         raise
     label = f"week ending {end.isoformat()}" if mode == "weekly" else f"daily alert {end.isoformat()}"
     web = f"{SITE}/week/{end.isoformat()}.html" if mode == "weekly" else SITE
-    md = render(items, label, web_url=web)
+    md = render(items, label, web_url=web, tob_items=tob_week)
     tok = os.environ.get("BUTTONDOWN_API_KEY")
-    subject = f"Japan Stake Watch | {label}"
+    subject = f"Japan Ownership Ledger | {label}"
     if tok:
         status = os.environ.get("SEND_STATUS", "draft")
         if status != "draft" and already_sent(subject, tok):

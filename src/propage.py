@@ -1,4 +1,4 @@
-"""需要テスト: 有料版「Japan Stake Watch Pro」（月$15予定・準備中）の事前登録ページ。お金は受け取らない。
+"""需要テスト: 有料版「Japan Ownership Ledger Pro」（月$15予定・準備中）の事前登録ページ。お金は受け取らない。
 登録はButtondownの埋め込みフォームに tag=pro-waitlist を付けて記録する（2026-12-20 オーナー決定: PR #4反映後に開始）。
 約束するのは実装済み・実装予定が確かなものだけ（平日毎朝の速報メール、全件CSV、履歴）。"""
 from __future__ import annotations
@@ -50,7 +50,7 @@ def build(out: str, site: str) -> str:
         "Factual summaries of public filings only. Pro will not provide investment advice, recommendations or answers to individual questions, "
         "and every subscriber will receive the same content.</p>"
     )
-    doc = layout.page(site, "pro/", "Japan Stake Watch Pro: Japanese 5% filings the morning after",
+    doc = layout.page(site, "pro/", "Japan Ownership Ledger Pro: Japanese 5% filings the morning after",
                       "Every Japanese large shareholding report, in English, each weekday morning. Join the waiting list; no payment now.",
                       body, crumbs=[(None, "Pro")], h1="Pro: every 5% filing, the morning after")
     os.makedirs(f"{out}/pro", exist_ok=True)

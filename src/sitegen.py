@@ -11,6 +11,8 @@ import names as names_mod
 import checkpage  # 需要テスト: 英語チェックレポート
 import propage  # 需要テスト: 有料版Proの事前登録
 import guides  # 検索流入用の解説・ランキング・CSV
+import edge  # 公開買付・アクティビスト追跡・サイト内検索
+import tob as tob_mod
 from stakewatch import nfkc, check_item, highlights, consistency_notes, purpose_en
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
@@ -204,7 +206,7 @@ def company_page(name, code, ja, items, by_filer_codes, co_names, newest=""):
     first_seen = min(i["submitted"][:10] for i in items)
     flagged = sorted({i["filer"] for i in items if i["activist_flag"]})
     parts = [f"<p class='lead'>Large shareholding reports (the 5% rule filings) for <b>{html.escape(name)}</b> "
-             f"(TSE {code}) filed on EDINET and tracked by Japan Stake Watch since {first_seen}: "
+             f"(TSE {code}) filed on EDINET and tracked by Japan Ownership Ledger since {first_seen}: "
              f"{len(items)} filing{'s' if len(items) != 1 else ''} from {len(holders)} filer{'s' if len(holders) != 1 else ''}.</p>"]
     facts = [("Securities code", f"TSE {code}"), ("Japanese name", ja or name), ("Filings tracked", str(len(items))),
              ("Latest filing", last["submitted"][:10]), ("Holders above 5% (latest reports)", str(len(current)))]
@@ -270,7 +272,7 @@ def _localise(i, nm: names_mod.Names):
     f = nfkc(i["filer"])
     if f in names_mod_EMPTY:
         f = nfkc(i.get("filer_ja") or "") or "Filer name not provided"
-    i["filer"] = person_case(f)
+    i["filer"] = edge.FILER_EN.get(names_mod.ja_key(f), person_case(f))
     i["purpose"] = PURPOSE_FIX.get(i["purpose"], i["purpose"])
     if i["purpose"] != ACTIVIST_LONG and not i["purpose"].startswith("May make"):
         # 分類ルールの改善を過去データにも反映（保存されている日本語の保有目的から分類し直す）
@@ -329,6 +331,10 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         fn = (path + "index.html") if path.endswith("/") else (path or "index.html")  # 'guide/' → guide/index.html（URLは末尾スラッシュ）
         open(f"{out}/{fn}", "w").write(layout.page(SITE, path, title, desc, body, updated=newest, **kw))
 
+    root = os.path.dirname(data_dir.rstrip("/")) or "."
+    tob_urls, tob_sections = edge.tender_offers(SITE, out, tob_mod.load(os.path.join(root, "tob")), write, nm, set(by_co), newest)
+    urls += tob_urls
+
     by_filer_codes = defaultdict(set)
     for i in all_items:
         by_filer_codes[i["filer"]].add(i["code"])
@@ -343,7 +349,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         summary, faq, ld, rel = company_page(name, code, ja, items, by_filer_codes, co_names, newest)
         body = (sub + summary + checkpage.offer_box(SITE, name, code) + layout.subscribe_box(SITE, "company", title="Follow this company's 5% filings",
                                                        text="The Saturday edition covers every 5% filing in Japan, this company included. One email a week, free.")
-                + "<h2>All filings</h2>" + rows(items) + rel + faq)
+                + tob_sections.get(code, "") + "<h2>All filings</h2>" + rows(items) + rel + faq)
         top = sorted((h for h in latest_by_filer(items).values() if h["ratio"] is not None), key=lambda h: -h["ratio"])[:2]
         desc = (f"Major shareholders of {name} ({code}) from Japan's 5% rule filings, in English"
                 + (": " + ", ".join(f"{h['filer']} {pct(h['ratio'])}" for h in top) if top else "") + ". Updated weekly.")
@@ -386,6 +392,9 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
               intro + table + layout.subscribe_box(SITE, "filer") + "<h2>All filings</h2>" + rows(items, with_company=True, with_filer=False),
               crumbs=[("filers.html", "Filers"), (None, name)])
         urls.append((f"{SITE}/filer/{sl}.html", items[0]["submitted"][:10]))
+
+    act_urls = edge.activists(SITE, out, all_items, write, rows, filer_link, newest)
+    urls += act_urls
 
     fl_sorted = sorted(by_filer.items(), key=lambda kv: kv[1][0]["filer"].lower())
     fl_list = "".join(f"<li><a href='{SITE}/filer/{sl}.html'>{html.escape(v[0]['filer'])}</a> <span class='muted'>· {len({i['code'] for i in v})}</span></li>"
@@ -461,7 +470,8 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     write("proposals.html", "Activist investors in Japan: 5% filers that may make proposals to management",
           "Large shareholding reports in Japan where the filer states it may make important proposals to management (activist-style disclosures), in English.",
           "<p class='lead'>Filings where the stated purpose or the important-proposal field indicates the filer may make proposals to management. "
-          "This includes activist investors but also parent companies and tender offer bidders, so check each filing.</p>"
+          "This includes activist investors but also parent companies and tender offer bidders, so check each filing. "
+          f"For well-known activist funds grouped by investor, see the <a href='{SITE}/activists/'>activist tracker</a>.</p>"
           + proposals_board(flagged) + "<h2>Latest filings</h2>" + rows(flagged[:150], with_company=True)
           + (f"<p class='small muted'>Showing the latest 150 of {len(flagged)} filings. Older ones are on each company and filer page.</p>" if len(flagged) > 150 else "") + layout.subscribe_box(SITE, "proposals"), crumbs=[(None, "Proposals to management")])
     urls.append((f"{SITE}/proposals.html", newest))
@@ -469,22 +479,22 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     co_sorted = sorted(by_co.items(), key=lambda kv: kv[1][0]["issuer"].lower())
     co_list = "".join(f"<li><a href='{SITE}/company/{c}.html'>{_name(v[0]['issuer'], v[0].get('issuer_ja') if not names_mod.is_english(v[0]['issuer']) else None)}</a> "
                       f"<span class='muted'>{c}</span></li>" for c, v in co_sorted)
-    write("companies.html", "Japanese companies with 5% shareholding filings", "All Japanese listed companies tracked by Japan Stake Watch, with their large shareholding reports in English.",
+    write("companies.html", "Japanese companies with 5% shareholding filings", "All Japanese listed companies tracked by Japan Ownership Ledger, with their large shareholding reports in English.",
           f"<p class='lead'>{len(by_co)} listed companies with at least one large shareholding report tracked so far. Search by English name or securities code.</p>"
           "<input class='filter' id='q' type='search' placeholder='Filter by name or code…' aria-label='Filter companies'>"
           f"<ul class='cols' id='cl'>{co_list}</ul>" + FILTER_JS,
           crumbs=[(None, "Companies")])
     urls.append((f"{SITE}/companies.html", newest))
 
-    write("about.html", "About Japan Stake Watch and our methodology",
-          "What Japan Stake Watch covers, how the data is collected from EDINET, how it is translated, and its limitations.",
+    write("about.html", "About Japan Ownership Ledger and our methodology",
+          "What Japan Ownership Ledger covers, how the data is collected from EDINET, how it is translated, and its limitations.",
           ABOUT + layout.subscribe_box(SITE, "about"), crumbs=[(None, "About & methodology")], h1="About & methodology")
     urls.append((f"{SITE}/about.html", None))
 
     import legal
-    write("privacy.html", "Privacy Policy", "How Japan Stake Watch collects and uses email addresses and other personal data.",
+    write("privacy.html", "Privacy Policy", "How Japan Ownership Ledger collects and uses email addresses and other personal data.",
           legal.privacy(bool(layout.CF_BEACON)), crumbs=[(None, "Privacy Policy")])
-    write("terms.html", "Terms of Use", "Terms of use for the Japan Stake Watch website and email digest. Factual information only, not investment advice.",
+    write("terms.html", "Terms of Use", "Terms of use for the Japan Ownership Ledger website and email digest. Factual information only, not investment advice.",
           legal.TERMS, crumbs=[(None, "Terms of Use")])
     urls += [(f"{SITE}/privacy.html", None), (f"{SITE}/terms.html", None)]
 
@@ -494,17 +504,21 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
                        for sl, v in sorted(by_filer.items(), key=lambda kv: -len(kv[1]))[:24])
     hl = highlights(weeks[latest_wk], site=SITE) if latest_wk else []
     hero = ("<section class='hero'><div class='wrap'><div>"
-            "<p class='kicker'>The weekly record of Japanese ownership filings</p>"
+            "<p class='kicker'>The searchable record of Japanese ownership filings</p>"
             "<h1>Who is buying into Japanese companies, and who is getting out.</h1>"
             "<p class='lead'>Anyone who crosses 5% of a Japanese listed company must file with the Financial Services Agency. "
-            "We read every one of those filings each week and set them out in English, company by company.</p>"
+            "We read every one of those filings each business-day morning and set them out in English, company by company, with the full history. "
+            "A free summary arrives every Saturday.</p>"
+            f"<form class='hs' action='{SITE}/search.html' method='get' role='search'><input type='search' name='q' "
+            "placeholder='Company, code (e.g. 7203) or investor' aria-label='Search companies and investors'><button type='submit'>Search</button></form>"
             "<div id='subscribe'>" + layout.subscribe_box(SITE, "home") + "</div></div>"
             + (f"<aside class='side'><p class='edition'>Week ending {latest_wk}</p>" + stats(weeks[latest_wk])
                + f"<p class='small muted'><a href='{SITE}/week/{latest_wk}.html'>Read the full week</a> · <a href='{SITE}/weeks.html'>Archive</a></p></aside>" if latest_wk else "")
             + "</div></section>")
     why = ("<h2>What the Saturday edition gives you</h2><div class='pillars'>"
-           "<div><h3>The whole week, not a selection</h3><p>Every large shareholding and change report filed in the past seven days, "
-           "including the small and mid caps that rarely reach English-language news.</p></div>"
+           "<div><h3>Every filing, every company</h3><p>Every large shareholding and change report, not a top ten, "
+           "including the small and mid caps that rarely reach English-language news, plus <a href='tender-offers.html'>tender offers</a>. "
+           "Each company has its own page with the full history and a chart.</p></div>"
            "<div><h3>Intent, not only numbers</h3><p>The stated purpose of each holding is translated, and filers that reserve the right to make proposals "
            "to management are marked † and listed apart.</p></div>"
            "<div><h3>Figures you can trace</h3><p>Taken from the official structured data, checked before sending, with every line linked to the original filing on EDINET.</p></div></div>")
@@ -518,7 +532,9 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         ("Does it cost anything?", "The Saturday edition is free. You can unsubscribe at any time."),
         ("Is this investment advice?", "No. We publish factual summaries of public filings. We do not recommend or rate any security, and every reader receives the same content."),
     ])
-    body = ((("<h2>This week in brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else "")
+    quick = ("<div class='quick'>" + f"<a href='{SITE}/activists/'>Activist tracker</a><a href='{SITE}/tender-offers.html'>Tender offers</a>"
+             f"<a href='{SITE}/companies.html'>All companies</a><a href='{SITE}/downloads.html'>Download CSV</a><a href='{SITE}/search.html'>Search</a></div>")
+    body = (quick + (("<h2>This week in brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else "")
             + propage.teaser(SITE)
             + why
             + "<h2>Latest filings</h2>" + rows(latest, with_company=True)
@@ -530,11 +546,11 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
             + "<h2>Guides</h2><ul class='cols'>" + "".join(f"<li><a href='{SITE}/{p}'>{html.escape(t)}</a></li>" for p, t, _ in guides.GUIDES)
             + f"<li><a href='{SITE}/rankings/'>Annual rankings</a></li><li><a href='{SITE}/downloads.html'>Download the data (CSV)</a></li></ul>"
             + faq_html + layout.subscribe_box(SITE, "home-bottom"))
-    site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Stake Watch", "url": f"{SITE}/",
+    site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger", "url": f"{SITE}/",
                 "description": "Weekly English digest of Japan's large shareholding reports (5% rule)."},
                {"@context": "https://schema.org", "@type": "Dataset", "name": "Japan large shareholding reports in English",
                 "description": "Large shareholding reports (5% rule) filed on EDINET, with holding ratio, change and stated purpose, translated into English.",
-                "url": f"{SITE}/", "isAccessibleForFree": True, "creator": {"@type": "Organization", "name": "Japan Stake Watch"},
+                "url": f"{SITE}/", "isAccessibleForFree": True, "creator": {"@type": "Organization", "name": "Japan Ownership Ledger"},
                 "license": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
                 "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}/downloads/japan-5pct-filings.csv"}],
                 "temporalCoverage": f"{min((i['submitted'][:10] for i in all_items), default=newest)}/{newest}"},
@@ -546,6 +562,9 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     urls.extend(checkpage.build(out, SITE))
     urls.append((propage.build(out, SITE), None))
     urls.extend(guides.build(SITE, out, all_items, write, rows, filer_link, stats, len(by_co)))
+    urls.extend(edge.search(SITE, out, write, by_co, by_filer, act_urls,
+                            [("activists/", "Activist investor tracker"), ("tender-offers.html", "Tender offers (TOB tracker)")]
+                            + [(p, t) for p, t, _ in guides.GUIDES]))
     open(f"{out}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
     import shutil  # SNSで共有されたときの画像など（static/ の中身をそのまま公開）
@@ -583,7 +602,7 @@ def write_feed(out: str, weeks: dict, _unused=None, limit: int = 20) -> None:
         items.append(f"<item><title>Japan 5% filings, week ending {wk}</title><link>{url}</link><guid isPermaLink='true'>{url}</guid>"
                      f"<pubDate>{format_datetime(when)}</pubDate><description>{html.escape(desc)}</description></item>")
     open(f"{out}/feed.xml", "w").write(
-        "<?xml version='1.0' encoding='UTF-8'?><rss version='2.0'><channel><title>Japan Stake Watch</title>"
+        "<?xml version='1.0' encoding='UTF-8'?><rss version='2.0'><channel><title>Japan Ownership Ledger</title>"
         f"<link>{SITE}/</link><description>Japan's large shareholding (5% rule) filings in English, every week.</description>"
         "<language>en</language>" + "".join(items) + "</channel></rss>")
 
@@ -593,7 +612,7 @@ FILTER_JS = ("<script>document.getElementById('q').addEventListener('input',func
 
 
 ABOUT = """<div class='prose'>
-<p class='lead'>Japan Stake Watch is an independent English digest of Japan's large shareholding reports, the filings required under the “5% rule”.
+<p class='lead'>Japan Ownership Ledger is an independent English digest of Japan's large shareholding reports, the filings required under the “5% rule”.
 It is written for investors, analysts and journalists outside Japan who follow ownership changes in Japanese listed companies but do not read the original Japanese filings every day.</p>
 
 <h2 id='what'>What we cover</h2>
@@ -601,8 +620,10 @@ It is written for investors, analysts and journalists outside Japan who follow o
 <li><b>Large shareholding reports</b> (大量保有報告書): filed when a holder's stake in a listed company exceeds 5%.</li>
 <li><b>Change reports</b> (変更報告書): filed when that stake moves by one percentage point or more, or when key details change.</li>
 <li><b>Amendments</b> (訂正報告書): corrections to earlier filings, marked “Amended”.</li>
+<li><b>Tender offers</b> (公開買付届出書・撤回届出書・公開買付報告書): launches, amendments, withdrawals and result reports, listed by target and bidder from the EDINET filing index.</li>
 </ul>
-<p>The weekly email covers every report filed in the previous seven days. This website keeps a page for each company, with a chart of reported stakes over time, a page for each filer with an English name, and weekly and monthly archives. The archive is being extended back about two years from the official EDINET API.</p>
+<p>The weekly email covers every report filed in the previous seven days. This website keeps a page for each company, with a chart of reported stakes over time, a page for each filer with an English name, and weekly and monthly archives. The archive is being extended back about two years from the official EDINET API. The website is updated every business-day morning (Tokyo time) with the previous day's filings; the email goes out on Saturdays.</p>
+<p>The <a href='activists/'>activist tracker</a> groups the filings of well-known activist investors by fund, with related filers (for example the Murakami-related funds) combined. <a href='search.html'>Search</a> finds any company by English name, Japanese name or securities code.</p>
 
 <h2 id='method'>Methodology</h2>
 <ol>
@@ -622,15 +643,18 @@ It is written for investors, analysts and journalists outside Japan who follow o
 <li>Translation of names and purposes is automated and may be imperfect.</li>
 </ul>
 
+<h2 id='name'>Our name</h2>
+<p>This publication was called “Japan Stake Watch” until December 2026, when it was renamed Japan Ownership Ledger to avoid confusion with other publications of similar name. It is not affiliated with any other newsletter or data service.</p>
+
 <h2 id='disclaimer'>Disclaimer</h2>
-<p>Japan Stake Watch publishes factual summaries of public regulatory filings. It does not provide investment advice, does not recommend or rate any security,
+<p>Japan Ownership Ledger publishes factual summaries of public regulatory filings. It does not provide investment advice, does not recommend or rate any security,
 and does not answer individual investment questions. Every reader receives the same content. Nothing on this site or in the email is an offer or solicitation
 to buy or sell any security. Use the information at your own risk and verify it against the original filing before making any decision.</p>
 
 <h2 id='license'>Data source and licence</h2>
 <p>Source: EDINET, operated by the Financial Services Agency of Japan, used under the
 <a href='https://www.digital.go.jp/resources/open_data/public_data_license_v1.0' rel='nofollow noopener'>Public Data License 1.0</a>.
-The content has been translated, summarised and edited by Japan Stake Watch; it is not the original government data, and the Financial Services Agency is not responsible for it.</p>
+The content has been translated, summarised and edited by Japan Ownership Ledger; it is not the original government data, and the Financial Services Agency is not responsible for it.</p>
 
 <h2 id='contact'>Corrections</h2>
 <p>Spotted an error? Reply to any digest email and we will review it.</p>

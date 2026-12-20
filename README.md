@@ -1,4 +1,4 @@
-# Japan Stake Watch
+# Japan Ownership Ledger
 
 Japan's large shareholding reports (the "5% rule" filings) in plain English.
 
@@ -25,7 +25,7 @@ Source data: EDINET, Financial Services Agency of Japan, used under the Public D
 
 ---
 
-# Japan Stake Watch（仮称）— 英語の5%ルール週報
+# Japan Ownership Ledger（仮称）— 英語の5%ルール週報
 
 EDINETの大量保有報告書・変更報告書を毎週自動取得し、英語の表にして配信する。
 - 費用: EDINET API 無料 / GitHub Actions 無料枠 / Buttondown 100人まで無料（AI APIは不使用）
