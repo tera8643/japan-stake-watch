@@ -16,6 +16,8 @@ import urllib.parse, urllib.request
 API = "https://api.edinet-fsa.go.jp/api/v2"
 REPORT_TYPES = {"120", "130", "160", "170"}  # 有価証券報告書・訂正・半期報告書・訂正（表紙に英訳名がある）
 CACHE = "data/names_en.json"
+CACHE_BF = "data/names_en_bf.json"   # 過去データ取り込み（backfill）側が書くキャッシュ。同時実行でgitが衝突しないようファイルを分ける
+INDEX_BF = "data/report_index_bf.json"
 INDEX = "data/report_index.json"
 OVERRIDE = "data/names_override.csv"
 
@@ -44,10 +46,17 @@ def is_english(name: str | None) -> bool:
 
 
 class Names:
-    def __init__(self, codelist: str = "codelist/EdinetcodeDlInfo.csv", cache: str = CACHE, override: str = OVERRIDE):
+    def __init__(self, codelist: str = "codelist/EdinetcodeDlInfo.csv", cache: str = CACHE, override: str = OVERRIDE,
+                 extra_caches: tuple = ()):
         self.en_by_code, self.en_by_edinet, self.ja_by_code, self.code_by_ja, self.edinet_by_code = {}, {}, {}, {}, {}
         self.cache_path = cache
         self.cache: dict = json.load(open(cache)) if os.path.exists(cache) else {}
+        self.extra: dict = {}  # 読むだけのキャッシュ（もう一方の書き手のもの）
+        for p in extra_caches:
+            if os.path.exists(p) and os.path.abspath(p) != os.path.abspath(cache):
+                for k, v in json.load(open(p)).items():
+                    if v.get("en"):
+                        self.extra.setdefault(k, v)
         self.override: dict = {}
         if os.path.exists(override):
             for r in csv.DictReader(open(override, encoding="utf-8")):
@@ -78,6 +87,8 @@ class Names:
         if code in self.en_by_code:
             return self.en_by_code[code], "edinet-codelist"
         c = self.cache.get(code) or {}
+        if not c.get("en"):
+            c = self.extra.get(code) or {}
         if c.get("en"):
             return c["en"], "annual-report"
         ln = latin_name(ja or self.ja_by_code.get(code, ""))
@@ -185,14 +196,14 @@ def update_index(key: str, end: dt.date, index_path: str = INDEX, back_days: int
     return idx
 
 
-def resolve(names: Names, codes, key: str, end: dt.date, budget_sec: int = 480) -> int:
+def resolve(names: Names, codes, key: str, end: dt.date, budget_sec: int = 480, index_path: str = INDEX) -> int:
     """英語名の無い会社について、有報の表紙の英訳名を探してキャッシュする。失敗しても例外を出さない（配信を止めない）。"""
     try:
         miss = names.missing(codes)
         if not miss:
             return 0
         deadline = time.time() + budget_sec
-        idx = update_index(key, end, deadline=deadline)
+        idx = update_index(key, end, index_path=index_path, deadline=deadline)
         found = 0
         for code in miss:
             if time.time() > deadline:

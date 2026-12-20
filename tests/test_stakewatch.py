@@ -332,3 +332,13 @@ def test_cross_shareholding_and_indexnow_new_urls():
     new = old + "<url><loc>https://x/b.html</loc><lastmod>2020-01-01</lastmod></url>"
     assert indexnow.new_urls(new, old) == ["https://x/b.html"]
     assert indexnow.new_urls(new, "") == []  # 以前のsitemapが取れない時は全件送らない
+
+
+def test_person_case_and_more_purposes():
+    import sitegen
+    assert sitegen.person_case("YOSHIKAWA MOTOHIRO") == "Yoshikawa Motohiro"
+    assert sitegen.person_case("SEISEI CO.,LTD.") == "SEISEI CO.,LTD." and sitegen.person_case("QUETTA GK") == "QUETTA GK"
+    assert sw.purpose_en("政策保有目的のため").startswith("Strategic")
+    assert sw.purpose_en("・ディーリング(短期売買)目的で保有するもの").startswith("Securities business")
+    assert sw.purpose_en("該当なし") == "Not stated"
+    assert sw.purpose_en("提出者と発行者との間で締結済みのスポンサーサポート契約に基づく投資口保有") == "REIT sponsor holding"
