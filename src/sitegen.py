@@ -62,7 +62,7 @@ def filer_link(i) -> str:
 def rows(items, with_company=False, with_filer=True):
     out = []
     for i in items:
-        flag = " <span class='badge b-flag' title='Filer states it may make important proposals to management'>⚑ Proposals</span>" if i["activist_flag"] else ""
+        flag = " <span class='badge b-flag' title='Filer states it may make important proposals to management'>† Proposals</span>" if i["activist_flag"] else ""
         amd = " <span class='badge b-amd'>Amended</span>" if i.get("is_amendment") else ""
         note = (f" <span class='badge b-note' title='{html.escape(i['note'])}'>Check filing</span>") if i.get("note") else ""
         co = (f"<td class='lead-cell' data-label='Company'><a href='{SITE}/company/{i['code']}.html'>{_name(i['issuer'])}</a> "
@@ -76,7 +76,7 @@ def rows(items, with_company=False, with_filer=True):
             + "<th class='num'>Stake</th><th class='num'>Change</th><th>Purpose</th><th>Source</th>")
     return (f"<div class='tbl'><table class='data'><thead><tr>{head}</tr></thead><tbody>{''.join(out)}</tbody></table></div>"
             "<p class='legend'>Stake = holding ratio reported in the filing (joint holders combined). Change = points vs. the filer's previous report. "
-            "“New 5%+” = first report (the filer crossed 5%). ⚑ = filer states it may make important proposals to management. "
+            "“New 5%+” = first report (the filer crossed 5%). † = filer states it may make important proposals to management. "
             "“Check filing” = the previous stake stated in the filing does not match the last report we recorded; hover for details.</p>")
 
 
@@ -99,7 +99,7 @@ def stats(items) -> str:
     n_down = sum(1 for i in items if (i["change"] or 0) < 0)
     n_new = sum(1 for i in items if i["change"] is None)
     n_flag = sum(1 for i in items if i["activist_flag"])
-    cells = [(len(items), "filings"), (n_new, "new 5%+ positions"), (n_up, "increases"), (n_down, "decreases"), (n_flag, "⚑ may make proposals")]
+    cells = [(len(items), "filings"), (n_new, "new 5%+ positions"), (n_up, "increases"), (n_down, "decreases"), (n_flag, "may make proposals †")]
     return "<div class='stats'>" + "".join(f"<div class='stat'><b>{v}</b><span>{l}</span></div>" for v, l in cells) + "</div>"
 
 
@@ -151,7 +151,7 @@ def company_page(name, code, ja, items, by_filer_codes, co_names):
         parts.append("<p class='muted'>Fell below 5% or sold out: " + ", ".join(
             f"{filer_link(h)} ({pct(h['ratio'])}, {h['submitted'][:10]})" for h in exited[:8]) + ".</p>")
     if flagged:
-        parts.append("<p class='box'>⚑ " + ", ".join(html.escape(f) for f in flagged[:5]) +
+        parts.append("<p class='box note'><span class='dag'>†</span> " + ", ".join(html.escape(f) for f in flagged[:5]) +
                      f" stated that {'it' if len(flagged) == 1 else 'they'} may make proposals to management (重要提案行為). "
                      "This is a disclosure category that also covers parent companies and tender offer bidders, not a judgement about the filer.</p>")
     # 同じ提出者が報告している他の会社（回遊用）
@@ -236,12 +236,11 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         items.sort(key=lambda i: i["submitted"], reverse=True)
         name = items[0]["issuer"]
         ja = items[0].get("issuer_ja")
-        title = f"{name} ({code}) — major shareholders and 5% filings"
+        title = f"{name} ({code}): major shareholders and 5% filings"
         sub = f"<p class='muted' lang='ja'>{html.escape(ja)} · TSE {code}</p>" if ja else ""
         summary, faq, ld, rel = company_page(name, code, ja, items, by_filer_codes, co_names)
-        body = (sub + summary + layout.subscribe_box(SITE, "company", title=f"Get new filings like these every Saturday",
-                                                       text="One free email a week covering every 5% filing in Japan, in plain English: "
-                                                            "new positions, increases, exits and activist-style disclosures.")
+        body = (sub + summary + layout.subscribe_box(SITE, "company", title="Follow this company's 5% filings",
+                                                       text="The Saturday edition covers every 5% filing in Japan, this company included. One email a week, free.")
                 + "<h2>All filings</h2>" + rows(items) + rel + faq)
         top = sorted((h for h in latest_by_filer(items).values() if h["ratio"] is not None), key=lambda h: -h["ratio"])[:2]
         desc = (f"Major shareholders of {name} ({code}) from Japan's 5% rule filings, in English"
@@ -276,7 +275,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
                     f"<td class='num' data-label='Last change'>{_chg(i)}</td><td class='date' data-label='As of'>{i['submitted'][:10]}</td></tr>" for i in hold)
         table = ("<h2>Latest reported stake by company</h2><div class='tbl'><table class='data'><thead><tr><th>Company</th><th class='num'>Stake</th>"
                  f"<th class='num'>Last change</th><th>As of</th></tr></thead><tbody>{r}</tbody></table></div>")
-        write(f"filer/{sl}.html", f"{name} — Japanese stocks with 5%+ stakes",
+        write(f"filer/{sl}.html", f"{name}: Japanese stocks with 5%+ stakes",
               f"Japanese companies where {name} reported holding 5% or more ({len(latest)} companies), from EDINET large shareholding reports, in English.",
               intro + table + layout.subscribe_box(SITE, "filer") + "<h2>All filings</h2>" + rows(items, with_company=True, with_filer=False),
               crumbs=[("filers.html", "Filers"), (None, name)])
@@ -301,8 +300,8 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         intro = (f"<p class='lead'>{len(items)} large shareholding reports were tracked for the week ending {wk}: "
                  f"{n_new} new 5%+ positions, {n_up} increases and {n_down} decreases. "
                  f"{n_flag} filer{'s' if n_flag != 1 else ''} stated that they may make proposals to management.</p>")
-        hl_html = ("<h2>In brief</h2><ul class='hl'>" + "".join(f"<li>{md_inline(h)}</li>" for h in hl) + "</ul>") if hl else ""
-        write(f"week/{wk}.html", f"Japan 5% shareholding filings — week ending {wk}",
+        hl_html = ("<h2>In brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else ""
+        write(f"week/{wk}.html", f"Japan 5% shareholding filings, week ending {wk}",
               f"All Japanese large shareholding (5% rule) reports filed in the week ending {wk}, in English: {n_new} new positions, {n_up} increases, {n_down} decreases.",
               intro + stats(items) + hl_html + layout.subscribe_box(SITE, "week") + "<h2>All filings this week</h2>" + rows(items, with_company=True),
               crumbs=[("weeks.html", "Weekly archive"), (None, f"Week ending {wk}")])
@@ -350,16 +349,21 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     fl_links = "".join(f"<li><a href='{SITE}/filer/{sl}.html'>{html.escape(v[0]['filer'])}</a> <span class='muted'>· {len(v)}</span></li>"
                        for sl, v in sorted(by_filer.items(), key=lambda kv: -len(kv[1]))[:24])
     hl = highlights(weeks[latest_wk], site=SITE) if latest_wk else []
-    hero = ("<section class='hero'><div class='wrap'><h1>Japan's 5% shareholding filings, in English</h1>"
-            "<p class='lead'>Every large shareholding report filed with Japan's Financial Services Agency, read and summarised in plain English each week: "
-            "who crossed 5%, who added or cut, and who says they may make proposals to management.</p>"
-            + (f"<p class='muted small' style='margin:14px 0 0'>Week ending {latest_wk}</p>" + stats(weeks[latest_wk]) if latest_wk else "")
-            + "<div id='subscribe'>" + layout.subscribe_box(SITE, "home") + "</div></div></section>")
-    why = ("<h2>Why investors read it</h2><div class='why'>"
-           "<div><b>Complete, not curated</b>Every 5% filing of the week is covered, including the small and mid caps that English-language news rarely reaches.</div>"
-           "<div><b>Activist-style disclosures flagged</b>Filers that state they may make important proposals to management are marked ⚑ and listed separately.</div>"
-           "<div><b>Checked before it is sent</b>Values are extracted from the official structured data and checked automatically. Inconsistent filings are held back, and every row links to the original.</div>"
-           "<div><b>Free, in your inbox on Saturday</b>One email a week, readable on a phone. Plus a page for every company and filer to look things up later.</div></div>")
+    hero = ("<section class='hero'><div class='wrap'><div>"
+            "<p class='kicker'>The weekly record of Japanese ownership filings</p>"
+            "<h1>Who is buying into Japanese companies, and who is getting out.</h1>"
+            "<p class='lead'>Anyone who crosses 5% of a Japanese listed company must file with the Financial Services Agency. "
+            "We read every one of those filings each week and set them out in English, company by company.</p>"
+            "<div id='subscribe'>" + layout.subscribe_box(SITE, "home") + "</div></div>"
+            + (f"<aside class='side'><p class='edition'>Week ending {latest_wk}</p>" + stats(weeks[latest_wk])
+               + f"<p class='small muted'><a href='{SITE}/week/{latest_wk}.html'>Read the full week</a> · <a href='{SITE}/weeks.html'>Archive</a></p></aside>" if latest_wk else "")
+            + "</div></section>")
+    why = ("<h2>What the Saturday edition gives you</h2><div class='pillars'>"
+           "<div><h3>The whole week, not a selection</h3><p>Every large shareholding and change report filed in the past seven days, "
+           "including the small and mid caps that rarely reach English-language news.</p></div>"
+           "<div><h3>Intent, not only numbers</h3><p>The stated purpose of each holding is translated, and filers that reserve the right to make proposals "
+           "to management are marked † and listed apart.</p></div>"
+           "<div><h3>Figures you can trace</h3><p>Taken from the official structured data, checked before sending, with every line linked to the original filing on EDINET.</p></div></div>")
     faq_html, faq_ld = faq_block([
         ("What is a large shareholding report?",
          "Under Japan's Financial Instruments and Exchange Act, anyone who comes to hold more than 5% of a listed company's shares must file a large shareholding report "
@@ -367,10 +371,10 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         ("How is this different from reading EDINET directly?",
          "EDINET lists filings one by one in Japanese. We collect the whole week, extract the stake, the change and the stated purpose, use official English names "
          "where available, and put it in one table, with a page for each company and filer."),
-        ("Does it cost anything?", "The weekly digest is free. You can unsubscribe in one click."),
+        ("Does it cost anything?", "The Saturday edition is free. You can unsubscribe at any time."),
         ("Is this investment advice?", "No. We publish factual summaries of public filings. We do not recommend or rate any security, and every reader receives the same content."),
     ])
-    body = ((("<h2>This week in brief</h2><ul class='hl'>" + "".join(f"<li>{md_inline(h)}</li>" for h in hl) + "</ul>") if hl else "")
+    body = ((("<h2>This week in brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else "")
             + why
             + "<h2>Latest filings</h2>" + rows(latest, with_company=True)
             + f"<p><a href='{SITE}/proposals.html'>All filers that may make proposals →</a> &nbsp; "
@@ -423,7 +427,7 @@ It is written for investors, analysts and journalists outside Japan who follow o
 <li><b>Change.</b> “Change” is the difference, in percentage points, between the current holding ratio and the ratio stated in the filer's previous report. “New 5%+” means there was no previous report.</li>
 <li><b>English names.</b> Company names use, in order: the official English name registered on EDINET; the English name the company gives on the cover of its own annual or semi-annual report on EDINET; or the Latin-script part of the Japanese name (for example 株式会社GA technologies → GA technologies). If none exists, the name is shown as filed, in Japanese, with the securities code. Filer names use the English name given in the filing.</li>
 <li><b>Purpose.</b> The stated purpose of holding is mapped to a short English category (for example “Pure investment” or “Strategic / business-relationship holding”) by fixed rules, not by a language model. The category is taken from the main sentence of the stated purpose; supplementary notes (for example about collateral agreements) are ignored. Anything that does not match a rule is labelled “Other (see original filing)”.</li>
-<li><b>⚑ Proposals.</b> A filing is flagged when the stated purpose mentions important proposals (重要提案行為) or the dedicated field is filled in. This category includes activist investors, but also parent companies and tender offer bidders. It describes what the filer disclosed and is not a judgement about the filer.</li>
+<li><b>† Proposals.</b> A filing is flagged when the stated purpose mentions important proposals (重要提案行為) or the dedicated field is filled in. This category includes activist investors, but also parent companies and tender offer bidders. It describes what the filer disclosed and is not a judgement about the filer.</li>
 <li><b>Quality checks.</b> Each filing is checked automatically before publishing. Filings whose values look inconsistent (for example, a stake outside 0–100%, or both the current and previous stake below 5%) are held back until verified. Filings whose stated previous stake does not match the last report we recorded from the same filer are shown with a “Check filing” note. If the API returns no filings, fewer than 70% of filings pass the checks, or more than 25% are held back, the weekly email is not sent.</li>
 </ol>
 

@@ -214,7 +214,7 @@ def _table(items: list[dict], with_purpose: bool = True) -> list[str]:
             c += " (check filing)"
         amend = " (amended)" if i["is_amendment"] else ""
         co = f"[{i['issuer']}]({SITE}/company/{i['code']}.html) {i['code']}" if i.get("code") else i["issuer"]
-        purpose = "Proposals to management ⚑" if i["purpose"] == ACTIVIST_LONG else i["purpose"]
+        purpose = "Proposals to management †" if i["purpose"] == ACTIVIST_LONG else i["purpose"]
         out.append(f"| {co} | {i['filer']}{amend} | {st} | {c} |" + (f" {purpose} |" if with_purpose else ""))
     return out
 
@@ -245,9 +245,9 @@ def highlights(items: list[dict], site: str | None = None, limit: int = 6) -> li
         out.append(text)
 
     for i in sorted((i for i in items if i["activist_flag"] and i["change"] is not None and i["change"] > 0), key=lambda i: -i["change"])[:2]:
-        add(i, f"**{i['filer']}** raised its stake in {co(i)} to **{i['ratio']:.2f}%** (+{i['change']:.2f}pt) and states it may make proposals to management ⚑")
+        add(i, f"**{i['filer']}** raised its stake in {co(i)} to **{i['ratio']:.2f}%** (+{i['change']:.2f}pt) and states it may make proposals to management †")
     for i in sorted((i for i in items if i["change"] is None), key=lambda i: -i["ratio"])[:3]:
-        flag = " ⚑" if i["activist_flag"] else ""
+        flag = " †" if i["activist_flag"] else ""
         add(i, f"**{i['filer']}** disclosed a new **{i['ratio']:.2f}%** stake in {co(i)}. Stated purpose: {i['purpose'].lower()}{flag}")
     for i in sorted((i for i in items if (i["change"] or 0) > 0), key=lambda i: -i["change"])[:2]:
         add(i, f"**{i['filer']}** raised its stake in {co(i)} from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**")
@@ -289,7 +289,7 @@ def notice(today: str | None = None, path: str = "data/notice.md") -> str | None
 
 
 def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | None = None) -> str:
-    """メールは読み切れる長さに絞る: ⚑の全件＋変動の大きい上位top_n件。"""
+    """メールは読み切れる長さに絞る: †の全件＋変動の大きい上位top_n件。"""
     held = sum(1 for i in items if i.get("check"))
     items = [i for i in items if not i.get("check")]
     pairs = _latest_pairs(items)  # 同じ提出者×会社の連続した報告は最新の1行にまとめる
@@ -302,7 +302,7 @@ def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | N
              f"## At a glance: {week_label}", "",
              f"- **{len(items)}** filings",
              f"- **{n_new}** new 5%+ positions, **{n_up}** increases, **{n_down}** decreases",
-             f"- **{len(act)}** filers state that they may make proposals to management (⚑)"]
+             f"- **{len(act)}** filers state that they may make proposals to management (†)"]
     if held:
         lines.append(f"- {held} filing{'s' if held != 1 else ''} held back for verification (not shown)")
     lines += ["",
@@ -314,7 +314,7 @@ def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | N
     if hl:
         lines += ["## This week in brief", ""] + [f"- {h}" for h in hl] + [""]
     if act:
-        lines += ["## ⚑ Filers that may make proposals to management", "",
+        lines += ["## † Filers that may make proposals to management", "",
                   "Includes activist investors, but also parent companies and tender offer bidders.", ""] + _table(act, with_purpose=False) + [""]
     if rest:
         lines += [f"## Biggest moves (top {min(top_n, len(rest))} of {len(rest)})", "",
@@ -482,7 +482,7 @@ def main() -> int:
     md = render(items, label, web_url=web)
     tok = os.environ.get("BUTTONDOWN_API_KEY")
     if tok:
-        post_buttondown(f"Japan Stake Watch — {label}", md, tok, os.environ.get("SEND_STATUS", "draft"),
+        post_buttondown(f"Japan Stake Watch | {label}", md, tok, os.environ.get("SEND_STATUS", "draft"),
                         "premium" if mode == "daily" else None)
     print(f"{len(items)}/{n} filings")
     return 0
