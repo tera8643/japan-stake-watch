@@ -1,0 +1,31 @@
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+import explain
+
+
+def item(ratio, prev, change, flag=False, d="2026-12-10", filer="Fund A", code="1111", purpose="Pure investment"):
+    return {"ratio": ratio, "ratio_prev": prev, "change": change, "activist_flag": flag, "is_amendment": False,
+            "submitted": d + " 09:00", "filer": filer, "code": code, "issuer": "Co", "purpose": purpose}
+
+
+def test_meaning_thresholds():
+    assert explain.meaning(item(6.0, None, None)).startswith("A first filing")
+    assert "major shareholder" in explain.meaning(item(11.0, 9.0, 2.0))
+    assert explain.meaning(item(34.0, 30.0, 4.0)).startswith("Now above one third")
+    assert explain.meaning(item(4.0, 6.0, -2.0)).startswith("Now below 5%")
+    assert explain.meaning(item(7.0, 6.5, 0.5)) is None
+    assert "proposals" in explain.meaning(item(7.0, 6.5, 0.5, flag=True))
+
+
+def test_developing_picks_building_and_skips_client_money():
+    s = [item(5.5, None, None, flag=True, d="2026-10-01"), item(7.0, 5.5, 1.5, flag=True, d="2026-11-01"),
+         item(9.0, 7.0, 2.0, flag=True, d="2026-12-10")]
+    am = [dict(i, filer="Asset Mgr", code="2222", purpose="Pure investment for clients (asset manager)") for i in s]
+    out = explain.developing(s + am, "2026-12-18")
+    assert [d["code"] for d in out] == ["1111"]
+    assert out[0]["next"][0] == 10.0 and abs(out[0]["start"] - 5.5) < 1e-9
+
+
+def test_ladder_svg_escapes_names():
+    svg = explain.ladder_svg([("<b>x</b>", 12.0)])
+    assert "<b>x" not in svg and "&lt;b&gt;" in svg

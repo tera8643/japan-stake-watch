@@ -156,10 +156,89 @@ ul.results a{font-weight:600}
 .quick a:hover{background:var(--ink);color:var(--paper)}
 form.hs{display:flex;gap:8px;margin:16px 0 0}form.hs input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--ink);font:15px var(--sans);background:#fff}
 form.hs button{padding:10px 16px;border:0;background:var(--ink);color:var(--paper);font:13px var(--sans);cursor:pointer}
+
+/* ---- 初めての読者・また来る読者のための部品（2026-12 追加） ---- */
+.tip{position:relative;cursor:help;border-bottom:1px dotted var(--muted)}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:260px;white-space:normal;
+ background:var(--ink);color:var(--paper);font:400 13px/1.45 var(--sans);letter-spacing:0;text-transform:none;padding:10px 12px}
+details.howto{margin:8px 0 0;font:13px/1.55 var(--sans);color:var(--muted)}details.howto summary{cursor:pointer;color:var(--ink2);font-weight:600}
+details.howto p{margin:6px 0;max-width:none}
+tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--red);padding-left:10px}
+tr.fresh td.date::after{content:"New since your last visit";display:block;font:600 10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+button.follow{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:none;color:var(--ink);border:1px solid var(--ink);padding:6px 10px;cursor:pointer;border-radius:0;vertical-align:2px}
+button.follow:hover{border-color:var(--red);color:var(--red)}
+button.follow[aria-pressed=true]{background:var(--ink);color:var(--paper)}button.follow[aria-pressed=true]::before{content:"✓ "}
+.titlebar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}.titlebar h1{margin-bottom:10px}.titlebar .follow{margin-bottom:18px}
+.trust{font:12.5px/1.5 var(--sans);color:var(--muted);letter-spacing:.03em;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:9px 0;max-width:none}
+.trust b{color:var(--ink);font-weight:600}
+.newhere{font:15px/1.5 var(--sans);margin:14px 0 0}.newhere a{color:var(--red);text-decoration-color:var(--red);font-weight:600}
+.live{display:inline-block;width:9px;height:9px;background:var(--red);margin-right:10px;vertical-align:3px}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.story{padding:6px 22px 18px 0;margin-right:22px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.story:nth-child(3n){border-right:0;margin-right:0}
+.story .kicker{margin-top:12px}.story h3{font:400 21px/1.25 var(--serif);margin:6px 0 8px}.story h3 a{text-decoration:none}.story h3 a:hover{text-decoration:underline}
+svg.spark{width:100%;max-width:300px;height:auto;display:block;margin:4px 0 6px}
+.facts-line{font:14px/1.45 var(--sans);margin:4px 0}.next{font-size:15px;line-height:1.45;color:var(--ink2);margin:6px 0}
+.next span,.meaning span{font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-right:6px}
+.story-foot{font:13px/1.6 var(--sans);color:var(--muted);margin:10px 0 8px}
+ol.brief .why{display:block;font-size:15px;color:var(--muted);font-style:italic;margin-top:4px}
+.meaning{border-left:3px solid var(--red);padding:4px 0 4px 14px;font-size:17px;color:var(--ink2)}
+figure.ladder{margin:10px 0 8px;max-width:860px}figure.ladder svg{width:100%;height:auto;font-family:var(--sans)}
+figure.ladder .lm{font-size:11px;fill:var(--ink)}figure.ladder .ls{font-size:10px;fill:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+figure.ladder .ln{font-size:11.5px;font-weight:600}figure.ladder figcaption{font:12.5px/1.5 var(--sans);color:var(--muted);margin-top:4px}
+ol.rungs{padding-left:20px;max-width:820px}ol.rungs li{margin:8px 0;font-size:16.5px}ol.rungs li span{color:var(--ink2)}
+.anatomy{display:grid;grid-template-columns:1.1fr 1.2fr .8fr 1fr 1.3fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:12px 0}
+.anatomy div{padding:12px 14px 14px 0;border-right:1px solid var(--rule);margin-right:14px}.anatomy div:last-child{border:0;margin:0}
+.anatomy b{font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.anatomy .n{display:inline-block;width:18px;font:400 18px/1 var(--serif);color:var(--red)}
+.anatomy p{margin:8px 0 6px;font:600 15px/1.35 var(--sans)}.anatomy small{display:block;font:13px/1.45 var(--sans);color:var(--ink2)}
+.mine:empty{display:none}.mine{margin:4px 0 18px}.mine h4{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.mine ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}.mine li{padding:9px 0;border-bottom:1px solid var(--rule);font:14px/1.4 var(--sans)}
+.mine li a{font-weight:600;text-decoration:none}.mine li small{display:block;color:var(--muted)}.mine li.new small{color:var(--red)}
+.since:empty{display:none}.since{font:14px/1.5 var(--sans);border-left:3px solid var(--red);padding-left:12px;margin:4px 0 16px}
+
+.top-slot{display:none}@media(max-width:860px){.top-slot{display:block;margin-top:14px}.side .mine,.side .since{display:none}.story-grid{grid-template-columns:1fr}.story{border-right:0;margin-right:0}
+ .anatomy{grid-template-columns:1fr 1fr}.anatomy div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
+@media(max-width:700px){.tip:hover::after,.tip:focus::after{width:220px}.titlebar .follow{margin-bottom:6px}}
 """
 
-NAV = [("", "Latest"), ("activists/", "Activists"), ("tender-offers.html", "Tender offers"),
-       ("companies.html", "Companies"), ("filers.html", "Filers"), ("weeks.html", "Archive"), ("guide/", "Guides"), ("about.html", "Method")]
+# フォロー（ブラウザ内保存のみ・登録不要）と「前回の訪問以降」の印。外部送信は一切しない。
+JS = """<script>(function(){
+var L=window.localStorage,b=document.body,newest=b.getAttribute('data-newest')||'',site=b.getAttribute('data-site')||'';
+function get(k,d){try{var v=JSON.parse(L.getItem(k));return v==null?d:v}catch(e){return d}}
+function put(k,v){try{L.setItem(k,JSON.stringify(v))}catch(e){}}
+var prev='';try{prev=sessionStorage.getItem('jol_prev');if(prev===null){prev=get('jol_seen','');sessionStorage.setItem('jol_prev',prev)}}catch(e){prev=''}
+if(newest&&newest>get('jol_seen',''))put('jol_seen',newest);
+var fol=get('jol_follow',{}),pk=b.getAttribute('data-k');
+if(pk&&fol[pk]&&newest){fol[pk].s=newest;put('jol_follow',fol)}
+function paint(x){var on=!!fol[x.getAttribute('data-k')];x.textContent=on?'Following':'Follow';x.setAttribute('aria-pressed',on?'true':'false')}
+var btns=document.querySelectorAll('button.follow');
+for(var i=0;i<btns.length;i++){(function(x){paint(x);x.addEventListener('click',function(){var k=x.getAttribute('data-k');
+ if(fol[k])delete fol[k];else fol[k]={n:x.getAttribute('data-n'),s:newest};put('jol_follow',fol);
+ var all=document.querySelectorAll('button.follow');for(var j=0;j<all.length;j++)paint(all[j]);render()})})(btns[i])}
+if(prev){var trs=document.querySelectorAll('tr[data-d]');for(var t=0;t<trs.length;t++)if(trs[t].getAttribute('data-d')>prev)trs[t].className+=' fresh'}
+var data=null;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fmt(r,c){return (r==null?'':r.toFixed(2)+'%')+(c==null?' (new 5%+)':c>0?' (+'+c.toFixed(2)+'pt)':c<0?' ('+c.toFixed(2)+'pt)':'')}
+function render(){var M=document.querySelectorAll('.mine'),S=document.querySelectorAll('.since');if(!M.length&&!S.length)return;
+ var keys=Object.keys(fol),fh=document.getElementById('followhint');if(fh)fh.style.display=keys.length?'none':'';
+ if(!data){if(prev&&prev<newest||keys.length){fetch(site+'/ledger.json').then(function(r){return r.json()}).then(function(j){data=j;render()}).catch(function(){})}return}
+ var n=0;if(prev&&prev<newest)for(var d in data.d)if(d>prev)n+=data.d[d];
+ for(var a=0;a<S.length;a++){var s=S[a];s.textContent='';if(n){s.appendChild(el('b',null,n+' new filing'+(n>1?'s':'')+' since your last visit.'));
+  s.appendChild(document.createTextNode(' They are marked in red below.'))}}
+ keys.sort(function(a,b){var x=(data[a[0]]||{})[a.slice(2)],y=(data[b[0]]||{})[b.slice(2)];return ((y&&y[1])||'').localeCompare((x&&x[1])||'')});
+ for(var q=0;q<M.length;q++){var m=M[q];m.textContent='';if(!keys.length)continue;
+ m.appendChild(el('h4',null,'Your ledger'));var ul=el('ul');
+ keys.forEach(function(k){var t=k[0],id=k.slice(2),r=(data[t]||{})[id],li=el('li');
+  var a=el('a',null,r?r[0]:fol[k].n);a.href=site+(t==='c'?'/company/'+id:'/filer/'+id)+'.html';li.appendChild(a);
+  if(t==='c')li.appendChild(document.createTextNode(' '+id));
+  if(r){var isnew=r[1]>(fol[k].s||'');if(isnew)li.className='new';
+   li.appendChild(el('small',null,(isnew?'New filing · ':'Latest · ')+r[1]+' · '+r[4]+' '+fmt(r[2],r[3])))}
+  ul.appendChild(li)});m.appendChild(ul)}}
+render()})()</script>"""
+
+NAV = [("start/", "Start here"), ("developing.html", "Developing"), ("activists/", "Activists"), ("tender-offers.html", "Tender offers"),
+       ("companies.html", "Companies"), ("filers.html", "Investors"), ("weeks.html", "Archive"), ("guide/", "Guides")]
 SAMPLE_URL = ""  # 最新の完了した週のページ（sitegen が設定）。登録フォームの横に「見本を見る」リンクを出して登録をためらう人を減らす
 
 
@@ -181,7 +260,7 @@ def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | N
 
 def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]] | None = None,
          hero: str = "", updated: str = "", h1: str | None = None, jsonld: list[dict] | None = None,
-         og_type: str = "website") -> str:
+         og_type: str = "website", key: str = "") -> str:
     """path はサイトルートからの相対パス（例 'company/1234.html'、トップは ''）。"""
     t = html.escape(title)
     url = f"{site}/{path}"
@@ -215,7 +294,8 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"<meta property='og:title' content='{t}'><meta property='og:description' content='{html.escape(desc)}'><meta property='og:url' content='{html.escape(url)}'>"
         f"<meta property='og:image' content='{site}/og.png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'>"
         "<meta name='twitter:card' content='summary_large_image'><meta name='theme-color' content='#faf7f0'>"
-        f"<style>{CSS}</style>{ld_html}{analytics_tag()}</head><body>"
+        f"<style>{CSS}</style>{ld_html}{analytics_tag()}</head><body data-newest='{html.escape(updated)}' data-site='{html.escape(site)}'"
+        + (f" data-k='{html.escape(key)}'" if key else "") + ">"
         + (f"<div class='topline'><div class='wrap'><span>Updated every business day · Tokyo</span><span>{html.escape(edition)}</span></div></div>" if edition else "")
         + f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/'>{LOGO_SVG}<span><span class='name'>Japan Ownership Ledger</span>"
         "<span class='tag'>Japan's 5% shareholding filings, read in English</span></span></a>"
@@ -226,7 +306,8 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         "Japan's Financial Services Agency. Facts from public filings only. Not investment advice, and not a solicitation to buy or sell any security."
         f"{upd}</p><p>Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
         "Translated, summarised and edited by Japan Ownership Ledger; this is not the original government data.</p></div>"
-        f"<div><h4>Browse</h4><ul><li><a href='{site}/'>Latest filings</a></li><li><a href='{site}/weeks.html'>Weekly archive</a></li>"
+        f"<div><h4>Browse</h4><ul><li><a href='{site}/start/'>Start here: reading the ledger</a></li><li><a href='{site}/'>Latest filings</a></li>"
+        f"<li><a href='{site}/developing.html'>Developing positions</a></li><li><a href='{site}/weeks.html'>Weekly archive</a></li>"
         f"<li><a href='{site}/activists/'>Activist tracker</a></li><li><a href='{site}/tender-offers.html'>Tender offers</a></li>"
         f"<li><a href='{site}/proposals.html'>Proposals to management</a></li><li><a href='{site}/companies.html'>All companies</a></li>"
         f"<li><a href='{site}/search.html'>Search</a></li>"
@@ -235,4 +316,4 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"<div><h4>About</h4><ul><li><a href='{site}/about.html'>About &amp; methodology</a></li><li><a href='{site}/about.html#disclaimer'>Disclaimer</a></li>"
         f"<li><a href='{site}/terms.html'>Terms of Use</a></li><li><a href='{site}/privacy.html'>Privacy Policy</a></li>"
         f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li><li><a href='{site}/pro/'>Pro (in preparation)</a></li></ul></div>"
-        "</div></footer></body></html>")
+        "</div></footer>" + JS + "</body></html>")

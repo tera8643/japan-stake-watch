@@ -32,7 +32,7 @@ PRIVACY = f"""<div class='prose'>
 <p>Because these providers are in the United States, your data is transferred outside Japan and, if you are in the EU/UK, outside the EEA/UK. By subscribing you consent to this transfer. These providers process data under their own published safeguards.</p>
 
 <h2>Cookies and tracking on this website</h2>
-<p>This website does not set its own cookies and does not use advertising.</p>
+<p>This website does not set its own cookies and does not use advertising. If you press “Follow” on a company or investor, that list and the date of your last visit are saved in your own browser's local storage so the front page can show what is new. They are never sent to us, and you can remove them at any time by clearing this site's data in your browser.</p>
 <!--ANALYTICS-->
 
 <h2>How long we keep it</h2>
