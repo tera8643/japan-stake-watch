@@ -1,4 +1,14 @@
 {
+ "1418": {
+  "date": "2026-10-15",
+  "doc": "S100Z845",
+  "en": "INTERLIFE HOLDINGS CO.,LTD."
+ },
+ "1438": {
+  "date": "2026-05-15",
+  "doc": "S100Y4IJ",
+  "en": "Gifu landscape architect Co.,Ltd."
+ },
  "146A": {
   "date": "2026-08-14",
   "doc": "S100YX14",
@@ -53,6 +63,16 @@
   "date": "2026-11-10",
   "doc": "S100ZDLX",
   "en": "Calbee, Inc."
+ },
+ "231A": {
+  "date": "2026-05-15",
+  "doc": "S100Y49P",
+  "en": "Cross E Holdings Corporation Limited"
+ },
+ "2424": {
+  "date": "2026-10-27",
+  "doc": "S100ZA1V",
+  "en": "Brass Corporation"
  },
  "2587": {
   "date": "2026-08-07",
@@ -144,6 +164,11 @@
   "doc": "S100ZG68",
   "en": "Oisix Inc."
  },
+ "319A": {
+  "date": "2026-08-14",
+  "doc": "S100YVWW",
+  "en": "Next Generation Technology Group Inc."
+ },
  "324A": {
   "date": "2026-12-16",
   "doc": "S100ZOF9",
@@ -168,6 +193,11 @@
   "date": "2026-08-13",
   "doc": "S100YVWU",
   "en": "PIXTA Inc."
+ },
+ "3417": {
+  "date": "2026-06-23",
+  "doc": "S100YF0K",
+  "en": "OHKI HEALTHCARE HOLDINGS CO.,LTD."
  },
  "3496": {
   "date": "2026-12-17",
@@ -194,6 +224,16 @@
   "doc": "S100Z4MR",
   "en": "Voltage Incorporation"
  },
+ "3682": {
+  "date": "2026-11-10",
+  "doc": "S100ZDOW",
+  "en": "Encourage Technologies Co.,Ltd."
+ },
+ "372A": {
+  "date": "2026-08-26",
+  "doc": "S100YYO2",
+  "en": "RENT CORPORATION"
+ },
  "3863": {
   "date": "2026-11-12",
   "doc": "S100ZF0G",
@@ -203,6 +243,16 @@
   "date": "2026-09-28",
   "doc": "S100Z3K3",
   "en": "MINOYA Co., LTD."
+ },
+ "3900": {
+  "date": "2026-05-14",
+  "doc": "S100Y3TI",
+  "en": "CrowdWorks Inc."
+ },
+ "3920": {
+  "date": "2026-05-14",
+  "doc": "S100Y3SW",
+  "en": "Internetworking and Broadband Consulting Co.,Ltd."
  },
  "3927": {
   "date": "2026-11-13",
@@ -238,6 +288,11 @@
   "date": "2026-08-06",
   "doc": "S100YUF8",
   "en": "AXIS CO.,LTD."
+ },
+ "4014": {
+  "date": "2026-10-26",
+  "doc": "S100Z9X4",
+  "en": "KARADANOTE, INC."
  },
  "4017": {
   "date": "2026-10-15",
@@ -389,6 +444,11 @@
   "doc": "S100YYUD",
   "en": "TOKAI SOFT CO.,LTD."
  },
+ "4434": {
+  "date": "2026-10-15",
+  "doc": "S100Z7SA",
+  "en": "Serverworks Co.,Ltd."
+ },
  "4450": {
   "date": "2026-08-14",
   "doc": "S100YWQ9",
@@ -459,6 +519,11 @@
   "doc": "S100ZHTF",
   "en": "Showa Chemical Industry Co., Ltd."
  },
+ "500A": {
+  "date": "2026-12-14",
+  "doc": "S100ZNGS",
+  "en": "TO Books, Inc."
+ },
  "5016": {
   "date": "2026-11-09",
   "doc": "S100ZCG3",
@@ -483,6 +548,11 @@
   "date": "2026-09-28",
   "doc": "S100Z4FT",
   "en": "Fines inc."
+ },
+ "5137": {
+  "date": "2026-05-14",
+  "doc": "S100Y3LC",
+  "en": "SmartDrive inc."
  },
  "519A": {
   "date": "2026-08-05",
@@ -544,6 +614,11 @@
   "doc": "S100ZHRX",
   "en": "Human Technologies, Inc."
  },
+ "5834": {
+  "date": "2026-11-13",
+  "doc": "S100ZGFD",
+  "en": "SBI Leasing Services Co., Ltd."
+ },
  "5842": {
   "date": "2026-08-12",
   "doc": "S100YW4X",
@@ -598,6 +673,11 @@
   "date": "2026-09-30",
   "doc": "S100Z5DN",
   "en": "every, Inc."
+ },
+ "6080": {
+  "date": "2026-05-15",
+  "doc": "S100Y3XA",
+  "en": "M&A Capital Partners Co.,Ltd."
  },
  "6083": {
   "date": "2026-08-26",
@@ -659,6 +739,11 @@
   "doc": "S100ZHO8",
   "en": "DM Solutions Co.,Ltd"
  },
+ "6560": {
+  "date": "2026-08-13",
+  "doc": "S100YVVR",
+  "en": "LTS, Inc."
+ },
  "6562": {
   "date": "2026-11-13",
   "doc": "S100ZGC1",
@@ -679,10 +764,20 @@
   "doc": "S100ZD31",
   "en": "Murata Manufacturing Co., Ltd."
  },
+ "7034": {
+  "date": "2026-06-15",
+  "doc": "S100YBVN",
+  "en": "Prored Partners CO.,LTD."
+ },
  "7037": {
   "date": "2026-08-12",
   "doc": "S100YVWA",
   "en": "teno.Holdings Company Limited"
+ },
+ "7039": {
+  "date": "2026-08-14",
+  "doc": "S100YWWC",
+  "en": "BRIDGE International Group Corp."
  },
  "7057": {
   "date": "2026-11-13",
@@ -693,6 +788,11 @@
   "date": "2026-11-25",
   "doc": "S100ZJS4",
   "en": "UPR Corporation"
+ },
+ "7066": {
+  "date": "2026-05-18",
+  "doc": "S100VPEI",
+  "en": "Peers Co.,Ltd."
  },
  "7067": {
   "date": "2026-11-13",
@@ -744,6 +844,11 @@
   "doc": "S100ZI1S",
   "en": "Broad-Minded Co.,Ltd."
  },
+ "7347": {
+  "date": "2026-08-13",
+  "doc": "S100YVXA",
+  "en": "Mercuria Holdings Co., Ltd."
+ },
  "7358": {
   "date": "2026-08-10",
   "doc": "S100YVER",
@@ -773,6 +878,11 @@
   "date": "2026-09-11",
   "doc": "S100Z1U3",
   "en": "ASAKUMA CO., LTD."
+ },
+ "7686": {
+  "date": "2026-11-13",
+  "doc": "S100ZHNT",
+  "en": "HitoMile Co., Ltd."
  },
  "7793": {
   "date": "2026-08-14",
@@ -829,6 +939,11 @@
   "doc": "S100ZGBO",
   "en": "Keisei Electric Railway Co.,Ltd."
  },
+ "9041": {
+  "date": "2026-11-13",
+  "doc": "S100ZFYT",
+  "en": "Kintetsu Group Holdings Co.,Ltd."
+ },
  "9048": {
   "date": "2026-11-12",
   "doc": "S100ZE7T",
@@ -843,6 +958,11 @@
   "date": "2026-11-13",
   "doc": "S100ZHG6",
   "en": "CUC Inc."
+ },
+ "9163": {
+  "date": "2026-06-12",
+  "doc": "S100YAX0",
+  "en": "Nareru Group Inc."
  },
  "9211": {
   "date": "2026-08-14",
@@ -864,6 +984,11 @@
   "doc": "S100ZFFD",
   "en": "FULUHASHI EPO CORPORATION"
  },
+ "9236": {
+  "date": "2026-06-12",
+  "doc": "S100YA31",
+  "en": "Japan M&A Solution Incorporated"
+ },
  "9238": {
   "date": "2026-10-15",
   "doc": "S100Z8DQ",
@@ -878,6 +1003,16 @@
   "date": "2026-08-13",
   "doc": "S100YW97",
   "en": "Wagokoro co., ltd."
+ },
+ "9278": {
+  "date": "2026-08-21",
+  "doc": "S100YY2G",
+  "en": "BOOKOFF GROUP HOLDINGS LIMITED"
+ },
+ "9319": {
+  "date": "2026-11-10",
+  "doc": "S100ZDZT",
+  "en": "Chuo Warehouse Co.,Ltd."
  },
  "9399": {
   "date": "2026-08-13",
@@ -918,5 +1053,15 @@
   "date": "2026-10-22",
   "doc": "S100Z9K8",
   "en": "airCloset, Inc."
+ },
+ "9562": {
+  "date": "2026-05-15",
+  "doc": "S100Y3Z0",
+  "en": "Business Coach Inc."
+ },
+ "9731": {
+  "date": "2026-08-14",
+  "doc": "S100YWWX",
+  "en": "Hakuyosha Company, Ltd."
  }
 }
