@@ -1,0 +1,552 @@
+{
+ "157A": {
+  "date": "2026-09-28",
+  "doc": "S100Z4OA",
+  "en": "Green Monster Inc."
+ },
+ "173A": {
+  "date": "2026-11-13",
+  "doc": "S100ZGOJ",
+  "en": "Hammock Inc."
+ },
+ "184A": {
+  "date": "2026-12-15",
+  "doc": "S100ZNV0",
+  "en": "Manabi-aid Co.,Ltd."
+ },
+ "186A": {
+  "date": "2026-12-11",
+  "doc": "S100ZNIX",
+  "en": "Astroscale Holdings Inc."
+ },
+ "215A": {
+  "date": "2026-12-14",
+  "doc": "S100ZNOR",
+  "en": "Timee, Inc."
+ },
+ "2229": {
+  "date": "2026-11-10",
+  "doc": "S100ZDLX",
+  "en": "Calbee, Inc."
+ },
+ "272A": {
+  "date": "2026-12-15",
+  "doc": "S100ZNZ2",
+  "en": "GREEN CROSS HOLDINGS CO.,LTD."
+ },
+ "274A": {
+  "date": "2026-10-15",
+  "doc": "S100Z8AM",
+  "en": "Garden Co., Ltd."
+ },
+ "276A": {
+  "date": "2026-11-25",
+  "doc": "S100ZJXT",
+  "en": "CCReB Advisors Inc."
+ },
+ "2820": {
+  "date": "2026-09-28",
+  "doc": "S100Z4J8",
+  "en": "Yamami Company"
+ },
+ "296A": {
+  "date": "2026-10-30",
+  "doc": "S100ZAWY",
+  "en": "Reiwa Accounting Holdings Co., Ltd."
+ },
+ "299A": {
+  "date": "2026-11-11",
+  "doc": "S100ZEF8",
+  "en": "Kurashiru, Inc."
+ },
+ "3132": {
+  "date": "2026-11-13",
+  "doc": "S100ZEXN",
+  "en": "MACNICA HOLDINGS, INC."
+ },
+ "3133": {
+  "date": "2026-12-01",
+  "doc": "S100ZL42",
+  "en": "kaihan co.,Ltd."
+ },
+ "3179": {
+  "date": "2026-11-10",
+  "doc": "S100ZDNY",
+  "en": "Syuppin Co., Ltd."
+ },
+ "3180": {
+  "date": "2026-12-15",
+  "doc": "S100ZNZG",
+  "en": "BEAUTY GARAGE Inc."
+ },
+ "3182": {
+  "date": "2026-11-12",
+  "doc": "S100ZG68",
+  "en": "Oisix Inc."
+ },
+ "324A": {
+  "date": "2026-12-16",
+  "doc": "S100ZOF9",
+  "en": "Booking Resort Co., Ltd."
+ },
+ "3297": {
+  "date": "2026-11-26",
+  "doc": "S100ZJOI",
+  "en": "Toubujyuhan Co.,Ltd."
+ },
+ "332A": {
+  "date": "2026-11-13",
+  "doc": "S100ZHKM",
+  "en": "MEEQ Inc."
+ },
+ "336A": {
+  "date": "2026-11-12",
+  "doc": "S100ZEZV",
+  "en": "Dynamic Map Platform Co., Ltd."
+ },
+ "3496": {
+  "date": "2026-12-17",
+  "doc": "S100ZOK1",
+  "en": "AZOOM CO.,LTD"
+ },
+ "350A": {
+  "date": "2026-10-28",
+  "doc": "S100ZAEK",
+  "en": "DIGITAL GRID Corporation"
+ },
+ "3542": {
+  "date": "2026-11-13",
+  "doc": "S100ZGPV",
+  "en": "Vega corporation Co.,Ltd."
+ },
+ "3639": {
+  "date": "2026-09-28",
+  "doc": "S100Z4MR",
+  "en": "Voltage Incorporation"
+ },
+ "3863": {
+  "date": "2026-11-12",
+  "doc": "S100ZF0G",
+  "en": "Nippon Paper Industries Co., Ltd."
+ },
+ "386A": {
+  "date": "2026-09-28",
+  "doc": "S100Z3K3",
+  "en": "MINOYA Co., LTD."
+ },
+ "3932": {
+  "date": "2026-11-13",
+  "doc": "S100ZHAQ",
+  "en": "Akatsuki Inc."
+ },
+ "3963": {
+  "date": "2026-11-13",
+  "doc": "S100ZFEF",
+  "en": "Synchro Food Co.,Ltd."
+ },
+ "3987": {
+  "date": "2026-11-27",
+  "doc": "S100ZKJX",
+  "en": "Ecomott Inc."
+ },
+ "4017": {
+  "date": "2026-10-15",
+  "doc": "S100Z85H",
+  "en": "CREEMA LTD."
+ },
+ "4052": {
+  "date": "2026-09-28",
+  "doc": "S100Z1RU",
+  "en": "Ficha Inc."
+ },
+ "407A": {
+  "date": "2026-09-28",
+  "doc": "S100Z4H9",
+  "en": "UNICON Holdings Co., Ltd."
+ },
+ "4082": {
+  "date": "2026-11-13",
+  "doc": "S100ZH15",
+  "en": "DAIICHI KIGENSO KAGAKU KOGYO CO.,LTD."
+ },
+ "4124": {
+  "date": "2026-12-17",
+  "doc": "S100ZOI2",
+  "en": "OSAKA YUKA INDUSTRY LTD."
+ },
+ "414A": {
+  "date": "2026-11-26",
+  "doc": "S100ZK98",
+  "en": "OVERLAP Holdings, Inc."
+ },
+ "4176": {
+  "date": "2026-11-19",
+  "doc": "S100ZIZM",
+  "en": "coconala Inc."
+ },
+ "4193": {
+  "date": "2026-11-12",
+  "doc": "S100ZFVQ",
+  "en": "Fabrica Holdings Co., Ltd."
+ },
+ "428A": {
+  "date": "2026-11-24",
+  "doc": "S100ZJKM",
+  "en": "Cypress Holdings Co., Ltd."
+ },
+ "436A": {
+  "date": "2026-12-04",
+  "doc": "S100ZLS0",
+  "en": "CyberSolutions Inc."
+ },
+ "4370": {
+  "date": "2026-11-26",
+  "doc": "S100ZJVK",
+  "en": "Mobilus Corporation"
+ },
+ "4381": {
+  "date": "2026-11-12",
+  "doc": "S100ZFVZ",
+  "en": "BPLATS,Inc."
+ },
+ "4395": {
+  "date": "2026-11-13",
+  "doc": "S100ZHU8",
+  "en": "Accrete Inc."
+ },
+ "4414": {
+  "date": "2026-11-12",
+  "doc": "S100ZGHE",
+  "en": "FLECT Co., Ltd."
+ },
+ "4429": {
+  "date": "2026-10-14",
+  "doc": "S100Z7LM",
+  "en": "Ricksoft Co., Ltd."
+ },
+ "4491": {
+  "date": "2026-11-06",
+  "doc": "S100ZBFA",
+  "en": "Computer Management Co.,Ltd."
+ },
+ "4691": {
+  "date": "2026-11-13",
+  "doc": "S100ZHQD",
+  "en": "WASHINGTON HOTEL CORPORATION"
+ },
+ "476A": {
+  "date": "2026-12-16",
+  "doc": "S100ZNOS",
+  "en": "Tsuji Hongo IT Consulting Co., Ltd."
+ },
+ "4888": {
+  "date": "2026-11-13",
+  "doc": "S100ZGBH",
+  "en": "STELLA PHARMA CORPORATION"
+ },
+ "4890": {
+  "date": "2026-11-12",
+  "doc": "S100ZGGK",
+  "en": "Tsubota Laboratory Incorporated"
+ },
+ "4990": {
+  "date": "2026-11-13",
+  "doc": "S100ZHTF",
+  "en": "Showa Chemical Industry Co., Ltd."
+ },
+ "5016": {
+  "date": "2026-11-09",
+  "doc": "S100ZCG3",
+  "en": "JX Advanced Metals Corporation"
+ },
+ "5026": {
+  "date": "2026-11-25",
+  "doc": "S100ZJM5",
+  "en": "TRIPLEIZE CO.,LTD."
+ },
+ "5125": {
+  "date": "2026-09-28",
+  "doc": "S100Z4FT",
+  "en": "Fines inc."
+ },
+ "5290": {
+  "date": "2026-11-13",
+  "doc": "S100ZGOM",
+  "en": "Vertex Corporation"
+ },
+ "548A": {
+  "date": "2026-11-11",
+  "doc": "S100ZER6",
+  "en": "SystemEXE, Inc."
+ },
+ "550A": {
+  "date": "2026-11-13",
+  "doc": "S100ZF0H",
+  "en": "SOFTTEX Co., Ltd."
+ },
+ "5530": {
+  "date": "2026-09-24",
+  "doc": "S100Z3PM",
+  "en": "JAPAN SYSTEMBANK CORPORATION"
+ },
+ "5571": {
+  "date": "2026-11-13",
+  "doc": "S100ZHA5",
+  "en": "Excite Holdings Co.,Ltd."
+ },
+ "5621": {
+  "date": "2026-11-13",
+  "doc": "S100ZHRX",
+  "en": "Human Technologies, Inc."
+ },
+ "5857": {
+  "date": "2026-11-13",
+  "doc": "S100ZFVV",
+  "en": "ARE Holdings, Inc."
+ },
+ "5870": {
+  "date": "2026-11-24",
+  "doc": "S100ZHOQ",
+  "en": "Nalnet Communications Inc."
+ },
+ "589A": {
+  "date": "2026-11-27",
+  "doc": "S100ZITA",
+  "en": "NEIS Co., Ltd."
+ },
+ "5905": {
+  "date": "2026-11-11",
+  "doc": "S100ZEI8",
+  "en": "NIHON SEIKAN K.K."
+ },
+ "6033": {
+  "date": "2026-11-17",
+  "doc": "S100ZHNA",
+  "en": "EXTREME CO.,LTD."
+ },
+ "6039": {
+  "date": "2026-11-16",
+  "doc": "S100ZI4O",
+  "en": "Japan Animal Referral Medical Center Co.,Ltd."
+ },
+ "6045": {
+  "date": "2026-11-13",
+  "doc": "S100ZGYN",
+  "en": "Rentracks CO.,LTD."
+ },
+ "604A": {
+  "date": "2026-10-30",
+  "doc": "S100ZAWS",
+  "en": "beABLE CO.,LTD."
+ },
+ "607A": {
+  "date": "2026-09-30",
+  "doc": "S100Z5DN",
+  "en": "every, Inc."
+ },
+ "6089": {
+  "date": "2026-11-09",
+  "doc": "S100ZCQE",
+  "en": "WILL GROUP, INC."
+ },
+ "6227": {
+  "date": "2026-09-24",
+  "doc": "S100Z3FB",
+  "en": "AIMECHATEC,Ltd."
+ },
+ "6238": {
+  "date": "2026-11-13",
+  "doc": "S100ZGOA",
+  "en": "FURYU CORPORATION"
+ },
+ "624A": {
+  "date": "2026-09-30",
+  "doc": "S100Z55N",
+  "en": "KagayakiHoldings,Inc."
+ },
+ "6522": {
+  "date": "2026-11-26",
+  "doc": "S100Z5F3",
+  "en": "Asterisk Inc."
+ },
+ "6535": {
+  "date": "2026-10-22",
+  "doc": "S100Z9E4",
+  "en": "i-mobile Co.,Ltd."
+ },
+ "6549": {
+  "date": "2026-11-13",
+  "doc": "S100ZHO8",
+  "en": "DM Solutions Co.,Ltd"
+ },
+ "6562": {
+  "date": "2026-11-13",
+  "doc": "S100ZGC1",
+  "en": "Geniee, Inc."
+ },
+ "6740": {
+  "date": "2026-11-13",
+  "doc": "S100ZGFZ",
+  "en": "Japan Display Inc."
+ },
+ "6981": {
+  "date": "2026-11-10",
+  "doc": "S100ZD31",
+  "en": "Murata Manufacturing Co., Ltd."
+ },
+ "7065": {
+  "date": "2026-11-25",
+  "doc": "S100ZJS4",
+  "en": "UPR Corporation"
+ },
+ "7067": {
+  "date": "2026-11-13",
+  "doc": "S100ZGR9",
+  "en": "Branding Technology Inc."
+ },
+ "7069": {
+  "date": "2026-12-18",
+  "doc": "S100ZOZP",
+  "en": "CyberBuzz, Inc."
+ },
+ "7087": {
+  "date": "2026-11-12",
+  "doc": "S100ZFHO",
+  "en": "WILLTEC Co.,Ltd."
+ },
+ "7090": {
+  "date": "2026-11-12",
+  "doc": "S100ZGLW",
+  "en": "Ligua Inc."
+ },
+ "7114": {
+  "date": "2026-11-13",
+  "doc": "S100ZH09",
+  "en": "Foodison, Inc."
+ },
+ "7167": {
+  "date": "2026-11-25",
+  "doc": "S100ZJN2",
+  "en": "Mebuki Financial Group,Inc."
+ },
+ "7189": {
+  "date": "2026-11-25",
+  "doc": "S100ZJFB",
+  "en": "Nishi-Nippon Financial Holdings, Inc."
+ },
+ "7318": {
+  "date": "2026-11-13",
+  "doc": "S100ZHGA",
+  "en": "SERENDIP HOLDINGS Co.,Ltd."
+ },
+ "7343": {
+  "date": "2026-11-17",
+  "doc": "S100ZI1S",
+  "en": "Broad-Minded Co.,Ltd."
+ },
+ "7361": {
+  "date": "2026-12-17",
+  "doc": "S100ZONN",
+  "en": "Human Creation Holdings, Inc."
+ },
+ "7611": {
+  "date": "2026-10-14",
+  "doc": "S100Z7IM",
+  "en": "HIDAY HIDAKA Corp."
+ },
+ "7818": {
+  "date": "2026-11-26",
+  "doc": "S100ZJZS",
+  "en": "TRANSACTION CO.,Ltd."
+ },
+ "7939": {
+  "date": "2026-11-06",
+  "doc": "S100ZBFG",
+  "en": "KENSOH CO.,LTD."
+ },
+ "7952": {
+  "date": "2026-11-13",
+  "doc": "S100ZGBY",
+  "en": "KAWAI MUSICAL INSTRUMENTS MANUFACTURING CO.,LTD."
+ },
+ "8085": {
+  "date": "2026-11-12",
+  "doc": "S100ZGB3",
+  "en": "NARASAKI SANGYO CO., LTD."
+ },
+ "8252": {
+  "date": "2026-11-12",
+  "doc": "S100ZEH8",
+  "en": "MARUI GROUP CO.,LTD."
+ },
+ "8715": {
+  "date": "2026-11-13",
+  "doc": "S100ZF7A",
+  "en": "Anicom Holdings, Inc."
+ },
+ "8750": {
+  "date": "2026-11-13",
+  "doc": "S100ZG19",
+  "en": "Daiichi Life Group, Inc."
+ },
+ "9009": {
+  "date": "2026-11-13",
+  "doc": "S100ZGBO",
+  "en": "Keisei Electric Railway Co.,Ltd."
+ },
+ "9048": {
+  "date": "2026-11-12",
+  "doc": "S100ZE7T",
+  "en": "Nagoya Railroad Co., Ltd."
+ },
+ "9101": {
+  "date": "2026-11-10",
+  "doc": "S100ZCNS",
+  "en": "Nippon Yusen Kabushiki Kaisha"
+ },
+ "9158": {
+  "date": "2026-11-13",
+  "doc": "S100ZHG6",
+  "en": "CUC Inc."
+ },
+ "9221": {
+  "date": "2026-11-12",
+  "doc": "S100ZFFD",
+  "en": "FULUHASHI EPO CORPORATION"
+ },
+ "9238": {
+  "date": "2026-10-15",
+  "doc": "S100Z8DQ",
+  "en": "VALUE CREATION CO.,LTD."
+ },
+ "9450": {
+  "date": "2026-09-24",
+  "doc": "S100Z3AD",
+  "en": "Fibergate Inc."
+ },
+ "9519": {
+  "date": "2026-11-11",
+  "doc": "S100ZEQ3",
+  "en": "RENOVA,Inc."
+ },
+ "9536": {
+  "date": "2026-11-13",
+  "doc": "S100ZGU1",
+  "en": "SAIBU GAS HOLDINGS CO.,LTD."
+ },
+ "9537": {
+  "date": "2026-11-13",
+  "doc": "S100ZEJJ",
+  "en": "HOKURIKU GAS CO.,LTD."
+ },
+ "9553": {
+  "date": "2026-12-17",
+  "doc": "S100ZOSN",
+  "en": "MicroAd, Inc."
+ },
+ "9557": {
+  "date": "2026-10-22",
+  "doc": "S100Z9K8",
+  "en": "airCloset, Inc."
+ }
+}

@@ -1,0 +1,44 @@
+[
+{
+"doc_id": "S100Y1N4",
+"submitted": "2026-04-30 14:30",
+"kind": "launched",
+"self_tender": false,
+"bidder": "ヤマタケ総業株式会社",
+"bidder_ja": "ヤマタケ総業株式会社",
+"bidder_edinet": "E41612",
+"target": "SHINPO CO.,LTD.",
+"target_ja": "",
+"target_edinet": "E02448",
+"code": "",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y1N4"
+},
+{
+"doc_id": "S100Y1OW",
+"submitted": "2026-04-30 15:59",
+"kind": "launched",
+"self_tender": true,
+"bidder": "AISIN CORPORATION",
+"bidder_ja": "株式会社アイシン",
+"bidder_edinet": "E01593",
+"target": "AISIN CORPORATION",
+"target_ja": "株式会社アイシン",
+"target_edinet": "E01593",
+"code": "7259",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y1OW"
+},
+{
+"doc_id": "S100Y1PH",
+"submitted": "2026-04-30 16:14",
+"kind": "launched",
+"self_tender": true,
+"bidder": "DENSO CORPORATION",
+"bidder_ja": "株式会社デンソー",
+"bidder_edinet": "E01892",
+"target": "DENSO CORPORATION",
+"target_ja": "株式会社デンソー",
+"target_edinet": "E01892",
+"code": "6902",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y1PH"
+}
+]
