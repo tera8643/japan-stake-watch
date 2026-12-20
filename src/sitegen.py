@@ -13,6 +13,7 @@ import propage  # 需要テスト: 有料版Proの事前登録
 import guides  # 検索流入用の解説・ランキング・CSV
 import edge  # 公開買付・アクティビスト追跡・サイト内検索
 import tob as tob_mod
+import questions as qa_mod  # 読者の質問コーナー
 import explain  # 初心者向けの読み解き・続きのある話・フォロー
 from stakewatch import nfkc, check_item, highlights, consistency_notes, purpose_en
 
@@ -381,7 +382,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         fb = f"<button class='follow' type='button' data-k='c:{code}' data-n='{html.escape(name)}'>Follow</button>"
         body = (f"<div class='titlebar'><h1>{html.escape(title)}</h1>{fb}</div>" + sub + summary + checkpage.offer_box(SITE, name, code) + layout.subscribe_box(SITE, "company", title="Every 5% filing by email, this company included",
                                                        text="The Saturday edition covers every 5% filing in Japan, this company included. One email a week, free.")
-                + tob_sections.get(code, "") + "<h2>All filings</h2>" + rows(items) + rel + faq)
+                + tob_sections.get(code, "") + "<h2>All filings</h2>" + rows(items) + rel + faq + qa_mod.ask_box(SITE, f"company/{code}", name))
         top = sorted((h for h in latest_by_filer(items).values() if h["ratio"] is not None), key=lambda h: -h["ratio"])[:2]
         desc = (f"Major shareholders of {name} ({code}) from Japan's 5% rule filings, in English"
                 + (": " + ", ".join(f"{h['filer']} {pct(h['ratio'])}" for h in top) if top else "") + ". Updated weekly.")
@@ -596,7 +597,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
             + "<h2>Guides</h2><ul class='cols'>" + f"<li><a href='{SITE}/start/'>Start here: reading the ledger in three minutes</a></li>"
             + "".join(f"<li><a href='{SITE}/{p}'>{html.escape(t)}</a></li>" for p, t, _ in guides.GUIDES)
             + f"<li><a href='{SITE}/rankings/'>Annual rankings</a></li><li><a href='{SITE}/downloads.html'>Download the data (CSV)</a></li></ul>"
-            + faq_html + layout.subscribe_box(SITE, "home-bottom"))
+            + faq_html + qa_mod.ask_box(SITE, "home") + layout.subscribe_box(SITE, "home-bottom"))
     # 続きのある話（一覧）・入門ページ・フォロー用の索引
     write("developing.html", "Developing: Japanese stakes that are still moving",
           "Positions in Japanese listed companies that are still being built or have just crossed a legal threshold, from 5% rule filings, in English.",
@@ -616,6 +617,10 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
           explain.start_page(SITE, ex, len(all_items), len(by_co), since, layout.subscribe_box(SITE, "start")),
           crumbs=[(None, "Start here")], h1="Reading the ledger in three minutes")
     urls.append((f"{SITE}/start/", None))
+    write("questions.html", "Reader questions about Japan's 5% filings",
+          "Questions from readers about Japanese large shareholding reports, activist investors and tender offers, answered in plain English.",
+          qa_mod.page_body(SITE, qa_mod.load(os.path.join(root, "questions.json"))), crumbs=[(None, "Reader questions")])
+    urls.append((f"{SITE}/questions.html", None))
     open(f"{out}/ledger.json", "w").write(explain.ledger_json(by_co, by_filer, newest))
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger", "url": f"{SITE}/",
                 "description": "Weekly English digest of Japan's large shareholding reports (5% rule)."},

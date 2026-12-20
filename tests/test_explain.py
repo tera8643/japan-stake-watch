@@ -29,3 +29,16 @@ def test_developing_picks_building_and_skips_client_money():
 def test_ladder_svg_escapes_names():
     svg = explain.ladder_svg([("<b>x</b>", 12.0)])
     assert "<b>x" not in svg and "&lt;b&gt;" in svg
+
+
+def test_reader_questions(tmp_path):
+    import questions, json
+    p = tmp_path / "q.json"
+    p.write_text(json.dumps([{"date": "2026-12-20", "q": "Why <b>?", "a": "See [guide](https://x.example/g)."}, {"date": "2026-12-21", "q": "No answer yet"}]))
+    qs = questions.load(str(p))
+    assert len(qs) == 1
+    assert questions.email_md("https://s", qs, "2026-12-26")[0] == "## A reader asks"
+    assert questions.email_md("https://s", qs, "2027-02-01") == []
+    body = questions.page_body("https://s", qs)
+    assert "Why &lt;b&gt;?" in body and "href='https://x.example/g'" in body
+    assert "reader-question" in questions.ask_box("https://s", "home")
