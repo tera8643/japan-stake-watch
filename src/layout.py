@@ -200,6 +200,7 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"{VERIFY}<title>{t} | Japan Stake Watch</title><meta name='description' content='{html.escape(desc)}'>"
         f"<link rel='canonical' href='{html.escape(url)}'><link rel='icon' href=\"{FAVICON}\">"
+        f"<link rel='alternate' type='application/rss+xml' title='Japan Stake Watch weekly' href='{site}/feed.xml'>"
         f"<meta property='og:type' content='{og_type}'><meta property='og:site_name' content='Japan Stake Watch'>"
         f"<meta property='og:title' content='{t}'><meta property='og:description' content='{html.escape(desc)}'><meta property='og:url' content='{html.escape(url)}'>"
         "<meta name='twitter:card' content='summary'><meta name='theme-color' content='#faf7f0'>"

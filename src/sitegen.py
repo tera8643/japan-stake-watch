@@ -518,9 +518,38 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     open(f"{out}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
     open(f"{out}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    write_feed(out, weeks)
+    open(f"{out}/{indexnow_key()}.txt", "w").write(indexnow_key())  # IndexNow（Bing等への更新通知）の所有確認ファイル
     open(f"{out}/404.html", "w").write(layout.page(SITE, "404.html", "Page not found", "This page does not exist.",
         f"<p>This page does not exist. Try <a href='{SITE}/companies.html'>all companies</a> or <a href='{SITE}/'>the latest filings</a>.</p>"))
     return len(by_co)
+
+
+def indexnow_key() -> str:
+    """IndexNowの鍵（公開されて問題ない識別子）。サイトURLから決まるので保存不要。"""
+    import hashlib
+    return hashlib.sha256(("indexnow:" + SITE).encode()).hexdigest()[:32]
+
+
+def write_feed(out: str, weeks: dict, _unused=None, limit: int = 20) -> None:
+    """週ごとのまとめページのRSS。RSSリーダーや検索エンジンが新しい号を自動で見つけられるようにする。"""
+    from email.utils import format_datetime
+    items = []
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()  # 日本時間
+    for wk in [w for w in sorted(weeks, reverse=True) if w <= today][:limit]:  # 途中の週は載せない
+        v = weeks[wk]
+        n_new = sum(1 for i in v if i.get("change") is None)
+        n_flag = sum(1 for i in v if i.get("activist_flag"))
+        when = dt.datetime.combine(dt.date.fromisoformat(wk) - dt.timedelta(days=1), dt.time(22), dt.timezone.utc)  # 土曜7:00 JST
+        url = f"{SITE}/week/{wk}.html"
+        desc = (f"{len(v)} large shareholding reports filed in Japan in the week ending {wk}: {n_new} new 5%+ positions; "
+                f"{n_flag} filers said they may make proposals to management.")
+        items.append(f"<item><title>Japan 5% filings, week ending {wk}</title><link>{url}</link><guid isPermaLink='true'>{url}</guid>"
+                     f"<pubDate>{format_datetime(when)}</pubDate><description>{html.escape(desc)}</description></item>")
+    open(f"{out}/feed.xml", "w").write(
+        "<?xml version='1.0' encoding='UTF-8'?><rss version='2.0'><channel><title>Japan Stake Watch</title>"
+        f"<link>{SITE}/</link><description>Japan's large shareholding (5% rule) filings in English, every week.</description>"
+        "<language>en</language>" + "".join(items) + "</channel></rss>")
 
 
 FILTER_JS = ("<script>document.getElementById('q').addEventListener('input',function(e){var q=e.target.value.toLowerCase();"
