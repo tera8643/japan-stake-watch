@@ -13,6 +13,7 @@ import propage  # 需要テスト: 有料版Proの事前登録
 import guides  # 検索流入用の解説・ランキング・CSV
 import edge  # 公開買付・アクティビスト追跡・サイト内検索
 import tob as tob_mod
+import explain  # 初心者向けの読み解き・続きのある話・フォロー
 from stakewatch import nfkc, check_item, highlights, consistency_notes, purpose_en
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
@@ -73,16 +74,39 @@ def rows(items, with_company=False, with_filer=True):
         co = (f"<td class='lead-cell' data-label='Company'><a href='{SITE}/company/{i['code']}.html'>{_name(i['issuer'])}</a> "
               f"<span class='muted'>{html.escape(i['code'])}</span></td>") if with_company else ""
         fl = f"<td{'' if with_company else ' class=lead-cell'} data-label='Filer'>{filer_link(i)}{amd}</td>" if with_filer else ""
-        out.append(f"<tr><td class='date' data-label='Filed'>{html.escape(i['submitted'][:10])}</td>{co}{fl}"
+        out.append(f"<tr data-d='{html.escape(i['submitted'][:10])}'><td class='date' data-label='Filed'>{html.escape(i['submitted'][:10])}</td>{co}{fl}"
                    f"<td class='num' data-label='Stake'>{_stake(i)}</td><td class='num' data-label='Change'>{_chg(i)}{note}</td>"
                    f"<td data-label='Purpose'>{html.escape(_purpose(i))}{flag}</td>"
                    f"<td class='src' data-label='Source'><a href='{html.escape(i['url'])}' rel='nofollow noopener'>EDINET ↗</a></td></tr>")
     head = ("<th>Filed</th>" + ("<th>Company</th>" if with_company else "") + ("<th>Filer</th>" if with_filer else "")
             + "<th class='num'>Stake</th><th class='num'>Change</th><th>Purpose</th><th>Source</th>")
     return (f"<div class='tbl'><table class='data'><thead><tr>{head}</tr></thead><tbody>{''.join(out)}</tbody></table></div>"
-            "<p class='legend'>Stake = holding ratio reported in the filing (joint holders combined). Change = points vs. the filer's previous report. "
-            "“New 5%+” = first report (the filer crossed 5%). † = filer states it may make important proposals to management. "
-            "“Check filing” = the previous stake stated in the filing does not match the last report we recorded; hover for details.</p>")
+            + HOWTO)
+
+
+HOWTO = ("<details class='howto'><summary>How to read this table</summary>"
+         "<p><b>Stake</b> is the share of the company the filer reports holding (joint holders combined). "
+         "<b>Change</b> is the move in percentage points since the filer's previous report; <b>New 5%+</b> means this is the first report, because the filer has just crossed 5%. "
+         "<b>Purpose</b> is what the filer says the shares are for. <span class='dag'>†</span> marks filers that reserve the right to make important proposals to management, "
+         "which is how most activist campaigns first appear. <b>Check filing</b> means the previous stake stated in the filing does not match the last report we recorded (hover for details). "
+         "<b>EDINET ↗</b> opens the original filing at the Financial Services Agency.</p>"
+         f"<p>New to this? <a href='{SITE}/start/'>Read the ledger in three minutes</a>.</p></details>")
+
+
+def brief_ol(items, title: str, limit: int = 6) -> str:
+    """注目点の一覧に「何を意味するか」の一文を添える（初めての読者向け）。"""
+    picked: list = []
+    hl = highlights(items, site=SITE, limit=limit, picked=picked)
+    if not hl:
+        return ""
+    li = "".join(f"<li><span>{md_inline(h)}" + (f"<span class='why'>{html.escape(m)}</span>" if (m := explain.meaning(i)) else "") + "</span></li>"
+                 for h, i in zip(hl, picked))
+    return f"<h2>{html.escape(title)}</h2><ol class='brief'>{li}</ol>"
+
+
+def filer_href(name: str) -> str | None:
+    sl = slug(name)
+    return f"{SITE}/filer/{sl}.html" if sl else None
 
 
 def slug(name: str) -> str | None:
@@ -218,6 +242,14 @@ def company_page(name, code, ja, items, by_filer_codes, co_names, newest=""):
         parts.append(f"<p>The most recent filing was submitted on {html.escape(last['submitted'][:10])} by "
                      f"{filer_link(last)}, reporting a stake of {pct(last['ratio'])} ({move}). "
                      f"Stated purpose: {html.escape(_purpose(last).lower())}.</p>")
+        m = explain.meaning(last)
+        if m:
+            parts.append(f"<p class='meaning'><span>What it means</span> {html.escape(m)}</p>")
+    if current:
+        parts.append("<h2>On the ownership ladder</h2>" + explain.ladder_svg(
+            [(h["filer"], h["ratio"]) for h in current[:3]],
+            caption="The largest holders in their latest reports, set against the thresholds in Japanese company law. "
+                    f"<a href='{SITE}/start/#ladder'>What the marks mean</a>."))
     chart = ownership_chart(items, newest or last["submitted"][:10])
     if chart:
         parts.append("<h2>Ownership over time</h2>" + chart)
@@ -347,13 +379,14 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         title = f"{name} ({code}): major shareholders and 5% filings"
         sub = f"<p class='muted' lang='ja'>{html.escape(ja)} · TSE {code}</p>" if ja else ""
         summary, faq, ld, rel = company_page(name, code, ja, items, by_filer_codes, co_names, newest)
-        body = (sub + summary + checkpage.offer_box(SITE, name, code) + layout.subscribe_box(SITE, "company", title="Follow this company's 5% filings",
+        fb = f"<button class='follow' type='button' data-k='c:{code}' data-n='{html.escape(name)}'>Follow</button>"
+        body = (f"<div class='titlebar'><h1>{html.escape(title)}</h1>{fb}</div>" + sub + summary + checkpage.offer_box(SITE, name, code) + layout.subscribe_box(SITE, "company", title="Follow this company's 5% filings",
                                                        text="The Saturday edition covers every 5% filing in Japan, this company included. One email a week, free.")
                 + tob_sections.get(code, "") + "<h2>All filings</h2>" + rows(items) + rel + faq)
         top = sorted((h for h in latest_by_filer(items).values() if h["ratio"] is not None), key=lambda h: -h["ratio"])[:2]
         desc = (f"Major shareholders of {name} ({code}) from Japan's 5% rule filings, in English"
                 + (": " + ", ".join(f"{h['filer']} {pct(h['ratio'])}" for h in top) if top else "") + ". Updated weekly.")
-        write(f"company/{code}.html", title, desc[:300], body, jsonld=[ld],
+        write(f"company/{code}.html", title, desc[:300], body, jsonld=[ld], h1="", key=f"c:{code}",
               crumbs=[("companies.html", "Companies"), (None, f"{name} ({code})")])
         urls.append((f"{SITE}/company/{code}.html", items[0]["submitted"][:10]))
 
@@ -387,10 +420,13 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
                     f"<td class='date' data-label='As of'>{i['submitted'][:10]}</td></tr>" for i in hold)
         table = ("<h2>Latest reported stake by company</h2><div class='tbl'><table class='data'><thead><tr><th>Company</th><th class='num'>Stake</th>"
                  f"<th class='num'>Last change</th><th class='num'>First tracked</th><th>As of</th></tr></thead><tbody>{r}</tbody></table></div>")
-        write(f"filer/{sl}.html", f"{name}: Japanese stocks with 5%+ stakes",
+        ftitle = f"{name}: Japanese stocks with 5%+ stakes"
+        intro = (f"<div class='titlebar'><h1>{html.escape(ftitle)}</h1><button class='follow' type='button' data-k='f:{sl}' "
+                 f"data-n='{html.escape(name)}'>Follow</button></div>") + intro
+        write(f"filer/{sl}.html", ftitle,
               f"Japanese companies where {name} reported holding 5% or more ({len(latest)} companies), from EDINET large shareholding reports, in English.",
               intro + table + layout.subscribe_box(SITE, "filer") + "<h2>All filings</h2>" + rows(items, with_company=True, with_filer=False),
-              crumbs=[("filers.html", "Filers"), (None, name)])
+              crumbs=[("filers.html", "Investors"), (None, name)], h1="", key=f"f:{sl}")
         urls.append((f"{SITE}/filer/{sl}.html", items[0]["submitted"][:10]))
 
     act_urls = edge.activists(SITE, out, all_items, write, rows, filer_link, newest)
@@ -402,7 +438,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     write("filers.html", "Investors filing 5% reports in Japan", "Funds, companies and individuals that filed large shareholding reports on Japanese listed companies, with their stakes in English.",
           f"<p class='lead'>{len(by_filer)} filers with an English name, and the number of Japanese companies each reported on.</p>"
           "<input class='filter' id='q' type='search' placeholder='Filter by name…' aria-label='Filter filers'>"
-          f"<ul class='cols' id='cl'>{fl_list}</ul>" + FILTER_JS, crumbs=[(None, "Filers")])
+          f"<ul class='cols' id='cl'>{fl_list}</ul>" + FILTER_JS, crumbs=[(None, "Investors")])
     urls.append((f"{SITE}/filers.html", newest))
 
     newest_wk_done = week_of(newest) if newest and dt.date.fromisoformat(newest).weekday() == 5 else (
@@ -413,13 +449,12 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         n_down = sum(1 for i in items if (i["change"] or 0) < 0)
         n_new = sum(1 for i in items if i["change"] is None)
         n_flag = sum(1 for i in items if i["activist_flag"])
-        hl = highlights(items, site=SITE)
         partial = wk > newest_wk_done
         intro = ((f"<p class='kicker'>Week in progress: updated each weekday</p>" if partial else "")
                  + f"<p class='lead'>{len(items)} large shareholding reports were tracked for the week ending {wk}: "
                  f"{n_new} new 5%+ positions, {n_up} increases and {n_down} decreases. "
                  f"{n_flag} filer{'s' if n_flag != 1 else ''} stated that they may make proposals to management.</p>")
-        hl_html = ("<h2>In brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else ""
+        hl_html = brief_ol(items, "In brief")
         write(f"week/{wk}.html", f"Japan 5% shareholding filings, week ending {wk}",
               f"All Japanese large shareholding (5% rule) reports filed in the week ending {wk}, in English: {n_new} new positions, {n_up} increases, {n_down} decreases.",
               intro + stats(items) + hl_html + layout.subscribe_box(SITE, "week") + "<h2>All filings this week</h2>" + rows(items, with_company=True),
@@ -451,10 +486,9 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         for i in items:
             cnt[i["filer"]] += 1
         busiest = sorted(cnt.items(), key=lambda kv: -kv[1])[:10]
-        hl = highlights(items, site=SITE, limit=8)
         body = (f"<p class='lead'>{len(items)} large shareholding reports on {len({i['code'] for i in items})} Japanese companies were tracked in {label}.</p>"
                 + stats(items)
-                + (("<h2>The month in brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else "")
+                + brief_ol(items, "The month in brief", limit=8)
                 + (("<h2>Largest new 5%+ positions</h2>" + rows(news, with_company=True)) if news else "")
                 + (("<h2>Filers that may make proposals <span class='dag'>†</span></h2>" + rows(flags, with_company=True)) if flags else "")
                 + (("<h2>Fell below 5% or sold out</h2>" + rows(exits, with_company=True)) if exits else "")
@@ -502,50 +536,88 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     latest = sorted(all_items, key=lambda i: i["submitted"], reverse=True)[:30]
     fl_links = "".join(f"<li><a href='{SITE}/filer/{sl}.html'>{html.escape(v[0]['filer'])}</a> <span class='muted'>· {len(v)}</span></li>"
                        for sl, v in sorted(by_filer.items(), key=lambda kv: -len(kv[1]))[:24])
-    hl = highlights(weeks[latest_wk], site=SITE) if latest_wk else []
+    since = min((i["submitted"][:10] for i in all_items), default=newest)
+    stories = explain.developing(all_items, newest, limit=24)
     hero = ("<section class='hero'><div class='wrap'><div>"
-            "<p class='kicker'>The searchable record of Japanese ownership filings</p>"
+            "<div class='top-slot'><div class='since'></div><div class='mine'></div></div>"
+            "<p class='kicker'>The public record of who owns corporate Japan, in English</p>"
             "<h1>Who is buying into Japanese companies, and who is getting out.</h1>"
-            "<p class='lead'>Anyone who crosses 5% of a Japanese listed company must file with the Financial Services Agency. "
-            "We read every one of those filings each business-day morning and set them out in English, company by company, with the full history. "
-            "A free summary arrives every Saturday.</p>"
+            "<p class='lead'>Japanese law makes anyone who takes more than 5% of a listed company declare it within five business days, "
+            "and declare it again with every point they buy or sell. We read every one of those declarations each business-day morning "
+            "and keep them here, company by company, in plain English.</p>"
             f"<form class='hs' action='{SITE}/search.html' method='get' role='search'><input type='search' name='q' "
             "placeholder='Company, code (e.g. 7203) or investor' aria-label='Search companies and investors'><button type='submit'>Search</button></form>"
+            f"<p class='newhere'>New to this? <a href='{SITE}/start/'>Read the ledger in three minutes →</a></p>"
             "<div id='subscribe'>" + layout.subscribe_box(SITE, "home") + "</div></div>"
-            + (f"<aside class='side'><p class='edition'>Week ending {latest_wk}</p>" + stats(weeks[latest_wk])
-               + f"<p class='small muted'><a href='{SITE}/week/{latest_wk}.html'>Read the full week</a> · <a href='{SITE}/weeks.html'>Archive</a></p></aside>" if latest_wk else "")
+            + ("<aside class='side'><div class='since'></div><div class='mine'></div>"
+               f"<p class='edition'>Week ending {latest_wk}</p>" + stats(weeks[latest_wk])
+               + f"<p class='small muted'><a href='{SITE}/week/{latest_wk}.html'>Read the full week</a> · <a href='{SITE}/weeks.html'>Archive</a></p>"
+               "<p class='small muted' id='followhint'>Press <b>Follow</b> on any company or investor and it will be waiting here, "
+               "with anything new marked, the next time you come back. Kept in this browser only; nothing to sign up for.</p></aside>" if latest_wk else "")
             + "</div></section>")
-    why = ("<h2>What the Saturday edition gives you</h2><div class='pillars'>"
+    why = ("<h2>Why read it here</h2><div class='pillars'>"
            "<div><h3>Every filing, every company</h3><p>Every large shareholding and change report, not a top ten, "
            "including the small and mid caps that rarely reach English-language news, plus <a href='tender-offers.html'>tender offers</a>. "
            "Each company has its own page with the full history and a chart.</p></div>"
-           "<div><h3>Intent, not only numbers</h3><p>The stated purpose of each holding is translated, and filers that reserve the right to make proposals "
-           "to management are marked † and listed apart.</p></div>"
-           "<div><h3>Figures you can trace</h3><p>Taken from the official structured data, checked before sending, with every line linked to the original filing on EDINET.</p></div></div>")
+           "<div><h3>What a stake can do</h3><p>Each filing is set against the thresholds in Japanese company law (a third, a half, two thirds, 90%), "
+           "so you can see when a holder gains a veto, a majority or the power to buy out the rest.</p></div>"
+           "<div><h3>Figures you can trace</h3><p>Taken from the official structured data by fixed rules, checked before publishing, "
+           "with every line linked to the original filing on EDINET.</p></div></div>")
     faq_html, faq_ld = faq_block([
         ("What is a large shareholding report?",
          "Under Japan's Financial Instruments and Exchange Act, anyone who comes to hold more than 5% of a listed company's shares must file a large shareholding report "
          "within five business days, and file a change report when the stake moves by one percentage point or more. Filings are published on EDINET, mostly in Japanese."),
+        ("I am new to this. Where should I start?",
+         f"With the three-minute guide, <a href='{SITE}/start/'>Start here</a>. It explains the one rule behind every filing, how to read a line, "
+         "and the ownership ladder: the thresholds at which a stake gives its holder a veto, a majority or the power to buy out the rest."),
         ("How is this different from reading EDINET directly?",
-         "EDINET lists filings one by one in Japanese. We collect the whole week, extract the stake, the change and the stated purpose, use official English names "
-         "where available, and put it in one table, with a page for each company and filer."),
-        ("Does it cost anything?", "The Saturday edition is free. You can unsubscribe at any time."),
+         "EDINET lists filings one by one in Japanese. We collect them every business day, extract the stake, the change and the stated purpose, use official English names "
+         "where available, and keep the history, with a page for each company and investor."),
+        ("How does Follow work?",
+         "Press Follow on a company or investor page. The list is stored in your own browser (nothing is sent to us, and there is no account), "
+         "and the front page shows those names first, marking anything filed since your last visit."),
+        ("Does it cost anything?", "The site and the Saturday edition are free. You can unsubscribe at any time."),
         ("Is this investment advice?", "No. We publish factual summaries of public filings. We do not recommend or rate any security, and every reader receives the same content."),
     ])
-    quick = ("<div class='quick'>" + f"<a href='{SITE}/activists/'>Activist tracker</a><a href='{SITE}/tender-offers.html'>Tender offers</a>"
-             f"<a href='{SITE}/companies.html'>All companies</a><a href='{SITE}/downloads.html'>Download CSV</a><a href='{SITE}/search.html'>Search</a></div>")
-    body = (quick + (("<h2>This week in brief</h2><ol class='brief'>" + "".join(f"<li><span>{md_inline(h)}</span></li>" for h in hl) + "</ol>") if hl else "")
+    quick = ("<div class='quick'>" + f"<a href='{SITE}/start/'>Start here</a><a href='{SITE}/activists/'>Activist tracker</a><a href='{SITE}/tender-offers.html'>Tender offers</a>"
+             f"<a href='{SITE}/companies.html'>All companies</a><a href='{SITE}/downloads.html'>Download CSV</a></div>")
+    trust = (f"<p class='trust'><b>{len(all_items):,}</b> filings on record · <b>{len(by_co):,}</b> companies · {since} to {newest} · "
+             "source: Financial Services Agency of Japan (EDINET) · every line links to the original filing · "
+             f"<a href='{SITE}/about.html'>how we read them</a></p>")
+    body = (trust + explain.stories_html(SITE, stories[:6], filer_href)
+            + (brief_ol(weeks[latest_wk], "This week in brief") if latest_wk else "")
             + propage.teaser(SITE)
-            + why
             + "<h2>Latest filings</h2>" + rows(latest, with_company=True)
             + f"<p><a href='{SITE}/proposals.html'>All filers that may make proposals →</a> &nbsp; "
             + (f"<a href='{SITE}/week/{latest_wk}.html'>Full list for the week ending {latest_wk} →</a>" if latest_wk else "") + "</p>"
-            + (f"<h2>Most active filers</h2><ul class='cols'>{fl_links}</ul><p><a href='{SITE}/filers.html'>All filers →</a></p>" if fl_links else "")
+            + why + quick
+            + (f"<h2>Most active investors</h2><ul class='cols'>{fl_links}</ul><p><a href='{SITE}/filers.html'>All investors →</a></p>" if fl_links else "")
             + f"<p><a href='{SITE}/companies.html'>Browse all {len(by_co)} companies →</a> &nbsp; <a href='{SITE}/weeks.html'>Weekly and monthly archive →</a>"
             + (f" &nbsp; <a href='{SITE}/month/{max(months)}.html'>{dt.date.fromisoformat(max(months) + '-01').strftime('%B %Y')} in review →</a>" if months else "") + "</p>"
-            + "<h2>Guides</h2><ul class='cols'>" + "".join(f"<li><a href='{SITE}/{p}'>{html.escape(t)}</a></li>" for p, t, _ in guides.GUIDES)
+            + "<h2>Guides</h2><ul class='cols'>" + f"<li><a href='{SITE}/start/'>Start here: reading the ledger in three minutes</a></li>"
+            + "".join(f"<li><a href='{SITE}/{p}'>{html.escape(t)}</a></li>" for p, t, _ in guides.GUIDES)
             + f"<li><a href='{SITE}/rankings/'>Annual rankings</a></li><li><a href='{SITE}/downloads.html'>Download the data (CSV)</a></li></ul>"
             + faq_html + layout.subscribe_box(SITE, "home-bottom"))
+    # 続きのある話（一覧）・入門ページ・フォロー用の索引
+    write("developing.html", "Developing: Japanese stakes that are still moving",
+          "Positions in Japanese listed companies that are still being built or have just crossed a legal threshold, from 5% rule filings, in English.",
+          "<p class='lead'>The filings where the story is not over: an investor adding to a stake filing after filing, or a holding that has just crossed "
+          "one of the thresholds in Japanese company law. Each card shows the next mark on the ladder and how far away it is.</p>"
+          + (explain.stories_html(SITE, stories, filer_href, more=False) if stories else "<p>No positions meet the rules this week.</p>")
+          + f"<p class='small muted'>Rules: at least two increases (or a first filing and an increase) in the last {150} days adding up to 2 points or more, "
+          "or a threshold above 5% crossed in the last 30 days; latest filing within 45 days. Client holdings of asset managers and brokers' trading inventory "
+          f"are left out. <a href='{SITE}/start/#ladder'>About the thresholds</a>.</p>"
+          + layout.subscribe_box(SITE, "developing"), crumbs=[(None, "Developing")])
+    urls.append((f"{SITE}/developing.html", newest))
+    ex = next((i for i in latest if i.get("activist_flag") and i["ratio"] is not None and not i.get("is_amendment")), None) or \
+        next((i for i in latest if i["ratio"] is not None and not i.get("is_amendment")), None)
+    os.makedirs(f"{out}/start", exist_ok=True)
+    write("start/", "How to read Japan's 5% shareholding filings, in three minutes",
+          "A plain-English introduction to Japan's large shareholding reports: the 5% rule, how to read a filing, and the ownership thresholds that matter.",
+          explain.start_page(SITE, ex, len(all_items), len(by_co), since, layout.subscribe_box(SITE, "start")),
+          crumbs=[(None, "Start here")], h1="Reading the ledger in three minutes")
+    urls.append((f"{SITE}/start/", None))
+    open(f"{out}/ledger.json", "w").write(explain.ledger_json(by_co, by_filer, newest))
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger", "url": f"{SITE}/",
                 "description": "Weekly English digest of Japan's large shareholding reports (5% rule)."},
                {"@context": "https://schema.org", "@type": "Dataset", "name": "Japan large shareholding reports in English",

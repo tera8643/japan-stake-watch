@@ -277,7 +277,7 @@ def _latest_pairs(items: list[dict]) -> list[dict]:
     return list(out.values())
 
 
-def highlights(items: list[dict], site: str | None = None, limit: int = 6) -> list[str]:
+def highlights(items: list[dict], site: str | None = None, limit: int = 6, picked: list | None = None) -> list[str]:
     """今週の注目点を事実だけの短い英文で作る（Markdown）。評価・推奨の言葉は使わない。"""
     site = site or SITE
     items = [i for i in _latest_pairs(items) if not i.get("check") and i.get("ratio") is not None and not i.get("is_amendment")]
@@ -293,6 +293,8 @@ def highlights(items: list[dict], site: str | None = None, limit: int = 6) -> li
             return
         seen.add((i["code"], i["filer"]))
         out.append(text)
+        if picked is not None:  # サイトで「何を意味するか」を添えるため、選んだ報告も返す
+            picked.append(i)
 
     for i in sorted((i for i in items if i["activist_flag"] and i["change"] is not None and i["change"] > 0), key=lambda i: -i["change"])[:2]:
         add(i, f"**{i['filer']}** raised its stake in {co(i)} to **{i['ratio']:.2f}%** (+{i['change']:.2f}pt) and states it may make proposals to management †")
