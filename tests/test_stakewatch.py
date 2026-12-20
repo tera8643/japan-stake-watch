@@ -272,3 +272,21 @@ def test_week_month_chart_and_backfill(tmp_path, monkeypatch):
     assert st["done"] and st["filings"] == 1
     saved = json.load(open(d / "2025-05-backfill.json"))
     assert saved[0]["ratio"] == 7.0 and saved[0]["code"] == "1234"
+
+
+def test_company_check_demand_test_pages(tmp_path):
+    """需要テスト: 会社ページのボタン→/report/（事前登録）、サンプル、ガイド。お金を受け取る仕組みは無い。"""
+    import sitegen, layout, legal
+    test_site_build(tmp_path)
+    docs = tmp_path / "docs"
+    co = (docs / "company" / "9999.html").read_text()
+    assert "/report/?c=9999" in co and "Get the English report" in co
+    rep = (docs / "report" / "index.html").read_text()
+    assert "company-check-waitlist" in rep and "embed-subscribe" in rep and "No payment is taken now" in rep
+    assert "stripe" not in rep.lower() and "checkout" not in rep.lower()
+    assert "4010801012908" in (docs / "check" / "sample-watami.html").read_text()
+    sm = (docs / "sitemap.xml").read_text()
+    assert "/report/" in sm and "sample-watami.html" in sm
+    # 解析タグは変数を設定した時だけ。プライバシーポリシーの記述も切り替わる
+    assert "cloudflareinsights" not in co
+    assert "Cloudflare Web Analytics" in legal.privacy(True) and "Cloudflare" not in legal.privacy(False)
