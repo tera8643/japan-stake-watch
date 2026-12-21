@@ -24,6 +24,11 @@
   "doc": "S100Z4OA",
   "en": "Green Monster Inc."
  },
+ "160A": {
+  "date": "2026-11-13",
+  "doc": "S100ZGCE",
+  "en": "As Partners CO.,LTD."
+ },
  "173A": {
   "date": "2026-11-13",
   "doc": "S100ZGOJ",
@@ -54,6 +59,11 @@
   "doc": "S100YZEV",
   "en": "Integroup Inc."
  },
+ "2053": {
+  "date": "2026-11-11",
+  "doc": "S100ZCLO",
+  "en": "CHUBUSHIRYO CO., LTD."
+ },
  "215A": {
   "date": "2026-12-14",
   "doc": "S100ZNOR",
@@ -78,6 +88,11 @@
   "date": "2026-08-07",
   "doc": "S100YV85",
   "en": "Suntory Beverage &amp; Food Limited"
+ },
+ "263A": {
+  "date": "2026-11-13",
+  "doc": "S100ZHS0",
+  "en": "DigitalCube Co. Ltd."
  },
  "268A": {
   "date": "2026-08-14",
@@ -124,6 +139,11 @@
   "doc": "S100YOC8",
   "en": "Star Mica Holdings Co.,Ltd."
  },
+ "297A": {
+  "date": "2026-11-11",
+  "doc": "S100ZECW",
+  "en": "ALPICO HOLDINGS CO., LTD."
+ },
  "2981": {
   "date": "2026-11-12",
   "doc": "S100ZGOK",
@@ -164,10 +184,20 @@
   "doc": "S100ZG68",
   "en": "Oisix Inc."
  },
+ "3192": {
+  "date": "2026-07-10",
+  "doc": "S100YPQT",
+  "en": "Shirohato Co.,Ltd."
+ },
  "319A": {
   "date": "2026-08-14",
   "doc": "S100YVWW",
   "en": "Next Generation Technology Group Inc."
+ },
+ "3245": {
+  "date": "2026-12-15",
+  "doc": "S100ZO2B",
+  "en": "DEAR LIFE CO.,LTD."
  },
  "324A": {
   "date": "2026-12-16",
@@ -198,6 +228,11 @@
   "date": "2026-06-23",
   "doc": "S100YF0K",
   "en": "OHKI HEALTHCARE HOLDINGS CO.,LTD."
+ },
+ "3418": {
+  "date": "2026-12-10",
+  "doc": "S100ZJV3",
+  "en": "BALNIBARBI Co., Ltd."
  },
  "3496": {
   "date": "2026-12-17",
@@ -399,6 +434,11 @@
   "doc": "S100YV63",
   "en": "Safie Inc."
  },
+ "4376": {
+  "date": "2026-12-21",
+  "doc": "S100ZP2F",
+  "en": "Kufu Company Holdings Inc."
+ },
  "4377": {
   "date": "2026-08-13",
   "doc": "S100YW5N",
@@ -439,6 +479,11 @@
   "doc": "S100Z7LM",
   "en": "Ricksoft Co., Ltd."
  },
+ "442A": {
+  "date": "2026-06-15",
+  "doc": "S100YBHN",
+  "en": "Classico, Inc."
+ },
  "4430": {
   "date": "2026-08-27",
   "doc": "S100YYUD",
@@ -454,6 +499,11 @@
   "doc": "S100YWQ9",
   "en": "Power Solutions,Ltd."
  },
+ "4486": {
+  "date": "2026-08-14",
+  "doc": "S100YWDB",
+  "en": "Unite and Grow Inc."
+ },
  "4491": {
   "date": "2026-11-06",
   "doc": "S100ZBFA",
@@ -463,6 +513,11 @@
   "date": "2026-08-07",
   "doc": "S100YVCE",
   "en": "Medrx Co., Ltd."
+ },
+ "4597": {
+  "date": "2026-08-13",
+  "doc": "S100YWKT",
+  "en": "Solasia Pharma K.K."
  },
  "464A": {
   "date": "2026-09-18",
@@ -483,6 +538,11 @@
   "date": "2026-08-12",
   "doc": "S100YW1G",
   "en": "Hutzper Inc."
+ },
+ "483A": {
+  "date": "2026-11-12",
+  "doc": "S100ZG4R",
+  "en": "Tera Technology, Inc."
  },
  "4881": {
   "date": "2026-08-14",
@@ -568,6 +628,11 @@
   "date": "2026-11-13",
   "doc": "S100ZGOM",
   "en": "Vertex Corporation"
+ },
+ "5368": {
+  "date": "2026-11-12",
+  "doc": "S100ZG00",
+  "en": "JAPAN INSULATION CO.,LTD."
  },
  "545A": {
   "date": "2026-11-13",
@@ -769,6 +834,11 @@
   "doc": "S100YBVN",
   "en": "Prored Partners CO.,LTD."
  },
+ "7036": {
+  "date": "2026-08-05",
+  "doc": "S100YUBN",
+  "en": "eMnet Japan.co.ltd."
+ },
  "7037": {
   "date": "2026-08-12",
   "doc": "S100YVWA",
@@ -814,10 +884,20 @@
   "doc": "S100ZGLW",
   "en": "Ligua Inc."
  },
+ "7110": {
+  "date": "2026-10-28",
+  "doc": "S100Z9TW",
+  "en": "Kurashicom Inc."
+ },
  "7114": {
   "date": "2026-11-13",
   "doc": "S100ZH09",
   "en": "Foodison, Inc."
+ },
+ "7127": {
+  "date": "2026-11-13",
+  "doc": "S100ZGW7",
+  "en": "Ikka Holdings CO.,Ltd."
  },
  "7167": {
   "date": "2026-11-25",
@@ -888,6 +968,11 @@
   "date": "2026-08-14",
   "doc": "S100YX29",
   "en": "IMAGE MAGIC Inc."
+ },
+ "7812": {
+  "date": "2026-09-24",
+  "doc": "S100Z3BW",
+  "en": "CRESTEC Inc."
  },
  "7818": {
   "date": "2026-11-26",
@@ -1023,6 +1108,11 @@
   "date": "2026-08-10",
   "doc": "S100YVMP",
   "en": "VISION INC."
+ },
+ "9434": {
+  "date": "2026-11-10",
+  "doc": "S100ZDGN",
+  "en": "SoftBank Corp."
  },
  "9450": {
   "date": "2026-09-24",
