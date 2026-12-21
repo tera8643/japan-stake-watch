@@ -663,7 +663,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
              ja_mod.questions_page(SITE, qa_mod.load(os.path.join(root, "questions.json"))), crumbs=[(None, "読者の質問")])
     open(f"{out}/ledger.json", "w").write(explain.ledger_json(by_co, by_filer, newest))
     # データセットの構造化データ（Google Dataset Search 用）はデータの入口である downloads.html に置く（guides.downloads）
-    site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger", "alternateName": "Japan Stake Watch",
+    site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger",
                 "url": f"{SITE}/", "inLanguage": "en",
                 "description": "English digest of Japan's large shareholding reports (5% rule), updated every business day."},
                {"@context": "https://schema.org", "@type": "Organization", "name": "Japan Ownership Ledger", "url": f"{SITE}/",
