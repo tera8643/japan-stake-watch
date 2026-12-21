@@ -340,7 +340,8 @@ def notice(today: str | None = None, path: str = "data/notice.md") -> str | None
     return "\n".join(lines).strip() or None
 
 
-def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | None = None, tob_items: list[dict] | None = None) -> str:
+def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | None = None, tob_items: list[dict] | None = None,
+           developing: list[dict] | None = None) -> str:
     """メールは読み切れる長さに絞る: †の全件＋変動の大きい上位top_n件。"""
     held = sum(1 for i in items if i.get("check"))
     items = [i for i in items if not i.get("check")]
@@ -362,9 +363,23 @@ def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | N
     note = notice()
     if note:
         lines = [f"> {l}" if l else ">" for l in note.splitlines()] + [""] + lines
-    hl = highlights(items)
+    import explain  # 「何を意味するか」の一文と「進行中の動き」（サイトと同じ規則）
+    picked: list = []
+    hl = highlights(items, picked=picked)
     if hl:
-        lines += ["## This week in brief", ""] + [f"- {h}" for h in hl] + [""]
+        lines += ["## This week in brief", ""]
+        for h, i in zip(hl, picked):
+            m = explain.meaning(i)
+            lines.append(f"- {h}" + (f"  \n  *{m}*" if m else ""))
+        lines += ["", f"*New to these filings? [Read the ledger in three minutes]({SITE}/start/): the one rule, how to read a line, and what a third or a half of a company lets a holder do.*", ""]
+    if developing:
+        lines += ["## Developing", "", "Positions that are still moving, chosen by fixed rules from the filings. Each shows the next legal threshold and how far away it is.", ""]
+        for d in developing:
+            last, nm = d["last"], d["next"]
+            lines += [f"**[{explain.headline_text(d).replace('[', '(').replace(']', ')')}]({SITE}/company/{d['code']}.html)**  ",
+                      f"{d['start']:.2f}% → **{last['ratio']:.2f}%** over {d['n_filings']} filings, {d['since']} to {last['submitted'][:10]}."
+                      + (f" Next mark: {nm[1]} ({nm[0]:.1f}%), {nm[0] - last['ratio']:.1f} points away: {explain.AIM[nm[0]]}." if nm else ""), ""]
+        lines += [f"[All developing positions, and a Follow button for each →]({SITE}/developing.html)", ""]
     if act:
         lines += ["## † Filers that may make proposals to management", "",
                   "Includes activist investors, but also parent companies and tender offer bidders.", ""] + _table(act, with_purpose=False) + [""]
@@ -595,6 +610,23 @@ def write_summary(items: list[dict], n: int) -> None:
         f.write("\n".join(lines) + "\n")
 
 
+def developing_for_email(history: list[dict], items: list[dict], limit: int = 4) -> list[dict] | None:
+    """サイトの「Developing」と同じ規則・同じ名前の付け方で、週報用に上位を選ぶ。失敗しても週報は止めない。"""
+    try:
+        import explain, sitegen
+        pool: dict = {}
+        for i in history + items:  # 後から来た（新しい）データを優先
+            if i.get("code") and not check_item(i):
+                pool[i["doc_id"]] = i
+        loc = [sitegen._localise(i, NAMES) for i in pool.values()]
+        consistency_notes(loc)
+        newest = max((i["submitted"][:10] for i in loc), default="")
+        return explain.developing(loc, newest, limit=limit)
+    except Exception as e:  # noqa: BLE001
+        print(f"developing skipped: {e}", file=sys.stderr)
+        return None
+
+
 def main() -> int:
     global NAMES
     NAMES = names_mod.Names(extra_caches=(names_mod.CACHE_BF,))
@@ -649,7 +681,8 @@ def main() -> int:
         raise
     label = f"week ending {end.isoformat()}" if mode == "weekly" else f"daily alert {end.isoformat()}"
     web = f"{SITE}/week/{end.isoformat()}.html" if mode == "weekly" else SITE
-    md = render(items, label, web_url=web, tob_items=tob_week)
+    dev = developing_for_email(history, items) if mode == "weekly" else None
+    md = render(items, label, web_url=web, tob_items=tob_week, developing=dev)
     tok = os.environ.get("BUTTONDOWN_API_KEY")
     subject = f"Japan Ownership Ledger | {label}"
     if tok:

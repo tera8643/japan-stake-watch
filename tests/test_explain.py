@@ -51,3 +51,15 @@ def test_japanese_meaning_and_names():
     i2 = dict(item(6.0, None, None), issuer_ja="株式会社テスト", filer_ja="テスト投資", url="https://x")
     assert ja.co(i2) == "株式会社テスト" and ja.filer(i2) == "テスト投資"
     assert "新規5%超" in ja.rows("https://s", [i2])
+
+
+def test_email_has_meaning_and_developing():
+    import stakewatch as sw
+    s = [item(5.5, None, None, flag=True, d="2026-10-01"), item(7.0, 5.5, 1.5, flag=True, d="2026-11-01"),
+         item(9.0, 7.0, 2.0, flag=True, d="2026-12-10")]
+    for n, i in enumerate(s):
+        i.update(doc_id=f"D{n}", url="https://x", issuer_ja=None, is_amendment=False, check=None)
+    dev = explain.developing(s, "2026-12-18")
+    md = sw.render([s[-1]], "week ending 2026-12-12", developing=dev)
+    assert "## Developing" in md and "Next mark: 10% (10.0%), 1.0 points away" in md
+    assert "*The filer reserves the right" in md
