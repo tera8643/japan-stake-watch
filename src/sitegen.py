@@ -19,6 +19,7 @@ import explain  # 初心者向けの読み解き・続きのある話・フォ�
 from stakewatch import nfkc, check_item, highlights, consistency_notes, purpose_en
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
+REPO_URL = "https://github.com/tera8643/japan-stake-watch"  # 公開ソース（解説ページ・構造化データから参照）
 SIGNUP = os.environ.get("SIGNUP_URL") or "https://buttondown.com/japanstakewatch"
 CSS = layout.CSS
 ACTIVIST_LONG = "Purpose includes making important proposals to management (activist intent)"
@@ -329,6 +330,16 @@ def person_case(name: str) -> str:
 
 names_mod_EMPTY = {"", "-", "－", "―", "—"}
 
+# 日本語名に法人・団体を示す語が無く、英語名にも無い短い名前＝個人（創業者・役員・個人投資家）とみなす
+_JA_ORG = re.compile(r"(株式会社|有限会社|合同会社|合資会社|合名会社|組合|銀行|信託|保険|証券|ファンド|投資|財団|社団|法人|機構|基金|ホールディングス|"
+                     r"キャピタル|マネジメント|パートナーズ|アセット|インベスト|リミテッド|カンパニー|コーポレーション|エルエルシー|エルピー|持株会|"
+                     r"商事|商会|工業|産業|興産|物産|製作所|[会社店堂園舎庫所部局省市町村県府都道院寺学校]$|[A-Za-zＡ-Ｚａ-ｚ]{2,})")
+
+
+def is_person(i: dict) -> bool:
+    ja = re.sub(r"\s", "", i.get("filer_ja") or "")
+    return bool(ja) and len(ja) <= 12 and not _JA_ORG.search(ja) and not CORP.search(i.get("filer") or "")
+
 
 def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlInfo.csv") -> int:
     nm = names_mod.Names(codelist, cache=os.path.join(os.path.dirname(data_dir.rstrip("/")) or ".", "names_en.json"),
@@ -365,7 +376,9 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         open(f"{out}/{fn}", "w").write(layout.page(SITE, path, title, desc, body, updated=newest, **kw))
 
     root = os.path.dirname(data_dir.rstrip("/")) or "."
-    tob_urls, tob_sections = edge.tender_offers(SITE, out, tob_mod.load(os.path.join(root, "tob")), write, nm, set(by_co), newest)
+    tob_items = tob_mod.load(os.path.join(root, "tob"))
+    tob_urls, tob_sections = edge.tender_offers(SITE, out, tob_items, write, nm, set(by_co), newest)
+    tob_info = edge.tob_recent(SITE, tob_items, nm, set(by_co))
     urls += tob_urls
 
     by_filer_codes = defaultdict(set)
@@ -421,14 +434,18 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
                     f"<td class='date' data-label='As of'>{i['submitted'][:10]}</td></tr>" for i in hold)
         table = ("<h2>Latest reported stake by company</h2><div class='tbl'><table class='data'><thead><tr><th>Company</th><th class='num'>Stake</th>"
                  f"<th class='num'>Last change</th><th class='num'>First tracked</th><th>As of</th></tr></thead><tbody>{r}</tbody></table></div>")
-        ftitle = f"{name}: Japanese stocks with 5%+ stakes"
+        ftitle = f"{name}: Japanese stock holdings from 5% filings"
         intro = (f"<div class='titlebar'><h1>{html.escape(ftitle)}</h1><button class='follow' type='button' data-k='f:{sl}' "
                  f"data-n='{html.escape(name)}'>Follow</button></div>") + intro
+        # 1社だけを報告した個人（創業者・役員など）のページは、会社ページと同じ1行の繰り返しで検索需要も薄く、個人名でもあるので
+        # 検索結果には出さない（ページ自体は会社ページからのリンク先として残す）。複数社を報告した個人投資家は対象のまま。
+        quiet = len(latest) == 1 and is_person(items[0])
         write(f"filer/{sl}.html", ftitle,
-              f"Japanese companies where {name} reported holding 5% or more ({len(latest)} companies), from EDINET large shareholding reports, in English.",
+              f"Japanese companies where {name} reported holding 5% or more ({len(latest)} compan{'ies' if len(latest) != 1 else 'y'}), from EDINET large shareholding reports, in English.",
               intro + table + layout.subscribe_box(SITE, "filer") + "<h2>All filings</h2>" + rows(items, with_company=True, with_filer=False),
-              crumbs=[("filers.html", "Investors"), (None, name)], h1="", key=f"f:{sl}")
-        urls.append((f"{SITE}/filer/{sl}.html", items[0]["submitted"][:10]))
+              crumbs=[("filers.html", "Investors"), (None, name)], h1="", key=f"f:{sl}", robots="noindex,follow" if quiet else "")
+        if not quiet:
+            urls.append((f"{SITE}/filer/{sl}.html", items[0]["submitted"][:10]))
 
     act_urls = edge.activists(SITE, out, all_items, write, rows, filer_link, newest)
     urls += act_urls
@@ -645,14 +662,12 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
              "大量保有報告書やアクティビスト、公開買付についての読者の質問に、わかりやすくお答えします。",
              ja_mod.questions_page(SITE, qa_mod.load(os.path.join(root, "questions.json"))), crumbs=[(None, "読者の質問")])
     open(f"{out}/ledger.json", "w").write(explain.ledger_json(by_co, by_filer, newest))
-    site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger", "url": f"{SITE}/",
-                "description": "Weekly English digest of Japan's large shareholding reports (5% rule)."},
-               {"@context": "https://schema.org", "@type": "Dataset", "name": "Japan large shareholding reports in English",
-                "description": "Large shareholding reports (5% rule) filed on EDINET, with holding ratio, change and stated purpose, translated into English.",
-                "url": f"{SITE}/", "isAccessibleForFree": True, "creator": {"@type": "Organization", "name": "Japan Ownership Ledger"},
-                "license": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
-                "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}/downloads/japan-5pct-filings.csv"}],
-                "temporalCoverage": f"{min((i['submitted'][:10] for i in all_items), default=newest)}/{newest}"},
+    # データセットの構造化データ（Google Dataset Search 用）はデータの入口である downloads.html に置く（guides.downloads）
+    site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger", "alternateName": "Japan Stake Watch",
+                "url": f"{SITE}/", "inLanguage": "en",
+                "description": "English digest of Japan's large shareholding reports (5% rule), updated every business day."},
+               {"@context": "https://schema.org", "@type": "Organization", "name": "Japan Ownership Ledger", "url": f"{SITE}/",
+                "sameAs": [REPO_URL]},
                faq_ld]
     write("", "Japan 5% shareholding filings in English",
           "Free weekly English digest of every large shareholding report (5% rule) filed in Japan: new stakes, increases, exits and activist-style disclosures.",
@@ -660,7 +675,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     urls.insert(0, (f"{SITE}/", newest))
     urls.extend(checkpage.build(out, SITE))
     urls.append((propage.build(out, SITE), None))
-    urls.extend(guides.build(SITE, out, all_items, write, rows, filer_link, stats, len(by_co)))
+    urls.extend(guides.build(SITE, out, all_items, write, rows, filer_link, stats, len(by_co), tob=tob_info))
     urls.extend(edge.search(SITE, out, write, by_co, by_filer, act_urls,
                             [("activists/", "Activist investor tracker"), ("tender-offers.html", "Tender offers (TOB tracker)")]
                             + [(p, t) for p, t, _ in guides.GUIDES]))
@@ -726,7 +741,8 @@ It is written for investors, analysts and journalists outside Japan who follow o
 
 <h2 id='method'>Methodology</h2>
 <ol>
-<li><b>Collection.</b> Every weekday we query the official EDINET API of the Financial Services Agency for all large shareholding filings submitted that day.</li>
+<li><b>Collection.</b> Every weekday we query the official EDINET API of the Financial Services Agency for all large shareholding filings submitted that day
+(<a href='""" + SITE + """/guide/edinet-api-large-shareholding-reports.html'>the method, step by step</a>). The code is <a href='""" + REPO_URL + """' rel='noopener'>open source on GitHub</a>.</li>
 <li><b>Extraction.</b> We read the structured XBRL data attached to each filing: issuer, securities code, filer, holding ratio, the ratio in the previous report, stated purpose of holding and the “important proposals” field. Where holders file jointly, we use the joint total.</li>
 <li><b>Change.</b> “Change” is the difference, in percentage points, between the current holding ratio and the ratio stated in the filer's previous report. “New 5%+” means there was no previous report.</li>
 <li><b>English names.</b> Company names use, in order: the official English name registered on EDINET; the English name the company gives on the cover of its own annual or semi-annual report on EDINET; or the Latin-script part of the Japanese name (for example 株式会社GA technologies → GA technologies). If none exists, the name is shown as filed, in Japanese, with the securities code. Filer names use the English name given in the filing.</li>

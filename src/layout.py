@@ -101,6 +101,8 @@ form.sub button:hover{background:var(--red)}
 .cols a{text-decoration:none}.cols a:hover{text-decoration:underline}
 .filter{width:100%;max-width:380px;padding:10px 12px;border:1px solid var(--ink);background:#fff;font:14px var(--sans);margin:6px 0 10px;border-radius:0}
 .prose{max-width:740px}.prose li{margin:6px 0}
+code{font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--paper2);padding:1px 4px}
+pre.code{max-width:820px;overflow-x:auto;background:var(--paper2);border-left:3px solid var(--rule2);padding:14px 16px;margin:12px 0 22px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}pre.code code{background:none;padding:0;font:inherit}
 .facts{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:18px 0}
 .facts div{padding:10px 14px 12px 0;border-right:1px solid var(--rule);margin-right:14px}.facts div:last-child{border:0;margin:0}
 .facts dt{font:600 10.5px/1.3 var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
@@ -286,8 +288,9 @@ def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | N
 
 def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]] | None = None,
          hero: str = "", updated: str = "", h1: str | None = None, jsonld: list[dict] | None = None,
-         og_type: str = "website", key: str = "") -> str:
-    """path はサイトルートからの相対パス（例 'company/1234.html'、トップは ''）。"""
+         og_type: str = "website", key: str = "", robots: str = "") -> str:
+    """path はサイトルートからの相対パス（例 'company/1234.html'、トップは ''）。
+    robots='noindex,follow' のページは閲覧はできるが検索結果には出さない（sitemap にも載せない）。"""
     t = html.escape(title)
     url = f"{site}/{path}"
     nav = "".join(f"<a href='{site}/{p}'>{label}</a>" for p, label in NAV)
@@ -314,6 +317,7 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
     return (
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"{VERIFY}<title>{t} | Japan Ownership Ledger</title><meta name='description' content='{html.escape(desc)}'>"
+        + (f"<meta name='robots' content='{html.escape(robots)}'>" if robots else "") +
         f"<link rel='canonical' href='{html.escape(url)}'><link rel='icon' href=\"{FAVICON}\">"
         + (f"<link rel='alternate' hreflang='en' href='{html.escape(url)}'><link rel='alternate' hreflang='ja' href='{site}/{ALT_JA[path]}'>" if path in ALT_JA else "") +
         f"<link rel='alternate' type='application/rss+xml' title='Japan Ownership Ledger weekly' href='{site}/feed.xml'>"

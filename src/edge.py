@@ -15,7 +15,7 @@ import tob as tob_mod
 # --- 2. アクティビスト ---------------------------------------------------------
 # 報道で一般にアクティビストと呼ばれる投資家。系列の提出者はひとつにまとめる（英語名・日本語名のどちらかに一致）。
 FAMILIES = [
-    ("murakami", "Murakami-related funds", "City Index Eleventh, Minami Aoyama Fudosan, Reno, Office Support and related filers, grouped as commonly reported in the press",
+    ("murakami", "Murakami-related funds", "City Index Eleventh, Minami Aoyama Fudosan, Reno, Office Support and related filers (often called the Murakami fund), grouped as commonly reported in the press",
      [r"city ?index", r"シティインデックス", r"南青山不動産", r"minami ?aoyama", r"^(株式会社)?\s*レノ$", r"^reno(,? ?inc\.?|,? ?co\.?,? ?ltd\.?)?$",
       r"オフィスサポート", r"office support", r"エスグラント", r"s-grant", r"村上\s*世彰", r"村上\s*絢", r"野村\s*絢", r"murakami,? ?(yoshiaki|aya)",
       r"(yoshiaki|aya) murakami", r"aya nomura|nomura,? ?aya"]),
@@ -25,7 +25,7 @@ FAMILIES = [
     ("3d", "3D Investment Partners", "Singapore-based fund", [r"3d investment", r"スリーディー[・ ]?インベストメント"]),
     ("dalton-navf", "Dalton Investments / Nippon Active Value Fund", "Dalton, Nippon Active Value Fund and Rising Sun Management",
      [r"dalton", r"ダルトン", r"nippon active value", r"ニッポン[・ ]?アクティブ[・ ]?バリュー", r"rising sun management", r"ライジング[・ ]?サン"]),
-    ("elliott", "Elliott", "US-based fund", [r"elliott", r"エリオット"]),
+    ("elliott", "Elliott Management", "US-based fund", [r"elliott", r"エリオット"]),
     ("valueact", "ValueAct Capital", "US-based fund", [r"valueact", r"バリューアクト"]),
     ("palliser", "Palliser Capital", "UK-based fund", [r"palliser", r"パリサー"]),
     ("hibiki-path", "Hibiki Path Advisors", "Singapore-based fund", [r"hibiki path", r"ひびき[・ ]?パース"]),
@@ -127,8 +127,10 @@ def activists(site, out, items, write, rows, filer_link, newest) -> list:
                 + layout.subscribe_box(site, "activists", title=f"Get {name}'s next filing in your inbox",
                                        text="The Saturday edition lists every activist filing from the past week, with the stake, the change and the stated purpose. Free.")
                 + "<h2>All filings</h2>" + rows(sorted(fam, key=lambda i: i["submitted"], reverse=True)[:200], with_company=True))
-        write(f"activists/{k}.html", f"{name}: Japanese stocks and stakes (5% filings)",
-              f"Every Japanese company where {name} reported a 5%+ stake, with the latest holding, change since first tracked and links to the EDINET filings. Updated daily.",
+        # 検索語は「<ファンド名> Japan holdings」が多い（stocks/stakes より holdings）。年は最新の報告の年
+        write(f"activists/{k}.html", f"{name} Japan holdings: stakes from 5% filings ({last[:4]})",
+              f"{name}'s holdings in Japanese listed companies: {len(above)} at 5% or more in the latest filings, with the change since first tracked "
+              "and links to each EDINET filing. Updated every business day.",
               body, crumbs=[("activists/", "Activist tracker"), (None, name)])
         urls.append((f"{site}/activists/{k}.html", last))
     summary.sort(key=lambda s: s[4], reverse=True)
@@ -145,7 +147,7 @@ def activists(site, out, items, write, rows, filer_link, newest) -> list:
             f"are on <a href='{site}/proposals.html'>Proposals to management</a>. Inclusion is not a judgement about any investor.</p>"
             + layout.subscribe_box(site, "activists")
             + "<h2>Latest activist filings</h2>" + rows(recent, with_company=True))
-    write("activists/", "Japan activist investor tracker: stakes by fund",
+    write("activists/", f"Japan activist investor tracker ({newest[:4]}): holdings by fund",
           "Track activist investors in Japan (Oasis, Effissimo, Murakami-related funds, Strategic Capital, 3D, Dalton and more): every 5% filing, latest stakes and changes, updated daily.",
           body, crumbs=[(None, "Activist tracker")])
     urls.insert(0, (f"{site}/activists/", newest))
@@ -153,24 +155,14 @@ def activists(site, out, items, write, rows, filer_link, newest) -> list:
 
 
 # --- 1. 公開買付 -----------------------------------------------------------------
-def tender_offers(site, out, tob_items, write, nm, codes_with_page, newest) -> tuple[list, dict]:
-    """公開買付の一覧ページを作り、会社ページ用の欄（証券コード→HTML）を返す。"""
-    if not tob_items:  # 取り込み開始直後（ナビのリンク先が404にならないよう、ページだけは作る）
-        write("tender-offers.html", "Tender offers in Japan (TOB tracker, in English)",
-              "Every tender offer (TOB) for a Japanese listed company filed on EDINET: target, bidder, status and links to the filings, updated daily.",
-              "<p class='lead'>Tender offers (TOBs) for Japanese listed companies, from EDINET. We started collecting them in December 2026 and are loading "
-              "the past two years; the list appears here within a few days and is then updated every business-day morning, Tokyo time.</p>"
-              + layout.subscribe_box(site, "tob"), crumbs=[(None, "Tender offers")])
-        return [(f"{site}/tender-offers.html", newest)], {}
-
+def _tob_table(site, nm, codes_with_page):
+    """公開買付の表を作る関数（一覧ページ・会社ページ・解説ページで共通）。"""
     def tname(d):
         if d.get("code") and nm is not None:
             en = nm.issuer_en(d["code"], d.get("target_ja", ""))[0]
             if en:
                 return en
         return d["target"]
-
-    ds = tob_mod.deals(tob_items)
 
     def co(d):
         n = html.escape(tname(d))
@@ -190,17 +182,47 @@ def tender_offers(site, out, tob_items, write, nm, codes_with_page, newest) -> t
         return ("<div class='tbl'><table class='data'><thead><tr>" + ("<th>Target</th>" if with_co else "")
                 + "<th>Bidder</th><th>Status</th><th>Launched</th><th>Last filing</th><th>Source</th></tr></thead><tbody>"
                 + "".join(row(d, with_co) for d in dd) + "</tbody></table></div>")
+    return table
 
+
+def tob_recent(site, tob_items, nm, codes_with_page, n: int = 12) -> dict:
+    """解説ページ（guide/japan-tender-offer-rules.html）に差し込む最新の実例と件数。データが無ければ空の辞書。"""
+    if not tob_items:
+        return {}
+    ds = tob_mod.deals(tob_items)
+    newest = max(i["submitted"][:10] for i in tob_items)
     since = min(i["submitted"][:10] for i in tob_items)
+    others = [d for d in ds if not d.get("self_tender")]
+    return {"table": _tob_table(site, nm, codes_with_page)(others[:n]) if others else "", "n": len(ds),
+            "n_self": sum(1 for d in ds if d.get("self_tender")), "since": since, "newest": newest,
+            "n_withdrawn": sum(1 for d in ds if d["kind"] == "withdrawn")}
+
+
+def tender_offers(site, out, tob_items, write, nm, codes_with_page, newest) -> tuple[list, dict]:
+    """公開買付の一覧ページを作り、会社ページ用の欄（証券コード→HTML）を返す。"""
+    guide = f"<p>{_a_guide(site)}</p>"
+    if not tob_items:  # 取り込み開始直後（ナビのリンク先が404にならないよう、ページだけは作る）
+        write("tender-offers.html", "Tender offers in Japan (TOB tracker, in English)",
+              "Every tender offer (TOB) for a Japanese listed company filed on EDINET: target, bidder, status and links to the filings, updated daily.",
+              "<p class='lead'>Tender offers (TOBs) for Japanese listed companies, from EDINET. We started collecting them in December 2026 and are loading "
+              "the past two years; the list appears here within a few days and is then updated every business-day morning, Tokyo time.</p>"
+              + guide + layout.subscribe_box(site, "tob"), crumbs=[(None, "Tender offers")])
+        return [(f"{site}/tender-offers.html", newest)], {}
+
+    table = _tob_table(site, nm, codes_with_page)
+    ds = tob_mod.deals(tob_items)
+    since = min(i["submitted"][:10] for i in tob_items)
+    last = max(i["submitted"][:10] for i in tob_items)
     n_self = sum(1 for d in ds if d.get("self_tender"))
     body = (f"<p class='lead'>Tender offers (TOBs) for Japanese listed companies filed on EDINET since {since}: {len(ds)} offers, "
             f"of which {n_self} are self-tenders (companies buying back their own shares). Updated every business-day morning, Tokyo time.</p>"
             "<p class='small muted'>Status is based on the latest filing type we have recorded (launch, amendment, withdrawal or result report). "
-            "Offer prices, periods and the target's board opinion are in the original filings.</p>"
+            "Offer prices, periods and the target's board opinion are in the original filings.</p>" + guide
             + table(ds[:300]) + (f"<p class='small muted'>Showing the latest 300 of {len(ds)}.</p>" if len(ds) > 300 else "")
             + layout.subscribe_box(site, "tob", text="The Saturday edition now lists the week's tender offer filings alongside every 5% filing. Free."))
-    write("tender-offers.html", "Tender offers in Japan (TOB tracker, in English)",
-          "Every tender offer (TOB) for a Japanese listed company filed on EDINET: target, bidder, status and links to the filings, updated daily.",
+    # 「japan tender offers 2026」のような年付きの検索に合わせ、タイトルに最新の届出の年を入れる
+    write("tender-offers.html", f"Tender offers in Japan {last[:4]}: TOB tracker in English",
+          f"Every tender offer (TOB) for a Japanese listed company filed on EDINET since {since}: target, bidder, status and links to the filings, updated daily.",
           body, crumbs=[(None, "Tender offers")])
     by_code = defaultdict(list)
     for d in ds:
@@ -208,6 +230,10 @@ def tender_offers(site, out, tob_items, write, nm, codes_with_page, newest) -> t
             by_code[d["code"]].append(d)
     sections = {c: "<h2>Tender offers</h2>" + table(v, with_co=False) for c, v in by_code.items()}
     return [(f"{site}/tender-offers.html", newest)], sections
+
+
+def _a_guide(site):
+    return f"How tender offers work in Japan, including the 30% rule from May 2026: <a href='{site}/guide/japan-tender-offer-rules.html'>Japan's tender offer rules explained</a>."
 
 
 # --- 3. 検索 ---------------------------------------------------------------------
