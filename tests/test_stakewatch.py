@@ -342,3 +342,52 @@ def test_person_case_and_more_purposes():
     assert sw.purpose_en("・ディーリング(短期売買)目的で保有するもの").startswith("Securities business")
     assert sw.purpose_en("該当なし") == "Not stated"
     assert sw.purpose_en("提出者と発行者との間で締結済みのスポンサーサポート契約に基づく投資口保有") == "REIT sponsor holding"
+
+
+def _item(doc, filer, filer_ja, code, issuer, ratio=6.0, when="2026-12-11 15:00"):
+    return {"doc_id": doc, "submitted": when, "filer": filer, "filer_ja": filer_ja, "filer_edinet": "", "issuer": issuer,
+            "issuer_ja": None, "purpose_ja": "純投資", "code": code, "ratio": ratio, "ratio_prev": None, "change": None,
+            "purpose": "Pure investment", "activist_flag": False, "is_amendment": False,
+            "url": f"https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?{doc}", "check": None}
+
+
+def test_search_entry_points(tmp_path):
+    """検索流入: 1社だけの個人のページは noindex（sitemap外）、新しい解説2本、データセットの構造化データ、年付きタイトル。"""
+    import json, re
+    import sitegen
+    assert sitegen.is_person({"filer": "Tanaka Taro", "filer_ja": "田中 太郎"})
+    assert not sitegen.is_person({"filer": "Sample Capital Co., Ltd.", "filer_ja": "サンプルキャピタル株式会社"})
+    assert not sitegen.is_person({"filer": "Akatsuki Shoji", "filer_ja": "暁商事"})
+    assert not sitegen.is_person({"filer": "John Smith", "filer_ja": ""})  # 日本語名が無い時は判断しない（検索対象のまま）
+    items = [_item("S1", "Tanaka Taro", "田中 太郎", "1111", "Alpha Co., Ltd."),
+             _item("S2", "Suzuki Hanako", "鈴木 花子", "1111", "Alpha Co., Ltd."),
+             _item("S3", "Suzuki Hanako", "鈴木 花子", "2222", "Beta Corporation"),
+             _item("S4", "Sample Capital Co., Ltd.", "サンプルキャピタル株式会社", "2222", "Beta Corporation", ratio=7.5),
+             _item("S5", "Elliott Investment Management L.P.", "エリオット", "2222", "Beta Corporation", ratio=5.2)]
+    root = tmp_path / "data"; d = root / "filings"; d.mkdir(parents=True)  # 本番と同じ data/filings と data/tob
+    (d / "a.json").write_text(json.dumps(items, ensure_ascii=False))
+    (root / "tob").mkdir()
+    (root / "tob" / "2026-12.json").write_text(json.dumps([
+        {"doc_id": "T1", "submitted": "2026-12-10 15:00", "kind": "launched", "self_tender": False, "bidder": "Bidder K.K.", "bidder_ja": "ビッダー株式会社",
+         "bidder_edinet": "E1", "target": "Beta Corporation", "target_ja": "ベータ株式会社", "target_edinet": "E2", "code": "2222",
+         "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?T1"}], ensure_ascii=False))
+    out = tmp_path / "docs"
+    sitegen.build(str(d), str(out))
+    sm = (out / "sitemap.xml").read_text()
+    tanaka = (out / "filer" / "tanaka-taro.html").read_text()
+    assert "<meta name='robots' content='noindex,follow'>" in tanaka and "filer/tanaka-taro.html" not in sm
+    assert "noindex" not in (out / "filer" / "suzuki-hanako.html").read_text() and "filer/suzuki-hanako.html" in sm  # 2社＝対象のまま
+    assert "noindex" not in (out / "filer" / "sample-capital-co-ltd.html").read_text() and "filer/sample-capital-co-ltd.html" in sm
+    assert "noindex" not in (out / "company" / "1111.html").read_text()
+    tob_g = (out / "guide" / "japan-tender-offer-rules.html").read_text()
+    assert "30%" in tob_g and "Beta Corporation" in tob_g and "Bidder K.K." in tob_g and "guide/japan-tender-offer-rules.html" in sm
+    api = (out / "guide" / "edinet-api-large-shareholding-reports.html").read_text()
+    assert "docTypeCode" in api and "jplvh_cor:SecurityCodeOfIssuer" in api and "delimiter=&quot;\\t&quot;" in api  # タブ文字ではなく \\t と表示
+    assert "guide/edinet-api-large-shareholding-reports.html" in sm
+    dl = (out / "downloads.html").read_text()
+    lds = [json.loads(m.replace("<\\/", "</")) for m in re.findall(r"<script type='application/ld\+json'>(.*?)</script>", dl, re.S)]
+    ds = [x for x in lds if x["@type"] == "Dataset"][0]
+    assert ds["distribution"][0]["contentUrl"].endswith("/downloads/japan-5pct-filings.csv") and ds["license"] and len(ds["description"]) >= 50
+    assert None not in ds.values()
+    assert "Tender offers in Japan 2026" in (out / "tender-offers.html").read_text()
+    assert "Elliott Management Japan holdings" in (out / "activists" / "elliott.html").read_text()

@@ -5,6 +5,13 @@ Japan's large shareholding reports (the "5% rule" filings) in plain English.
 - **Website:** https://tera8643.github.io/japan-stake-watch/ — a page per company and per filer, weekly archive, and a list of filers that say they may make proposals to management.
 - **Free weekly email:** https://buttondown.com/japanstakewatch
 
+## On the site
+- [Activist investor tracker](https://tera8643.github.io/japan-stake-watch/activists/) — holdings of Oasis, Effissimo, Elliott, the Murakami-related funds, Dalton, 3D and others, from their 5% filings
+- [Tender offers in Japan](https://tera8643.github.io/japan-stake-watch/tender-offers.html) — every TOB filed on EDINET, with target, bidder and status
+- [Japan's 5% rule explained](https://tera8643.github.io/japan-stake-watch/guide/japan-5-percent-rule.html) · [Japan's tender offer rules and the 30% threshold](https://tera8643.github.io/japan-stake-watch/guide/japan-tender-offer-rules.html) · [How to read a large shareholding report](https://tera8643.github.io/japan-stake-watch/guide/how-to-read-a-large-shareholding-report.html)
+- [EDINET API: download large shareholding reports (Python)](https://tera8643.github.io/japan-stake-watch/guide/edinet-api-large-shareholding-reports.html) — the method this repository uses, with the element IDs and the mistakes to avoid
+- [All companies](https://tera8643.github.io/japan-stake-watch/companies.html) · [Annual rankings](https://tera8643.github.io/japan-stake-watch/rankings/) · [Download the data (CSV)](https://tera8643.github.io/japan-stake-watch/downloads.html)
+
 ## What it does
 Anyone who comes to hold more than 5% of a Japanese listed company must file a report on EDINET, the official disclosure system, and file again when the stake moves by 1 point or more. The filings are in Japanese and hard to scan.
 
