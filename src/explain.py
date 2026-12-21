@@ -205,7 +205,11 @@ def spark(series, r0: float, w: int = 240, h: int = 56) -> str:
 
 
 def headline(d) -> str:
-    f, co = html.escape(d["filer"]), html.escape(d["issuer"])
+    return html.escape(headline_text(d))
+
+
+def headline_text(d) -> str:
+    f, co = d["filer"], d["issuer"]
     if d["kind"] == "crossed":
         return f"{f} passes {d['crossed'][1]} of {co}"
     if d["n_ups"] >= 3:
