@@ -16,7 +16,7 @@ import tob as tob_mod
 import questions as qa_mod  # 読者の質問コーナー
 import ja as ja_mod  # 日本語版（主要ページ）
 import explain  # 初心者向けの読み解き・続きのある話・フォロー
-from stakewatch import nfkc, check_item, highlights, consistency_notes, purpose_en, may_propose
+from stakewatch import nfkc, check_item, fill_previous, highlights, consistency_notes, purpose_en, may_propose
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
 REPO_URL = "https://github.com/tera8643/japan-stake-watch"  # 公開ソース（解説ページ・構造化データから参照）
@@ -357,18 +357,22 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     all_raw = []
     loaded = [(f, json.load(open(f))) for f in sorted(glob.glob(f"{data_dir}/*.json"), reverse=True)]  # 新しいデータ（英語名など修正後）を優先
     nm.learn(i for _, its in loaded for i in its)
+    pool = []
     for _, its in loaded:
         for i in its:
             if i["doc_id"] in seen or not i.get("code"):
                 continue
             seen.add(i["doc_id"])
-            if check_item(i):  # 配信と同じ基準: 検証を通らない報告は載せない
-                continue
-            i = _localise(i, nm)
-            all_raw.append(i)
-            by_co[i["code"]].append(i)
-            weeks.setdefault(week_of(i["submitted"][:10]), []).append(i)
-            months.setdefault(i["submitted"][:7], []).append(i)
+            pool.append(i)
+    fill_previous(pool, [])  # 「直前の割合」が空の変更報告書は、記録済みの前回の報告で補う
+    for i in pool:
+        if check_item(i):  # 配信と同じ基準: 検証を通らない報告は載せない
+            continue
+        i = _localise(i, nm)
+        all_raw.append(i)
+        by_co[i["code"]].append(i)
+        weeks.setdefault(week_of(i["submitted"][:10]), []).append(i)
+        months.setdefault(i["submitted"][:7], []).append(i)
     consistency_notes(all_raw)  # 怪しい値（前回の割合の食い違い）に注意表示
     for d in ("company", "filer", "week"):
         os.makedirs(f"{out}/{d}", exist_ok=True)
