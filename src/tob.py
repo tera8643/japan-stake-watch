@@ -19,6 +19,32 @@ LABEL = {"launched": "Tender offer launched", "amended": "Terms amended", "withd
          "result": "Result reported", "result (amended)": "Result amended"}
 
 
+UNKNOWN = "Company name not available"   # コードリストから消えた会社。EDINETコード（E12345）を社名として見せない
+
+
+def _target(nm: names_mod.Names, ed: str, code: str, ja: str) -> tuple[str, str, str]:
+    """対象会社の (証券コード, 日本語名, 表示名)。上場廃止の会社と投資法人はコードリストに証券コードが無いので、
+    日本語名を手がかりに、大量保有報告書で見た証券コード（nm.learn）を使う。"""
+    ja = ja or nm.ja_by_edinet.get(ed, "") or (nm.ja_by_code.get(code, "") if code else "")
+    code = code or (nm.code_hint.get(names_mod.ja_key(ja), "") if ja else "")
+    en = (nm.issuer_en(code, ja)[0] if code else None) or nm.en_by_edinet.get(ed) or names_mod.latin_name(ja) or ja
+    return code, ja, names_mod.nfkc(en)
+
+
+def refresh(items: list[dict], nm: names_mod.Names) -> list[dict]:
+    """保存済みの記録の対象会社名と証券コードを、今分かっている名前で引き直す（保存時点では分からなかった会社が多いため）。"""
+    out = []
+    for i in items:
+        code, ja, en = _target(nm, i.get("target_edinet") or "", i.get("code") or "", i.get("target_ja") or "")
+        old = i.get("target") or ""
+        if old in (i.get("target_edinet"), UNKNOWN):
+            old = ""
+        if old and not names_mod.is_english(en):  # 保存時に分かっていた英語名を、日本語名で上書きしない
+            en = old
+        out.append({**i, "code": code, "target_ja": ja, "target": en or UNKNOWN})
+    return out
+
+
 def from_meta(meta: dict, nm: names_mod.Names | None) -> dict | None:
     """書類一覧の1行（公開買付関係）を記録用の辞書にする。対象会社が分からない行は None。"""
     kind = KIND.get(meta.get("docTypeCode") or "")
@@ -35,15 +61,14 @@ def from_meta(meta: dict, nm: names_mod.Names | None) -> dict | None:
     if code_by_ed is None:
         code_by_ed = nm._code_by_ed = {v: k for k, v in nm.edinet_by_code.items()}
     code = code_by_ed.get(target_ed, "")
-    target_ja = nm.ja_by_code.get(code, "") if code else ""
-    target_en = (nm.issuer_en(code, target_ja)[0] if code else None) or nm.en_by_edinet.get(target_ed) or target_ja
+    code, target_ja, target_en = _target(nm, target_ed, code, "")
     bidder_ja = names_mod.nfkc(meta.get("filerName", ""))
     bidder_en = nm.en_by_edinet.get(bidder_ed) or names_mod.latin_name(bidder_ja) or bidder_ja
     return {
         "doc_id": meta["docID"], "submitted": meta.get("submitDateTime", ""), "kind": kind,
         "self_tender": bool(bidder_ed) and bidder_ed == target_ed,
         "bidder": names_mod.nfkc(bidder_en), "bidder_ja": bidder_ja, "bidder_edinet": bidder_ed,
-        "target": names_mod.nfkc(target_en or target_ed), "target_ja": target_ja, "target_edinet": target_ed, "code": code,
+        "target": target_en or UNKNOWN, "target_ja": target_ja, "target_edinet": target_ed, "code": code,
         "url": f"https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?{meta['docID']}",
     }
 
@@ -127,7 +152,7 @@ def render_md(items: list[dict], site: str, limit: int = 15) -> list[str]:
              "Tender offer filings on EDINET (launches, amendments, withdrawals and results). Prices and periods are in the original filing.", ""]
     for d in ds[:limit]:
         co = f"[{d['target']}]({site}/company/{d['code']}.html) ({d['code']})" if d.get("code") else d["target"]
-        who = "self-tender (buyback) by the company" if d.get("self_tender") else f"bidder: {d['bidder']}"
+        who = "self-tender (buyback) by the company" if d.get("self_tender") else f"bidder: {d['bidder'].rstrip('.')}"
         lines.append(f"- **{LABEL.get(d['kind'], d['kind'])}**: {co}, {who}. [Filing]({d['url']})")
     if len(ds) > limit:
         lines.append(f"- … and {len(ds) - limit} more on [the tender offer page]({site}/tender-offers.html)")

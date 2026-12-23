@@ -16,7 +16,7 @@ import tob as tob_mod
 import questions as qa_mod  # 読者の質問コーナー
 import ja as ja_mod  # 日本語版（主要ページ）
 import explain  # 初心者向けの読み解き・続きのある話・フォロー
-from stakewatch import nfkc, check_item, highlights, consistency_notes, purpose_en
+from stakewatch import nfkc, check_item, highlights, consistency_notes, purpose_en, may_propose
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
 REPO_URL = "https://github.com/tera8643/japan-stake-watch"  # 公開ソース（解説ページ・構造化データから参照）
@@ -304,10 +304,18 @@ def _localise(i, nm: names_mod.Names):
     i["issuer"] = nfkc(en) if en else ja
     i["issuer_ja"] = ja if ja != i["issuer"] else None
     f = nfkc(i["filer"])
+    listed = nm.en_by_edinet.get(i.get("filer_edinet") or "")
+    if (listed and names_mod.is_english(f) and names_mod.ja_key(nm.ja_by_edinet.get(i["filer_edinet"], "")) == names_mod.ja_key(i.get("filer_ja") or "")
+            and not names_mod.same_name(f, listed)):
+        f = nfkc(listed)  # 代表者の個人名などが英語名の欄に書かれていた報告（stakewatch.filer_name と同じ規則を過去分にも当てる）
     if f in names_mod_EMPTY:
         f = nfkc(i.get("filer_ja") or "") or "Filer name not provided"
     i["filer"] = edge.FILER_EN.get(names_mod.ja_key(f), person_case(f))
     i["purpose"] = PURPOSE_FIX.get(i["purpose"], i["purpose"])
+    pj = i.get("purpose_ja") or ""
+    if i.get("activist_flag") and re.search(r"重要な?提案行為", pj) and not may_propose(pj):
+        # 2026-12-23 以前の抽出は「重要提案行為等を行う予定はない」という否定の文も†にしていた。保存済みの原文から判定し直す
+        i["activist_flag"], i["purpose"] = False, purpose_en(pj)
     if i["purpose"] != ACTIVIST_LONG and not i["purpose"].startswith("May make"):
         # 分類ルールの改善を過去データにも反映（保存されている日本語の保有目的から分類し直す）
         p = purpose_en(i.get("purpose_ja") or "")
@@ -347,9 +355,10 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
                          override=os.path.join(os.path.dirname(data_dir.rstrip("/")) or ".", "names_override.csv"))
     by_co, seen, weeks, months = defaultdict(list), set(), {}, {}
     all_raw = []
-    for f in sorted(glob.glob(f"{data_dir}/*.json"), reverse=True):  # 新しいデータ（英語名など修正後）を優先
-        stem = os.path.basename(f)[:-5]
-        for i in json.load(open(f)):
+    loaded = [(f, json.load(open(f))) for f in sorted(glob.glob(f"{data_dir}/*.json"), reverse=True)]  # 新しいデータ（英語名など修正後）を優先
+    nm.learn(i for _, its in loaded for i in its)
+    for _, its in loaded:
+        for i in its:
             if i["doc_id"] in seen or not i.get("code"):
                 continue
             seen.add(i["doc_id"])
@@ -376,7 +385,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         open(f"{out}/{fn}", "w").write(layout.page(SITE, path, title, desc, body, updated=newest, **kw))
 
     root = os.path.dirname(data_dir.rstrip("/")) or "."
-    tob_items = tob_mod.load(os.path.join(root, "tob"))
+    tob_items = tob_mod.refresh(tob_mod.load(os.path.join(root, "tob")), nm)
     tob_urls, tob_sections = edge.tender_offers(SITE, out, tob_items, write, nm, set(by_co), newest)
     tob_info = edge.tob_recent(SITE, tob_items, nm, set(by_co))
     urls += tob_urls
@@ -743,11 +752,11 @@ It is written for investors, analysts and journalists outside Japan who follow o
 <ol>
 <li><b>Collection.</b> Every weekday we query the official EDINET API of the Financial Services Agency for all large shareholding filings submitted that day
 (<a href='""" + SITE + """/guide/edinet-api-large-shareholding-reports.html'>the method, step by step</a>). The code is <a href='""" + REPO_URL + """' rel='noopener'>open source on GitHub</a>.</li>
-<li><b>Extraction.</b> We read the structured XBRL data attached to each filing: issuer, securities code, filer, holding ratio, the ratio in the previous report, stated purpose of holding and the “important proposals” field. Where holders file jointly, we use the joint total.</li>
+<li><b>Extraction.</b> We read the structured XBRL data attached to each filing: issuer, securities code, filer, holding ratio, the ratio in the previous report, stated purpose of holding and the “important proposals” field. Where holders file jointly, we use the joint total. When most of an increase comes from a holder who has just joined the group, the weekly email says “joint holder added” instead of describing it as a purchase.</li>
 <li><b>Change.</b> “Change” is the difference, in percentage points, between the current holding ratio and the ratio stated in the filer's previous report. “New 5%+” means there was no previous report.</li>
-<li><b>English names.</b> Company names use, in order: the official English name registered on EDINET; the English name the company gives on the cover of its own annual or semi-annual report on EDINET; or the Latin-script part of the Japanese name (for example 株式会社GA technologies → GA technologies). If none exists, the name is shown as filed, in Japanese, with the securities code. Filer names use the English name given in the filing.</li>
+<li><b>English names.</b> Company names use, in order: the official English name registered on EDINET; the English name the company gives on the cover of its own annual or semi-annual report, or its listing registration statement, on EDINET; or the Latin-script part of the Japanese name (for example 株式会社GA technologies → GA technologies). If none exists, the name is shown as filed, in Japanese, with the securities code. Filer names use the English name given in the filing.</li>
 <li><b>Purpose.</b> The stated purpose of holding is mapped to a short English category (for example “Pure investment” or “Strategic / business-relationship holding”) by fixed rules, not by a language model. The category is taken from the main sentence of the stated purpose; supplementary notes (for example about collateral agreements) are ignored. Anything that does not match a rule is labelled “Other (see original filing)”.</li>
-<li><b>† Proposals.</b> A filing is flagged when the stated purpose mentions important proposals (重要提案行為) or the dedicated field is filled in. This category includes activist investors, but also parent companies and tender offer bidders. It describes what the filer disclosed and is not a judgement about the filer.</li>
+<li><b>† Proposals.</b> A filing is flagged when the stated purpose says the filer makes, plans or may make important proposals (重要提案行為), or the dedicated field is filled in. Statements that no such proposals are intended are not flagged. This category includes activist investors, but also parent companies and tender offer bidders. It describes what the filer disclosed and is not a judgement about the filer.</li>
 <li><b>Quality checks.</b> Each filing is checked automatically before publishing. Filings whose values look inconsistent (for example, a stake outside 0–100%, or both the current and previous stake below 5%) are held back until verified. Filings whose stated previous stake does not match the last report we recorded from the same filer are shown with a “Check filing” note. If the API returns no filings, fewer than 70% of filings pass the checks, or more than 25% are held back, the weekly email is not sent.</li>
 </ol>
 

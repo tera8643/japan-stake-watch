@@ -10,7 +10,7 @@
 JPXの上場銘柄一覧は利用規約で商用の二次利用が禁止されているため使わない（2026-12-20確認）。
 """
 from __future__ import annotations
-import csv, io, json, os, re, sys, time, unicodedata, zipfile, datetime as dt
+import csv, html, io, json, os, re, sys, time, unicodedata, zipfile, datetime as dt
 import urllib.parse, urllib.request
 
 API = "https://api.edinet-fsa.go.jp/api/v2"
@@ -22,15 +22,17 @@ INDEX = "data/report_index.json"
 OVERRIDE = "data/names_override.csv"
 
 SUFFIXES = r"(株式会社|（株）|\(株\)|有限会社|合同会社|合資会社|合名会社|投資法人)"
+IPO_TYPES = {"030", "040"}   # 有価証券届出書・訂正（上場直後で有報がまだ無い会社の英訳名はここにしか無い）
+IPO_DAYS = 90
 
 
 def nfkc(t: str) -> str:
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", t or "")).strip()
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", html.unescape(t or ""))).strip()  # 有報の英訳名は「&amp;」のまま入っていることがある
 
 
 def ja_key(t: str) -> str:
     """社名の照合用キー（全角半角・空白・会社の種類の違いを無視）。"""
-    return re.sub(r"\s|・", "", re.sub(SUFFIXES, "", nfkc(t)))
+    return re.sub(r"\s|・", "", re.sub(SUFFIXES + r"|投資証券$|投資口$", "", nfkc(t)))
 
 
 def latin_name(ja: str) -> str | None:
@@ -41,6 +43,17 @@ def latin_name(ja: str) -> str | None:
     return None
 
 
+_GENERIC = {"co", "ltd", "inc", "corporation", "corp", "company", "limited", "llc", "kk", "k", "the", "holdings", "group", "of", "and", "japan", "gk",
+            "lp", "l", "p", "g", "godo", "kaisha", "kabushiki", "management", "capital", "partners", "investment", "investments", "asset"}
+
+
+def same_name(a: str, b: str) -> bool:
+    """2つの英語社名が同じ会社の表記ゆれとみなせるか（共通の単語があるか、書き出しが同じか）。"""
+    ta, tb = ({t for t in re.findall(r"[a-z0-9]+", nfkc(s).lower()) if t not in _GENERIC} for s in (a, b))
+    ka, kb = (re.sub(r"[^a-z0-9]", "", nfkc(s).lower()) for s in (a, b))
+    return not ta or not tb or bool(ta & tb) or ka[:5] == kb[:5]
+
+
 def is_english(name: str | None) -> bool:
     return bool(name) and name.isascii() and bool(re.search(r"[A-Za-z]", name))
 
@@ -49,6 +62,11 @@ class Names:
     def __init__(self, codelist: str = "codelist/EdinetcodeDlInfo.csv", cache: str = CACHE, override: str = OVERRIDE,
                  extra_caches: tuple = ()):
         self.en_by_code, self.en_by_edinet, self.ja_by_code, self.code_by_ja, self.edinet_by_code = {}, {}, {}, {}, {}
+        self.ja_by_edinet: dict = {}
+        self._by_ja: dict = {}      # 照合キー → EDINETコードの集合（上場廃止の会社や投資法人は、コードリストに証券コードが無い）
+        self.ja_hint: dict = {}     # 証券コード → 日本語社名（大量保有報告書に書かれた発行者名。learn() で入れる）
+        self.code_hint: dict = {}   # 照合キー → 証券コード（同上）
+        self.ed_hint: dict = {}     # 証券コード → EDINETコード（書類一覧の issuerEdinetCode）
         self.cache_path = cache
         self.cache: dict = json.load(open(cache)) if os.path.exists(cache) else {}
         self.extra: dict = {}  # 読むだけのキャッシュ（もう一方の書き手のもの）
@@ -72,6 +90,9 @@ class Names:
                     code = (r.get("証券コード") or "").strip()[:4]
                     if en and edinet:
                         self.en_by_edinet[edinet] = en
+                    if ja and edinet:
+                        self.ja_by_edinet[edinet] = ja
+                        self._by_ja.setdefault(ja_key(ja), set()).add(edinet)
                     if code:
                         self.edinet_by_code[code] = edinet
                         self.ja_by_code[code] = ja
@@ -79,6 +100,26 @@ class Names:
                             self.en_by_code[code] = en
                         if ja:
                             self.code_by_ja.setdefault(ja_key(ja), code)
+
+    def learn(self, items) -> None:
+        """大量保有報告書の「発行者名と証券コード」の組を覚える。同じ名前に複数のコードがあるものは使わない。"""
+        by: dict = {}
+        for i in items:
+            ja, code = nfkc(i.get("issuer_ja") or ""), i.get("code")
+            if ja and code:
+                code = self.fix_code(code, ja)
+                self.ja_hint[code] = ja
+                if i.get("issuer_edinet"):
+                    self.ed_hint[code] = i["issuer_edinet"]
+                by.setdefault(ja_key(ja), set()).add(code)
+        self.code_hint.update({k: next(iter(v)) for k, v in by.items() if len(v) == 1})
+
+    def edinet_of(self, code: str, ja: str = "") -> str | None:
+        """証券コードからEDINETコード。コードリストに証券コードが無い会社は、日本語社名が1社だけに一致するときに限り名前で引く。"""
+        if self.edinet_by_code.get(code) or self.ed_hint.get(code):
+            return self.edinet_by_code.get(code) or self.ed_hint[code]
+        eds = self._by_ja.get(ja_key(ja or self.ja_hint.get(code, "")), set())
+        return next(iter(eds)) if len(eds) == 1 else None
 
     def issuer_en(self, code: str, ja: str = "") -> tuple[str | None, str]:
         """(英語名 or None, 出典) を返す。"""
@@ -90,14 +131,17 @@ class Names:
         if not c.get("en"):
             c = self.extra.get(code) or {}
         if c.get("en"):
-            return c["en"], "annual-report"
-        ln = latin_name(ja or self.ja_by_code.get(code, ""))
+            return nfkc(c["en"]), "annual-report"
+        if code not in self.en_by_code and self.en_by_edinet.get(self.edinet_of(code, ja) or ""):
+            return self.en_by_edinet[self.edinet_of(code, ja)], "edinet-codelist-by-name"
+        ln = latin_name(ja or self.ja_by_code.get(code, "") or self.ja_hint.get(code, ""))
         if ln:
             return ln, "latin-in-japanese-name"
         return None, ""
 
     def fix_code(self, code: str, issuer_ja: str) -> str:
-        """2026-12-19以前のデータの修復: 証券コードが日本語の発行者名と食い違う場合、名前からコードを引き直す。"""
+        """証券コードが日本語の発行者名と食い違う場合、名前からコードを引き直す（提出者の打ち間違い 3133→3313 など。
+        2026-12-19以前のデータの修復も兼ねる）。"""
         if not issuer_ja or not self.code_by_ja:
             return code
         if code in self.ja_by_code and ja_key(self.ja_by_code[code]) == ja_key(issuer_ja):
@@ -163,6 +207,7 @@ def update_index(key: str, end: dt.date, index_path: str = INDEX, back_days: int
     """提出書類一覧（日付ごと）から、会社ごとの最新の有報・半期報告書のdocIDを索引にする。
     前回より新しい日は毎回、古い日は1回あたり back_days 日ずつ（最大 max_back 日前まで）さかのぼる。"""
     idx = json.load(open(index_path)) if os.path.exists(index_path) else {"newest": None, "oldest": None, "docs": {}}
+    end = min(end, dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date() - dt.timedelta(days=1))  # 当日と先の日付は、まだ書類が出そろっていないので「確認済み」にしない
     days = []
     newest = dt.date.fromisoformat(idx["newest"]) if idx["newest"] else None
     oldest = dt.date.fromisoformat(idx["oldest"]) if idx["oldest"] else end + dt.timedelta(days=1)
@@ -170,7 +215,12 @@ def update_index(key: str, end: dt.date, index_path: str = INDEX, back_days: int
         d = newest + dt.timedelta(days=1)
         while d <= end:
             days.append(d); d += dt.timedelta(days=1)
-    floor, d, n = end - dt.timedelta(days=max_back), oldest - dt.timedelta(days=1), 0
+    if "ipo" not in idx:  # 上場時の届出書を索引に入れ始める最初の1回だけ、直近の日付を読み直す
+        idx["ipo"] = {}
+        d = newest or end
+        while d > end - dt.timedelta(days=IPO_DAYS):
+            days.append(d); d -= dt.timedelta(days=1)
+    floor, d, n = end - dt.timedelta(days=max_back), min(oldest, *days, end + dt.timedelta(days=1)) - dt.timedelta(days=1), 0
     while d >= floor and n < back_days:
         days.append(d); d -= dt.timedelta(days=1); n += 1
     for day in days:
@@ -183,6 +233,11 @@ def update_index(key: str, end: dt.date, index_path: str = INDEX, back_days: int
             print(f"index skip {day}: {e}", file=sys.stderr)
             continue
         for m in res:
+            if (m.get("docTypeCode") in IPO_TYPES and m.get("ordinanceCode") == "010" and m.get("csvFlag") == "1"
+                    and m.get("withdrawalStatus") == "0" and m.get("edinetCode")):
+                cur = idx["ipo"].get(m["edinetCode"])
+                if not cur or cur[1] < day.isoformat():
+                    idx["ipo"][m["edinetCode"]] = [m["docID"], day.isoformat()]
             if m.get("docTypeCode") in REPORT_TYPES and m.get("csvFlag") == "1" and m.get("withdrawalStatus") == "0" and m.get("edinetCode"):
                 cur = idx["docs"].get(m["edinetCode"])
                 if not cur or cur[1] < day.isoformat():
@@ -208,7 +263,8 @@ def resolve(names: Names, codes, key: str, end: dt.date, budget_sec: int = 480, 
         for code in miss:
             if time.time() > deadline:
                 break
-            doc = idx["docs"].get(names.edinet_by_code.get(code, ""))
+            ed = names.edinet_of(code) or ""
+            doc = idx["docs"].get(ed) or idx.get("ipo", {}).get(ed)
             if not doc:
                 if idx.get("oldest") and idx["oldest"] <= (end - dt.timedelta(days=390)).isoformat():
                     names.cache[code] = {"tried": dt.date.today().isoformat()}  # 1年以上さかのぼっても無い
@@ -216,6 +272,8 @@ def resolve(names: Names, codes, key: str, end: dt.date, budget_sec: int = 480, 
             try:
                 q = urllib.parse.urlencode({"type": 5, "Subscription-Key": key})
                 en = english_from_rows(_rows(_get(f"{API}/documents/{doc[0]}?{q}")))
+                if en and re.search(r"asset management", en, re.I) and "投資法人" in names.ja_hint.get(code, ""):
+                    en = None  # 投資法人の表紙に、資産運用会社の英訳名だけが書かれていることがある
             except Exception as e:  # noqa: BLE001
                 print(f"name skip {code}: {e}", file=sys.stderr)
                 continue
