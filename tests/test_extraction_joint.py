@@ -241,3 +241,18 @@ def test_backfill_rechecks_everything_already_mailed(tmp_path, monkeypatch):
     for f in ("2026-12-12-weekly.json", "2026-12-11-daily.json"):
         assert json.load(open("data/filings/" + f))[0]["ratio"] == 7.0
     assert not os.path.exists("data/filings/2026-12-backfill.json")
+
+
+def test_site_fills_a_blank_previous_stake_from_our_record(tmp_path):
+    """「直前の割合」が空の変更報告書は、記録済みの前回の報告で補って会社ページに載せる（保留にして消さない）。"""
+    import sitegen
+    base = {"filer": "Holder Ltd", "filer_edinet": "E1", "issuer": "Acme Inc", "code": "1111", "purpose": "Pure investment", "activist_flag": False,
+            "is_amendment": False, "url": "https://x"}
+    d = tmp_path / "data" / "filings"
+    d.mkdir(parents=True)
+    json.dump([{**base, "doc_id": "A", "submitted": "2026-12-01 09:00", "ratio": 6.0, "ratio_prev": None, "change": None, "kind": "initial"},
+               {**base, "doc_id": "B", "submitted": "2026-12-08 09:00", "ratio": 7.5, "ratio_prev": None, "change": None, "kind": "change"}],
+              open(d / "2026-12-backfill.json", "w"))
+    sitegen.build(str(d), str(tmp_path / "docs"), codelist="none")
+    page = (tmp_path / "docs" / "company" / "1111.html").read_text()
+    assert "an increase of 1.50 points" in page
