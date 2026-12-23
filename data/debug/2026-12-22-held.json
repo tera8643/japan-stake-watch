@@ -1,0 +1,104 @@
+[
+ {
+  "docID": "S100ZPN9",
+  "check": "both below 5%",
+  "rows": [
+   [
+    "jplvh_cor:HoldingRatioOfShareCertificatesEtc",
+    "株券等保有割合",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "0.0000"
+   ],
+   [
+    "jplvh_cor:HoldingRatioOfShareCertificatesEtcPerLastReport",
+    "直前の報告書に記載された株券等保有割合",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "0.0012"
+   ],
+   [
+    "jplvh_cor:NameCoverPage",
+    "氏名又は名称、表紙",
+    "FilingDateInstant",
+    "シンプレクス・アセット・マネジメント株式会社代表取締役社長　水嶋　浩雅"
+   ],
+   [
+    "jpdei_cor:FilerNameInJapaneseDEI",
+    "提出者名（日本語表記）、DEI",
+    "FilingDateInstant",
+    "シンプレクス・アセット・マネジメント株式会社"
+   ],
+   [
+    "jpdei_cor:FilerNameInEnglishDEI",
+    "提出者名（英語表記）、DEI",
+    "FilingDateInstant",
+    "Simplex Asset Management Co., Ltd."
+   ],
+   [
+    "jpdei_cor:FundNameInJapaneseDEI",
+    "ファンド名称（日本語表記）、DEI",
+    "FilingDateInstant",
+    "－"
+   ],
+   [
+    "jpdei_cor:FundNameInEnglishDEI",
+    "ファンド名称（英語表記）、DEI",
+    "FilingDateInstant",
+    "－"
+   ],
+   [
+    "jplvh_cor:FilerNameInJapaneseDEI",
+    "氏名又は名称（日本語表記）、大量保有DEI",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "シンプレクス・アセット・マネジメント株式会社"
+   ],
+   [
+    "jplvh_cor:FilerNameInEnglishDEI",
+    "氏名又は名称（英語表記）、大量保有DEI",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "Simplex Asset Management Co., Ltd."
+   ],
+   [
+    "jplvh_cor:NameOfIssuer",
+    "発行者の名称",
+    "FilingDateInstant",
+    "ブルーイノベーション株式会社"
+   ],
+   [
+    "jplvh_cor:Name",
+    "氏名又は名称",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "シンプレクス・アセット・マネジメント株式会社"
+   ],
+   [
+    "jplvh_cor:FormerName",
+    "旧氏名又は名称",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "－"
+   ],
+   [
+    "jplvh_cor:NameOfEmployer",
+    "勤務先名称",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "－"
+   ],
+   [
+    "jplvh_cor:NameOfRepresentative",
+    "代表者氏名",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "水嶋　浩雅"
+   ],
+   [
+    "jplvh_cor:NotesHoldingRatioOfShareCertificatesEtcTextBlock",
+    "欄外注記、株券等保有割合 [テキストブロック]",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "－"
+   ],
+   [
+    "jplvh_cor:NamesEtcOfCreditorsTextBlock",
+    "借入先の名称等 [テキストブロック]",
+    "FilingDateInstant_jplvh010000-lvh_E10670-000FilerLargeVolumeHolder1Member",
+    "－"
+   ]
+  ]
+ }
+]
