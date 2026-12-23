@@ -1,40 +1,26 @@
-import csv, glob, json, os, re, sys, collections
+import base64, concurrent.futures as cf, gzip, json, os, re, sys
 sys.path.insert(0, "src")
-import names as n, stakewatch as sw
+import stakewatch as sw
 key = os.environ["EDINET_API_KEY"]
-rows = []
-with open("codelist/EdinetcodeDlInfo.csv", encoding="cp932", errors="replace") as f:
-    print(next(f).strip()); rows = list(csv.DictReader(f))
-print(len(rows), list(rows[0]))
-by = {r["ＥＤＩＮＥＴコード"].strip(): r for r in rows}
-def show(r): return " | ".join((r.get(k) or "") for k in r)
-tob = [i for f in sorted(glob.glob("data/tob/*.json")) for i in json.load(open(f))]
-bare = sorted({t["target_edinet"] for t in tob if t["target"] == t["target_edinet"]})
-print("== bare targets", len(bare), "in codelist", sum(b in by for b in bare))
-for b in bare: print(b, show(by[b]) if b in by else "NOT IN LIST")
-nocode = {t["target_edinet"] for t in tob if not t["code"]}
-print("== no code", len(nocode), "in list", sum(b in by for b in nocode), "with sec code now", sum(bool((by.get(b) or {}).get("証券コード", "").strip()) for b in nocode))
-N = n.Names(extra_caches=(n.CACHE_BF,))
-h = {}
-for f in sorted(glob.glob("data/filings/*.json")):
-    for i in json.load(open(f)): h[i["doc_id"]] = i
-latest = {}
-for i in sorted(h.values(), key=lambda i: i["submitted"]):
-    if i.get("code") and not sw.check_item(i): latest[N.fix_code(i["code"], i.get("issuer_ja") or i["issuer"])] = i
-en_by_ja = collections.defaultdict(set)
-for r in rows:
-    if (r.get("提出者名（英字）") or "").strip(): en_by_ja[n.ja_key(r["提出者名"])].add(r["提出者名（英字）"].strip())
-miss = [(c, i) for c, i in latest.items() if not N.issuer_en(c, i.get("issuer_ja") or i["issuer"])[0] and not n.is_english(i["issuer"])]
-print("== companies", len(latest), "without english", len(miss))
-for c, i in sorted(miss, key=lambda m: m[1]["submitted"], reverse=True):
-    ja = i.get("issuer_ja") or i["issuer"]; k = n.ja_key(ja)
-    rr = [r for r in rows if n.ja_key(r["提出者名"]) in (k, k.replace("投資証券", ""))]
-    print(c, ja, i["submitted"][:10], "code in list" if c in N.edinet_by_code else "-", "||", "; ".join(show(r) for r in rr[:2]))
-print("== 12/22 docs")
-for m in sw.day_documents("2026-12-22", key):
-    if m.get("docTypeCode") in ("240", "250", "260", "270") or m["docID"] in ("S100ZPPP", "S100ZPN6"): print(json.dumps(m, ensure_ascii=False))
-for d in ("S100ZPF9", "S100ZPPP", "S100ZNRA", "S100ZPJV", "S100ZOS9"):
-    print("==", d)
-    for r in sw.fetch_csv_rows(d, key):
-        e = r.get("要素ID") or ""
-        if re.search(r"HoldingRatio|NameOfIssuer|FilerNameInEnglish|TotalNumberOfStocksEtcHeld|NameOfLargeShare|NameOrTradeName", e): print("  ", e, "|", r.get("コンテキストID"), "|", (r.get("値") or "")[:60])
+def dump(tag, b):
+    s = base64.b64encode(gzip.compress(b, 9)).decode()
+    print("BEGIN-" + tag)
+    for i in range(0, len(s), 4000): print("D:" + s[i:i+4000])
+    print("END-" + tag)
+dump("codelist", open("codelist/EdinetcodeDlInfo.csv", "rb").read())
+metas, out = [], {}
+for d in ("2026-12-21", "2026-12-22", "2026-12-23"):
+    metas += [m for m in sw.day_documents(d, key) if m.get("docTypeCode") in ("350", "360", "240", "250", "260", "270", "280")]
+def one(m):
+    try:
+        rows = sw.fetch_csv_rows(m["docID"], key)
+        return m["docID"], [[r.get("要素ID"), r.get("項目名"), r.get("コンテキストID"), (r.get("値") or "")[:300]] for r in rows
+                if re.search(r"Ratio|InEnglish|PurposeOfHolding|ActOfMaking|NameOfIssuer|SecurityCode|TotalNumberOfStocksEtcHeld|ReasonForFiling|DateWhen|TotalNumberOfHolders|JointHolders", r.get("要素ID") or "")]
+    except Exception as e:
+        return m["docID"], str(e)
+L = [m for m in metas if m["docTypeCode"] in ("350", "360") and m.get("csvFlag") == "1" and m.get("withdrawalStatus") == "0"]
+with cf.ThreadPoolExecutor(3) as ex:
+    out = dict(ex.map(one, L))
+print("docs", len(L), "errors", sum(isinstance(v, str) for v in out.values()))
+dump("metas", json.dumps(metas, ensure_ascii=False).encode())
+dump("rows", json.dumps(out, ensure_ascii=False).encode())
