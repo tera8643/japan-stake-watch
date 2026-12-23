@@ -1061,6 +1061,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V2UW",
+"kind": "initial",
+"issuer_edinet": "E25662",
 "check": null
 },
 {
@@ -1544,7 +1546,7 @@
 "filer": "Team Energy GI",
 "filer_ja": "Team Energy GI株式会社",
 "filer_edinet": "E39664",
-"issuer": "レジル株式会社",
+"issuer": "Rezil Inc.",
 "issuer_ja": "レジル株式会社",
 "purpose_ja": "純投資",
 "code": "A176",
@@ -1555,7 +1557,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V5M3",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39488",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V5IV",
@@ -1658,7 +1662,7 @@
 "filer": "Cool Trust Co., Ltd.",
 "filer_ja": "株式会社クールトラスト",
 "filer_edinet": "E40393",
-"issuer": "東京インフラ・エネルギー投資法人",
+"issuer": "Tokyo Infrastructure Energy Investment Corporation",
 "issuer_ja": "東京インフラ・エネルギー投資法人",
 "purpose_ja": "政策投資",
 "code": "9285",
@@ -1669,6 +1673,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V58N",
+"kind": "initial",
+"issuer_edinet": "E34255",
 "check": null
 },
 {
@@ -2190,17 +2196,20 @@
 "filer": "NITTOC CONSTRUCTION CO., LTD.",
 "filer_ja": "日特建設株式会社",
 "filer_edinet": "E00142",
-"issuer": "麻生フオームクリート株式会社",
+"issuer": "ASO FOAM CRETE Co.,Ltd.",
 "issuer_ja": "麻生フオームクリート株式会社",
 "purpose_ja": "提出者は、発行者の株主を提出者のみとすることを目的とした重要提案行為等を行うことを予定しております。具体的には、発行者の株主を提出者のみとするために、提出者は、下記(6)で定義する本株式譲渡による発行者株式の取得後、会社法（平成17年法律第",
 "code": "1730",
 "ratio": 92.11,
-"ratio_prev": 41.52,
-"change": 50.59,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V5IZ",
+"kind": "initial",
+"issuer_edinet": "E00308",
+"own": 30.12,
 "check": null
 },
 {
@@ -2372,6 +2381,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V4P7",
+"kind": "initial",
+"issuer_edinet": "E02376",
 "check": null
 },
 {
@@ -2836,7 +2847,7 @@
 "filer": "Funato Daichi",
 "filer_ja": "舩渡 大地",
 "filer_edinet": "E39502",
-"issuer": "株式会社ソラコム",
+"issuer": "SORACOM, INC.",
 "issuer_ja": "株式会社ソラコム",
 "purpose_ja": "発行会社の顧問として経営に参加するため、またその経営の安定化を図るために保有",
 "code": "147A",
@@ -2847,7 +2858,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V4DX",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39483",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V58L",
@@ -3797,6 +3810,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V514",
+"kind": "initial",
+"issuer_edinet": "E39677",
+"own": 47.99,
 "check": null
 },
 {
@@ -6940,7 +6956,7 @@
 "filer": "Ryu Jyunsei",
 "filer_ja": "龍 潤生",
 "filer_edinet": "E26234",
-"issuer": "Abalance",
+"issuer": "Abalance Corporation",
 "issuer_ja": "Abalance株式会社",
 "purpose_ja": "経営参加・・・経営者として会社の安定した株主構成に寄与するため",
 "code": "3856",
@@ -6951,6 +6967,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V4GU",
+"kind": "initial",
+"issuer_edinet": "E05713",
 "check": null
 },
 {
@@ -9763,6 +9781,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V3SV",
+"kind": "initial",
+"issuer_edinet": "E40145",
 "check": null
 },
 {
@@ -10086,6 +10106,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V3BG",
+"kind": "initial",
+"issuer_edinet": "E32855",
 "check": null
 },
 {
@@ -10124,7 +10146,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V3V2",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40388",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V3VQ",
@@ -10143,7 +10167,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V3VQ",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40388",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V3VW",
@@ -10200,7 +10226,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V3VR",
-"check": null
+"kind": "change",
+"issuer_edinet": "E32966",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V3HL",
@@ -11397,7 +11425,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V3HP",
-"check": null
+"kind": "change",
+"issuer_edinet": "E37192",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V27W",
@@ -16261,6 +16291,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V0G3",
+"kind": "initial",
+"issuer_edinet": "E00471",
 "check": null
 },
 {
@@ -17420,7 +17452,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V1VD",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40308",
+"own": 67.12,
+"joined": 32.88,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V1N9",
@@ -17762,7 +17798,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V1UU",
-"check": null
+"kind": "change",
+"issuer_edinet": "E03451",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V1ND",
@@ -17990,6 +18028,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V1X8",
+"kind": "initial",
+"issuer_edinet": "E02266",
 "check": null
 },
 {
@@ -18967,7 +19007,7 @@
 "filer": "Sunny Co., Ltd",
 "filer_ja": "株式会社Sunny",
 "filer_edinet": "E40181",
-"issuer": "元旦ビューティ工業株式会社",
+"issuer": "GANTAN BEAUTY INDUSTRY CO.,LTD.",
 "issuer_ja": "元旦ビューティ工業株式会社",
 "purpose_ja": "提出者１は、発行者の完全子会社化を目的とした重要提案行為等を行うことを目的としております。提出者１は、発行者の普通株式（以下「本株式」といいます。）を取得することを目的として、2024年11月14日から2024年12月25日までを買付け等の",
 "code": "5935",
@@ -18978,6 +19018,9 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V0I1",
+"kind": "initial",
+"issuer_edinet": "E01433",
+"own": 50.91,
 "check": null
 },
 {

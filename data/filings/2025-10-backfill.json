@@ -130,7 +130,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WVQZ",
-"check": null
+"kind": "change",
+"issuer_edinet": "E31343",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WXOF",
@@ -700,7 +702,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WXTZ",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40925",
+"own": 20.99,
+"joined": 38.89,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WUUI",
@@ -814,7 +820,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WXV3",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40925",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WXVH",
@@ -833,7 +841,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WXVH",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40925",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WXBY",
@@ -1612,7 +1622,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WWKJ",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40865",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WWRO",
@@ -2448,6 +2460,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WVKR",
+"kind": "initial",
+"issuer_edinet": "E33864",
+"own": 10.12,
 "check": null
 },
 {
@@ -4253,6 +4268,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WWLC",
+"kind": "initial",
+"issuer_edinet": "E02307",
 "check": null
 },
 {
@@ -4272,6 +4289,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WWLO",
+"kind": "initial",
+"issuer_edinet": "E02307",
 "check": null
 },
 {
@@ -8414,7 +8433,9 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WW1R",
-"check": null
+"kind": "change",
+"issuer_edinet": "E32683",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WVY5",
@@ -12765,7 +12786,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WUKD",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00006",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WUSH",
@@ -12860,6 +12883,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WUHU",
+"kind": "initial",
+"issuer_edinet": "E01393",
+"own": 1.4,
 "check": null
 },
 {
@@ -13316,7 +13342,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WUDU",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39009",
+"own": 16.3,
+"joined": 16.02,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WUCE",
@@ -14361,6 +14391,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WOZ1",
+"kind": "initial",
+"issuer_edinet": "E01141",
 "check": null
 },
 {
@@ -14627,6 +14659,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WTXH",
+"kind": "initial",
+"issuer_edinet": "E30466",
+"own": 12.53,
 "check": null
 },
 {
@@ -14646,7 +14681,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WTL8",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02738",
+"own": 15.41,
+"joined": 2.06,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WTYG",
@@ -14754,12 +14793,14 @@
 "purpose_ja": "該当なし。なお、当社が本報告書を提出するに至った経緯は以下のとおり。・当社顧客（個人1名）が第三者からのインターネット取引不正アクセス被害に遭い、8月25日の時点で、発行会社の株式74万6200株（約14.9％）が当該顧客の口座に集まった状",
 "code": "3908",
 "ratio": 14.99,
-"ratio_prev": 0.0,
-"change": 14.99,
+"ratio_prev": null,
+"change": null,
 "purpose": "Other (see original filing)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WTX2",
+"kind": "initial",
+"issuer_edinet": "E31336",
 "check": null
 },
 {
@@ -14912,7 +14953,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WU0F",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40398",
+"own": 26.3,
+"joined": 7.67,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WTY7",
@@ -16451,6 +16496,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WT4I",
+"kind": "initial",
+"issuer_edinet": "E38965",
 "check": null
 },
 {
@@ -17819,6 +17866,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WTTB",
+"kind": "initial",
+"issuer_edinet": "E40929",
 "check": null
 },
 {
@@ -17914,6 +17963,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WTPQ",
+"kind": "initial",
+"issuer_edinet": "E40929",
 "check": null
 },
 {
@@ -18522,6 +18573,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WPLV",
+"kind": "initial",
+"issuer_edinet": "E05487",
+"own": 9.48,
 "check": null
 },
 {
@@ -20460,6 +20514,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WT13",
+"kind": "initial",
+"issuer_edinet": "E03423",
+"own": 7.77,
 "check": null
 },
 {
@@ -20954,6 +21011,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WTJ1",
+"kind": "change",
+"issuer_edinet": "E00545",
 "check": "both below 5%"
 },
 {
@@ -21467,6 +21526,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WS7V",
+"kind": "initial",
+"issuer_edinet": "E31131",
+"own": 14.05,
 "check": null
 },
 {
@@ -22607,7 +22669,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WT4S",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05553",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WSRO",
@@ -23576,6 +23640,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WSPG",
+"kind": "initial",
+"issuer_edinet": "E34729",
+"own": 42.22,
 "check": null
 },
 {

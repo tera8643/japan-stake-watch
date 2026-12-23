@@ -447,12 +447,15 @@
 "purpose_ja": "発行会社の経営の安定化を図るため",
 "code": "419A",
 "ratio": 96.98,
-"ratio_prev": 72.0,
-"change": 24.98,
+"ratio_prev": 97.0,
+"change": -0.02,
 "purpose": "Long-term stable shareholding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WSCZ",
+"kind": "initial",
+"issuer_edinet": "E40981",
+"own": 71.98,
 "check": null
 },
 {
@@ -757,6 +760,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WOL8",
+"kind": "initial",
+"issuer_edinet": "E36223",
+"own": 5.99,
+"joined": 0.11,
 "check": null
 },
 {
@@ -765,7 +772,7 @@
 "filer": "Masakazu Honda",
 "filer_ja": "本多 容和",
 "filer_edinet": "E40997",
-"issuer": "桂川電機株式会社",
+"issuer": "KATSURAGAWA ELECTRIC CO.,LTD.",
 "issuer_ja": "桂川電機株式会社",
 "purpose_ja": "",
 "code": "6416",
@@ -776,6 +783,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WRXX",
+"kind": "change",
+"issuer_edinet": "E02000",
 "check": "both below 5%"
 },
 {
@@ -3702,6 +3711,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WQ7Z",
+"kind": "initial",
+"issuer_edinet": "E00323",
+"own": 4.66,
 "check": null
 },
 {
@@ -6921,17 +6933,20 @@
 "filer": "TAISEI CORPORATION",
 "filer_ja": "大成建設株式会社",
 "filer_edinet": "E00052",
-"issuer": "東洋建設株式会社",
+"issuer": "TOYO CONSTRUCTION CO.,LTD.",
 "issuer_ja": "東洋建設株式会社",
 "purpose_ja": "提出者は、発行者の普通株式（以下「発行者株式」といいます。）の全て（ただし、発行者が所有する自己株式及び共同保有者が所有する発行者株式（以下「本不応募合意株式」といいます。）の全てを除きます。）を取得し、発行者の完全子会社化を目的とした重要",
 "code": "1890",
 "ratio": 81.97,
-"ratio_prev": 20.17,
-"change": 61.8,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WPMK",
+"kind": "initial",
+"issuer_edinet": "E00082",
+"own": 61.78,
 "check": null
 },
 {
@@ -7966,17 +7981,20 @@
 "filer": "AP86 Co., Ltd.",
 "filer_ja": "株式会社AP86",
 "filer_edinet": "E40889",
-"issuer": "日本調剤株式会社",
+"issuer": "NIHON CHOUZAI CO.,LTD.",
 "issuer_ja": "日本調剤株式会社",
 "purpose_ja": "提出者１は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者１は、会社法（平成17年法律第86号。その後の改正を含みます。以下同じです。）第180条に基づき、発行者の普通株式（以下「発行者株式」とい",
 "code": "3341",
 "ratio": 89.12,
-"ratio_prev": 18.81,
-"change": 70.31,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WPLO",
+"kind": "initial",
+"issuer_edinet": "E05422",
+"own": 70.31,
 "check": null
 },
 {
@@ -9847,7 +9865,7 @@
 "filer": "Takeshi Okochi",
 "filer_ja": "大垣内 剛",
 "filer_edinet": "E31759",
-"issuer": "株式会社アクアライン",
+"issuer": "Aqualine Ltd.",
 "issuer_ja": "株式会社アクアライン",
 "purpose_ja": "発行会社の創業者であり、安定株主として長期保有しております。",
 "code": "6173",
@@ -9858,6 +9876,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WKUZ",
+"kind": "initial",
+"issuer_edinet": "E31694",
 "check": null
 },
 {
@@ -9877,6 +9897,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WNTM",
+"kind": "initial",
+"issuer_edinet": "E01717",
+"own": 3.54,
 "check": null
 },
 {
@@ -10086,6 +10109,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WPR0",
+"kind": "initial",
+"issuer_edinet": "E05630",
 "check": null
 },
 {
@@ -19542,12 +19567,16 @@
 "purpose_ja": "安定株主として長期保有",
 "code": "3723",
 "ratio": 61.32,
-"ratio_prev": 40.47,
-"change": 20.85,
+"ratio_prev": null,
+"change": null,
 "purpose": "Long-term stable shareholding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WPVH",
+"kind": "initial",
+"issuer_edinet": "E05360",
+"own": 10.41,
+"joined": 10.45,
 "check": null
 },
 {
@@ -19746,17 +19775,20 @@
 "filer": "Uemura Corp.",
 "filer_ja": "株式会社ウエムラ",
 "filer_edinet": "E40873",
-"issuer": "コーアツ工業株式会社",
+"issuer": "KOATSU KOGYO CO., LTD.",
 "issuer_ja": "コーアツ工業株式会社",
 "purpose_ja": "提出者１は、発行者の普通株式（以下「発行者株式」といいます。）を非公開化することを目的とした重要提案行為等を行うことを予定しています。具体的には、提出者１は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき、発行",
 "code": "1743",
 "ratio": 83.2,
-"ratio_prev": 8.93,
-"change": 74.27,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WP38",
+"kind": "initial",
+"issuer_edinet": "E00299",
+"own": 53.24,
 "check": null
 },
 {
@@ -19841,7 +19873,7 @@
 "filer": "ACTWELL LLC",
 "filer_ja": "ACTWELL合同会社",
 "filer_edinet": "E38859",
-"issuer": "株式会社クラダシ",
+"issuer": "KURADASHI.Co.,Ltd.",
 "issuer_ja": "株式会社クラダシ",
 "purpose_ja": "代表社員が発行会社の取締役であり、安定株主として保有しております。",
 "code": "5884",
@@ -19852,7 +19884,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WQ1M",
-"check": null
+"kind": "change",
+"issuer_edinet": "E38682",
+"own": 4.74,
+"joined": 1.51,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WPNJ",
@@ -20897,7 +20933,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WP1T",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00545",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WOXS",
@@ -20981,17 +21019,20 @@
 "filer": "NTT DOCOMO, INC.",
 "filer_ja": "株式会社NTTドコモ",
 "filer_edinet": "E04463",
-"issuer": "CARTA HOLDINGS",
+"issuer": "CARTA HOLDINGS, INC.",
 "issuer_ja": "株式会社CARTA HOLDINGS",
 "purpose_ja": "提出者１は、発行者の非公開化を目的とした重要提案行為等を行う予定です。具体的には、提出者１は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき発行者の株主を提出者１及び提出者２のみとすることを目的とした発行者の普",
 "code": "3688",
 "ratio": 90.75,
-"ratio_prev": 53.13,
-"change": 37.62,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WPHS",
+"kind": "initial",
+"issuer_edinet": "E22007",
+"own": 37.75,
 "check": null
 },
 {
@@ -22316,12 +22357,14 @@
 "purpose_ja": "純投資及び状況に応じて重要提案行為等を行うこと。",
 "code": "6727",
 "ratio": 5.05,
-"ratio_prev": 0.0,
-"change": 5.05,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WOWU",
+"kind": "initial",
+"issuer_edinet": "E02059",
 "check": null
 },
 {
@@ -22664,6 +22707,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WOMF",
+"kind": "initial",
+"issuer_edinet": "E00196",
+"own": 3.33,
 "check": null
 },
 {
@@ -22892,6 +22938,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WNSF",
+"kind": "initial",
+"issuer_edinet": "E01393",
+"own": 1.4,
 "check": null
 },
 {
@@ -23014,17 +23063,20 @@
 "filer": "AP78 Co., Ltd.",
 "filer_ja": "株式会社AP78",
 "filer_edinet": "E40887",
-"issuer": "古河電池株式会社",
+"issuer": "The Furukawa Battery Co.,Ltd.",
 "issuer_ja": "古河電池株式会社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下「会社法」といいます。）第180条に基づき発行者の普通株式（以下「発行者株式",
 "code": "6937",
 "ratio": 90.38,
-"ratio_prev": 57.26,
-"change": 33.12,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WOQM",
+"kind": "initial",
+"issuer_edinet": "E01917",
+"own": 33.12,
 "check": null
 },
 {
@@ -25180,7 +25232,7 @@
 "filer": "Hankyu Hanshin Properties Corp.",
 "filer_ja": "阪急阪神不動産株式会社",
 "filer_edinet": "E33893",
-"issuer": "阪急阪神リート投資法人",
+"issuer": "Hankyu Hanshin REIT, Inc.",
 "issuer_ja": "阪急阪神リート投資法人",
 "purpose_ja": "発行者の資産運用会社の親会社として、スポンサーサポート姿勢を明確化することを目的として保有しております。",
 "code": "8977",
@@ -25191,6 +25243,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WLFT",
+"kind": "initial",
+"issuer_edinet": "E14207",
 "check": null
 },
 {
@@ -28212,6 +28266,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WMOM",
+"kind": "initial",
+"issuer_edinet": "E03306",
 "check": null
 },
 {
@@ -30163,12 +30219,14 @@
 "purpose_ja": "発行会社の株式にかかる配当金を、学術研究・教育・社会福祉事業のための助成に当てる。長期保有目的である。",
 "code": "209A",
 "ratio": 27.31,
-"ratio_prev": 0.0,
-"change": 27.31,
+"ratio_prev": null,
+"change": null,
 "purpose": "Long-term stable shareholding",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WN3F",
+"kind": "initial",
+"issuer_edinet": "E39753",
 "check": null
 },
 {
@@ -31157,7 +31215,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WMJD",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02377",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WN8G",
@@ -31493,12 +31553,14 @@
 "purpose_ja": "純投資",
 "code": "3070",
 "ratio": 10.51,
-"ratio_prev": 0.0,
-"change": 10.51,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WMMT",
+"kind": "initial",
+"issuer_edinet": "E03004",
 "check": null
 },
 {
@@ -31727,7 +31789,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WMV5",
-"check": null
+"kind": "change",
+"issuer_edinet": "E31817",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WMWX",
@@ -31955,6 +32019,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WLQ9",
+"kind": "initial",
+"issuer_edinet": "E04246",
+"own": 2.89,
 "check": null
 },
 {
@@ -32134,17 +32201,20 @@
 "filer": "PCGVI-1 Inc.",
 "filer_ja": "PCGVIー1株式会社",
 "filer_edinet": "E40831",
-"issuer": "株式会社DDグループ",
+"issuer": "DD GROUP Co.,Ltd.",
 "issuer_ja": "株式会社DDグループ",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者は、発行者の普通株式（以下「本株式」といいます。）を取得することを目的として、2025年７月15日から2025年８月27日までを買付け等の期間とする公開",
 "code": "3073",
 "ratio": 85.66,
-"ratio_prev": 8.06,
-"change": 77.6,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WLNO",
+"kind": "initial",
+"issuer_edinet": "E05673",
+"own": 77.6,
 "check": null
 },
 {
@@ -33969,6 +34039,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WKCI",
+"kind": "initial",
+"issuer_edinet": "E31748",
 "check": null
 },
 {

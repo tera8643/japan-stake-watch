@@ -263,7 +263,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YZHH",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00885",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YZKJ",
@@ -751,12 +753,14 @@
 "purpose_ja": "純投資、および事業およびコーポレート・ガバナンスの状況に応じて、役員候補者の指名を含む、会社の経営に関する重要提案を行う場合があります。また、保有者の関係者が当該上場会社の役員に就任する可能性があります。",
 "code": "2338",
 "ratio": 21.34,
-"ratio_prev": 0.0,
-"change": 21.34,
+"ratio_prev": null,
+"change": null,
 "purpose": "Engagement / dialogue with management",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YZGS",
+"kind": "initial",
+"issuer_edinet": "E05315",
 "check": null
 },
 {
@@ -1150,12 +1154,14 @@
 "purpose_ja": "純投資、および事業およびコーポレート・ガバナンスの状況に応じて、役員候補者の指名を含む、会社の経営に関する重要提案を行う可能性があります。また、保有者の関係者が当該上場会社の役員に就任する可能性があります。",
 "code": "2338",
 "ratio": 21.34,
-"ratio_prev": 0.0,
-"change": 21.34,
+"ratio_prev": null,
+"change": null,
 "purpose": "Engagement / dialogue with management",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YZPI",
+"kind": "initial",
+"issuer_edinet": "E05315",
 "check": null
 },
 {
@@ -1346,7 +1352,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YZ5P",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05369",
+"own": 20.32,
+"joined": 18.7,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YZ0C",
@@ -2214,12 +2224,15 @@
 "purpose_ja": "純投資及び発行者の企業価値向上を目的として重要提案行為等を行うこと",
 "code": "3944",
 "ratio": 5.12,
-"ratio_prev": 0.0,
-"change": 5.12,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YYPA",
+"kind": "initial",
+"issuer_edinet": "E00664",
+"own": 3.42,
 "check": null
 },
 {
@@ -5045,12 +5058,14 @@
 "purpose_ja": "日東製網株式会社と取引関係にある企業が日東製網株式会社株式の取得により、相互間の取引関係の増進に寄与する。",
 "code": "3524",
 "ratio": 8.24,
-"ratio_prev": 0.0,
-"change": 8.24,
+"ratio_prev": null,
+"change": null,
 "purpose": "Strategic / business-relationship holding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YY2O",
+"kind": "initial",
+"issuer_edinet": "E00578",
 "check": null
 },
 {
@@ -8281,6 +8296,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YXQW",
+"kind": "initial",
+"issuer_edinet": "E00431",
+"own": 41.86,
 "check": null
 },
 {
@@ -8636,12 +8654,15 @@
 "purpose_ja": "純投資及び発行者の企業価値向上を目的として重要提案行為等を行うこと",
 "code": "5997",
 "ratio": 5.3,
-"ratio_prev": 0.0,
-"change": 5.3,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YXK0",
+"kind": "initial",
+"issuer_edinet": "E01431",
+"own": 4.95,
 "check": null
 },
 {
@@ -10295,6 +10316,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YSKP",
+"kind": "initial",
+"issuer_edinet": "E05215",
+"own": 6.82,
+"joined": 0.52,
 "check": null
 },
 {
@@ -12493,12 +12518,15 @@
 "purpose_ja": "株式の追加取得または売却の可能性について：提出者として発行会社の株価が割安であると判断した場合、今後3ヶ月以内で5％超保有割合を増加する株式取得を行う可能性がある。当該増加は市場内外における取引を通じた取得を想定しており、買付時期・価格・数",
 "code": "4767",
 "ratio": 5.37,
-"ratio_prev": 0.0,
-"change": 5.37,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YVSP",
+"kind": "initial",
+"issuer_edinet": "E05100",
+"own": 2.18,
 "check": null
 },
 {
@@ -13297,6 +13325,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YS6A",
+"kind": "initial",
+"issuer_edinet": "E27585",
 "check": null
 },
 {
@@ -13856,17 +13886,20 @@
 "filer": "Terra Co., Ltd.",
 "filer_ja": "テラ株式会社",
 "filer_edinet": "E41930",
-"issuer": "サツドラホールディングス株式会社",
+"issuer": "SATUDORA HOLDINGS CO.,LTD.",
 "issuer_ja": "サツドラホールディングス株式会社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下同じです。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいま",
 "code": "3544",
 "ratio": 86.23,
-"ratio_prev": 34.94,
-"change": 51.29,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YUJZ",
+"kind": "initial",
+"issuer_edinet": "E32381",
+"own": 51.21,
 "check": null
 },
 {
@@ -15419,12 +15452,15 @@
 "purpose_ja": "政策保有 (顧客たる新和海運からの出資要請)",
 "code": "9110",
 "ratio": 26.92,
-"ratio_prev": 26.7,
-"change": 0.22,
+"ratio_prev": null,
+"change": null,
 "purpose": "Strategic / business-relationship holding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YUVC",
+"kind": "initial",
+"issuer_edinet": "E04239",
+"own": 0.22,
 "check": null
 },
 {
@@ -15729,6 +15765,8 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YTQN",
+"kind": "initial",
+"issuer_edinet": "E01005",
 "check": null
 },
 {
@@ -15767,6 +15805,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YUBJ",
+"kind": "initial",
+"issuer_edinet": "E33557",
+"own": 19.5,
 "check": null
 },
 {
@@ -15919,6 +15960,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YSC0",
+"kind": "initial",
+"issuer_edinet": "E02952",
 "check": null
 },
 {
@@ -18798,15 +18841,18 @@
 "filer_edinet": "E06485",
 "issuer": "Idemitsu Kosan Co.,Ltd.",
 "issuer_ja": "出光興産株式会社",
-"purpose_ja": "証券業務に係る商品在庫、及び累積投資業務の運営目的として保有している。",
+"purpose_ja": "信託財産の運用として保有している。",
 "code": "5019",
 "ratio": 4.47,
 "ratio_prev": 5.47,
 "change": -1.0,
-"purpose": "Securities business (trading inventory / stock lending)",
+"purpose": "Held as trustee (trust assets)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YU85",
+"kind": "initial",
+"issuer_edinet": "E01084",
+"own": 4.47,
 "check": null
 },
 {
@@ -20791,17 +20837,19 @@
 "filer": "SN Holdings Ltd.",
 "filer_ja": "エス・エヌ・ホールディングス有限会社",
 "filer_edinet": "E40464",
-"issuer": "株式会社ブッキングリゾート",
+"issuer": "Booking Resort Co., Ltd.",
 "issuer_ja": "株式会社ブッキングリゾート",
 "purpose_ja": "経営の安定を図る安定株主として保有しており、重要提案行為等を行う予定はありません。",
 "code": "324A",
 "ratio": 31.46,
 "ratio_prev": 32.48,
 "change": -1.02,
-"purpose": "May make proposals to management",
-"activist_flag": true,
+"purpose": "Long-term stable shareholding",
+"activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YRQR",
+"kind": "initial",
+"issuer_edinet": "E40334",
 "check": null
 },
 {

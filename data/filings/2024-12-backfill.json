@@ -2372,6 +2372,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V09B",
+"kind": "initial",
+"issuer_edinet": "E35821",
+"own": 29.1,
 "check": null
 },
 {
@@ -2486,7 +2489,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V0CL",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40130",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V08Z",
@@ -2543,6 +2548,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V0CR",
+"kind": "change",
+"issuer_edinet": "E00688",
+"own": 2.4,
+"joined": 2.17,
 "check": "both below 5%"
 },
 {
@@ -2847,7 +2856,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V0L5",
-"check": null
+"kind": "change",
+"issuer_edinet": "E38373",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V0LJ",
@@ -2866,7 +2877,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V0LJ",
-"check": null
+"kind": "change",
+"issuer_edinet": "E38373",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100V0KK",
@@ -3007,17 +3020,20 @@
 "filer": "T Corporation Co.,Ltd.",
 "filer_ja": "株式会社Tコーポレーション",
 "filer_edinet": "E40191",
-"issuer": "大和重工株式会社",
+"issuer": "Daiwa Heavy Industry Co.,Ltd.",
 "issuer_ja": "大和重工株式会社",
 "purpose_ja": "提出者1は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者1は、発行者の普通株式（以下「発行者株式」といいます。）を取得することを目的として、令和6年11月12日から同年12月23日までを買付け等の期間とする",
 "code": "5610",
 "ratio": 85.62,
-"ratio_prev": 17.76,
-"change": 67.86,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V0B8",
+"kind": "initial",
+"issuer_edinet": "E01238",
+"own": 60.98,
 "check": null
 },
 {
@@ -3797,6 +3813,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100UZV2",
+"kind": "initial",
+"issuer_edinet": "E03740",
 "check": null
 },
 {
@@ -4101,7 +4119,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100UZ0F",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02425",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100UYWO",
@@ -4228,12 +4248,15 @@
 "purpose_ja": "提出者1は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者1は、2025年3月開催予定の2024年12月期に係る発行者の定時株主総会（以下「本定時株主総会」といいます。）において、会社法（平成17",
 "code": "9260",
 "ratio": 92.18,
-"ratio_prev": 43.45,
-"change": 48.73,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100UYW5",
+"kind": "initial",
+"issuer_edinet": "E33381",
+"own": 20.62,
 "check": null
 },
 {
@@ -5070,7 +5093,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100UZ23",
-"check": null
+"kind": "change",
+"issuer_edinet": "E04342",
+"own": 7.24,
+"joined": 1.14,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100UZEL",
@@ -5121,12 +5148,14 @@
 "purpose_ja": "純投資",
 "code": "3981",
 "ratio": 5.63,
-"ratio_prev": 0.0,
-"change": 5.63,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100UZLO",
+"kind": "initial",
+"issuer_edinet": "E32992",
 "check": null
 },
 {

@@ -35,6 +35,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XNCF",
+"kind": "initial",
+"issuer_edinet": "E03496",
+"own": 9.27,
 "check": null
 },
 {
@@ -491,7 +494,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XNDY",
-"check": null
+"kind": "change",
+"issuer_edinet": "E41266",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XNWR",
@@ -2125,6 +2130,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XKEJ",
+"kind": "initial",
+"issuer_edinet": "E41318",
 "check": null
 },
 {
@@ -3544,12 +3551,15 @@
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者は、発行者の普通株式（以下「発行者株式」といいます。）及び新株予約権（以下「発行者新株予約権」といいます。）を取得することを目的として、2026年１月2",
 "code": "7105",
 "ratio": 81.28,
-"ratio_prev": 64.5,
-"change": 16.78,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XMXP",
+"kind": "initial",
+"issuer_edinet": "E02136",
+"own": 16.9,
 "check": null
 },
 {
@@ -7046,6 +7056,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XF7F",
+"kind": "initial",
+"issuer_edinet": "E01677",
+"own": 5.4,
 "check": null
 },
 {
@@ -7939,6 +7952,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XME3",
+"kind": "initial",
+"issuer_edinet": "E00006",
 "check": null
 },
 {
@@ -9858,7 +9873,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XLPA",
-"check": null
+"kind": "change",
+"issuer_edinet": "E36653",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XLL7",
@@ -10626,17 +10643,20 @@
 "filer": "SOMPO Light Vortex Inc.",
 "filer_ja": "SOMPO Light Vortex株式会社",
 "filer_edinet": "E38648",
-"issuer": "株式会社農業総合研究所",
+"issuer": "Nousouken Corporation",
 "issuer_ja": "株式会社農業総合研究所",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行う予定です。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいます。）の併合（以下「本株式併",
 "code": "3541",
 "ratio": 92.73,
-"ratio_prev": 16.99,
-"change": 75.74,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XLA2",
+"kind": "initial",
+"issuer_edinet": "E32351",
+"own": 75.37,
 "check": null
 },
 {
@@ -11747,7 +11767,7 @@
 "filer": "SHINYA ISHII",
 "filer_ja": "石井 進也",
 "filer_edinet": "E30135",
-"issuer": "エンカレッジ・テクノロジ株式会社",
+"issuer": "Encourage Technologies Co.,Ltd.",
 "issuer_ja": "エンカレッジ・テクノロジ株式会社",
 "purpose_ja": "発行会社の創業者且つ代表取締役社長であり、経営の参画及び経営の安定を図るため保有しております。",
 "code": "3682",
@@ -11758,6 +11778,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XKZW",
+"kind": "initial",
+"issuer_edinet": "E30085",
 "check": null
 },
 {
@@ -12423,6 +12445,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XJWS",
+"kind": "initial",
+"issuer_edinet": "E00868",
 "check": null
 },
 {
@@ -13077,7 +13101,7 @@
 "filer": "NIPPON EXPRESS HOLDINGS, INC.",
 "filer_ja": "NIPPON EXPRESSホールディングス株式会社",
 "filer_edinet": "E36706",
-"issuer": "日本パレットプール株式会社",
+"issuer": "NIPPON PALLET POOL CO.,LTD.",
 "issuer_ja": "日本パレットプール株式会社",
 "purpose_ja": "主に自動車事業に係る営業取引維持・強化のために保有しておりますが、（６）「当該株券等に関する担保契約等重要な契約」に記載のとおり、2026年1月30日付で、日本パレットレンタル株式会社（以下「公開買付者」という）との間で公開買付応募契約を締",
 "code": "4690",
@@ -13088,6 +13112,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XHAH",
+"kind": "initial",
+"issuer_edinet": "E05001",
 "check": null
 },
 {
@@ -13145,7 +13171,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XJWY",
-"check": null
+"kind": "change",
+"issuer_edinet": "E41187",
+"own": 35.04,
+"joined": 40.4,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XK4G",
@@ -13647,7 +13677,7 @@
 "filer": "ARTS-4 Co., Ltd.",
 "filer_ja": "ARTS-4株式会社",
 "filer_edinet": "E40984",
-"issuer": "澤藤電機株式会社",
+"issuer": "SAWAFUJI ELECTRIC CO.,LTD.",
 "issuer_ja": "澤藤電機株式会社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき発行者の普通株式（以下「発行者株式」といいます。）の併合（以",
 "code": "6901",
@@ -13658,6 +13688,9 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XKDS",
+"kind": "initial",
+"issuer_edinet": "E01885",
+"own": 56.56,
 "check": null
 },
 {
@@ -14217,17 +14250,20 @@
 "filer": "NIPPON LIFE INSURANCE COMPANY",
 "filer_ja": "日本生命保険相互会社",
 "filer_edinet": "E06125",
-"issuer": "メディカル・データ・ビジョン株式会社",
+"issuer": "Medical Data Vision Co.,Ltd.",
 "issuer_ja": "メディカル・データ・ビジョン株式会社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下同じです。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいま",
 "code": "3902",
 "ratio": 86.41,
-"ratio_prev": 36.24,
-"change": 50.17,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XK0W",
+"kind": "initial",
+"issuer_edinet": "E31056",
+"own": 50.17,
 "check": null
 },
 {
@@ -17116,6 +17152,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XH5Z",
+"kind": "change",
+"issuer_edinet": "E32642",
 "check": "both below 5%"
 },
 {
@@ -17211,7 +17249,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XJDM",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40323",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XIU0",
@@ -20023,6 +20063,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XJ2I",
+"kind": "initial",
+"issuer_edinet": "E02922",
 "check": null
 },
 {
@@ -21562,6 +21604,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XIXM",
+"kind": "initial",
+"issuer_edinet": "E36421",
+"own": 30.39,
 "check": null
 },
 {
@@ -22216,17 +22261,21 @@
 "filer": "CORE Inc.",
 "filer_ja": "株式会社CORE",
 "filer_edinet": "E40851",
-"issuer": "太平洋工業株式会社",
+"issuer": "PACIFIC INDUSTRIAL CO.,LTD.",
 "issuer_ja": "太平洋工業株式会社",
 "purpose_ja": "提出者１は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者１は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき、本公開買付け（以下に定義します。）の終了後に行われる本株式併合（以",
 "code": "7250",
 "ratio": 73.48,
-"ratio_prev": 17.13,
-"change": 56.35,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XHS2",
+"kind": "initial",
+"issuer_edinet": "E02178",
+"own": 52.09,
+"joined": 4.38,
 "check": null
 },
 {

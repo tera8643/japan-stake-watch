@@ -5,7 +5,7 @@
 "filer": "Heights Capital Management, Inc.",
 "filer_ja": "ハイツ・キャピタル・マネジメント・インク",
 "filer_edinet": "E34539",
-"issuer": "ステラファーマ株式会社",
+"issuer": "STELLA PHARMA CORPORATION",
 "issuer_ja": "ステラファーマ株式会社",
 "purpose_ja": "純投資（提出者は投資一任契約に基づき投資権限を有する）",
 "code": "4888",
@@ -16,7 +16,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YM3G",
-"check": null
+"kind": "change",
+"issuer_edinet": "E35496",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YLSU",
@@ -1981,17 +1983,21 @@
 "filer": "EDIAND CORPORATION",
 "filer_ja": "株式会社EDIAND",
 "filer_edinet": "E41803",
-"issuer": "日新商事株式会社",
+"issuer": "NISSIN SHOJI CO., LTD.",
 "issuer_ja": "日新商事株式会社",
 "purpose_ja": "提出者１は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しており、発行者の普通株式（以下「本株式」といいます。）を取得することを目的として、2026年５月12日から2026年６月22日までを買付け等の期間とする公開買付け（以下",
 "code": "7490",
 "ratio": 80.01,
-"ratio_prev": 15.0,
-"change": 65.01,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YLK1",
+"kind": "initial",
+"issuer_edinet": "E02845",
+"own": 51.59,
+"joined": 0.39,
 "check": null
 },
 {
@@ -2087,6 +2093,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YIDA",
+"kind": "initial",
+"issuer_edinet": "E01176",
 "check": null
 },
 {
@@ -2657,6 +2665,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YIUX",
+"kind": "initial",
+"issuer_edinet": "E38373",
 "check": null
 },
 {
@@ -8118,7 +8128,7 @@
 "filer": "FIL Investments (Japan) Limited",
 "filer_ja": "フィデリティ投信株式会社",
 "filer_edinet": "E12481",
-"issuer": "株式会社ココナラ",
+"issuer": "coconala Inc.",
 "issuer_ja": "株式会社ココナラ",
 "purpose_ja": "顧客の財産を投資信託約款および投資一任契約等に基づき運用するために保有。しかしながら、当該保有証券の名義人は弊社ではなく、顧客の選択した銀行等（カストディアンバンク又は信託銀行等）になります。",
 "code": "4176",
@@ -8129,7 +8139,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YEGY",
-"check": null
+"kind": "change",
+"issuer_edinet": "E36351",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YGBG",
@@ -19043,7 +19055,7 @@
 "filer": "FMR LLC",
 "filer_ja": "FMR LLC",
 "filer_edinet": "E12208",
-"issuer": "MCJ",
+"issuer": "MCJ Co., Ltd.",
 "issuer_ja": "株式会社MCJ",
 "purpose_ja": "顧客の財産を信託証書および契約等に基づき運用するために保有。しかしながら、当該保有証券の名義人は弊社ではなく、顧客の選択した銀行（カストディアンバンク）等になります。",
 "code": "6670",
@@ -19054,7 +19066,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YB6A",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02090",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YBC2",
@@ -22816,6 +22830,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YB1N",
+"kind": "initial",
+"issuer_edinet": "E36398",
 "check": null
 },
 {
@@ -24203,7 +24219,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YA64",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02761",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YA95",
@@ -25723,7 +25741,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y9D7",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39161",
+"own": 3.84,
+"joined": 1.19,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YAHH",
@@ -28326,7 +28348,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y9JF",
-"check": null
+"kind": "change",
+"issuer_edinet": "E04988",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Y9KM",
@@ -28706,7 +28730,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y9L3",
-"check": null
+"kind": "change",
+"issuer_edinet": "E04032",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Y9SU",
@@ -30701,6 +30727,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y96A",
+"kind": "initial",
+"issuer_edinet": "E02049",
 "check": null
 },
 {
@@ -32658,7 +32686,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y985",
-"check": null
+"kind": "change",
+"issuer_edinet": "E01508",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Y910",
@@ -39175,6 +39205,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y87D",
+"kind": "initial",
+"issuer_edinet": "E35879",
+"own": 27.61,
 "check": null
 },
 {
@@ -41227,6 +41260,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y84W",
+"kind": "initial",
+"issuer_edinet": "E03434",
+"own": 0.13,
+"joined": 3.8,
 "check": null
 },
 {

@@ -3634,17 +3634,20 @@
 "filer": "K.K. BCJ-110",
 "filer_ja": "株式会社BCJ-110",
 "filer_edinet": "E41975",
-"issuer": "イーソル株式会社",
+"issuer": "eSOL Co.,Ltd.",
 "issuer_ja": "イーソル株式会社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者は、発行者の普通株式（以下「本株式」といいます。）を取得することを目的として、2026年９月２日から2026年10月19日までを買付け等の期間とする公開",
 "code": "4420",
 "ratio": 76.85,
-"ratio_prev": 7.05,
-"change": 69.8,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZA0Z",
+"kind": "initial",
+"issuer_edinet": "E34321",
+"own": 63.8,
 "check": null
 },
 {
@@ -7141,7 +7144,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z1QI",
-"check": null
+"kind": "change",
+"issuer_edinet": "E01394",
+"own": 0.06,
+"joined": 5.29,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Z92U",
@@ -7379,15 +7386,18 @@
 "filer_edinet": "E06485",
 "issuer": "DeNA Co., Ltd",
 "issuer_ja": "株式会社ディー・エヌ・エー",
-"purpose_ja": "証券業務に係る商品在庫として保有している。",
+"purpose_ja": "信託財産の運用として保有している。",
 "code": "2432",
 "ratio": 5.38,
 "ratio_prev": 5.42,
 "change": -0.04,
-"purpose": "Securities business (trading inventory / stock lending)",
+"purpose": "Held as trustee (trust assets)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z8YE",
+"kind": "initial",
+"issuer_edinet": "E05460",
+"own": 4.9,
 "check": null
 },
 {
@@ -7588,15 +7598,18 @@
 "filer_edinet": "E06485",
 "issuer": "NIPPON KODOSHI CORPORATION",
 "issuer_ja": "ニッポン高度紙工業株式会社",
-"purpose_ja": "証券業務に係る商品在庫、及び累積投資業務の運営目的として保有している。",
+"purpose_ja": "信託財産の運用として保有している。",
 "code": "3891",
 "ratio": 7.51,
 "ratio_prev": 9.2,
 "change": -1.69,
-"purpose": "Securities business (trading inventory / stock lending)",
+"purpose": "Held as trustee (trust assets)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z8YV",
+"kind": "initial",
+"issuer_edinet": "E00685",
+"own": 6.72,
 "check": null
 },
 {
@@ -9706,6 +9719,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z8T8",
+"kind": "initial",
+"issuer_edinet": "E02459",
 "check": null
 },
 {
@@ -9877,6 +9892,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z70K",
+"kind": "initial",
+"issuer_edinet": "E07604",
+"own": 11.59,
+"joined": 11.69,
 "check": null
 },
 {
@@ -9972,6 +9991,9 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z947",
+"kind": "initial",
+"issuer_edinet": "E02414",
+"own": 43.29,
 "check": null
 },
 {
@@ -14982,12 +15004,16 @@
 "purpose_ja": "提出者１及び提出者２（以下「提出者ら」といいます。）は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者らは、発行者の普通株式（以下「発行者株式」といいます。）を取得することを目的として、2026年８月４日から",
 "code": "3276",
 "ratio": 85.4,
-"ratio_prev": 24.83,
-"change": 60.57,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z7C2",
+"kind": "initial",
+"issuer_edinet": "E25870",
+"own": 25.55,
+"joined": 25.55,
 "check": null
 },
 {
@@ -16217,12 +16243,15 @@
 "purpose_ja": "純投資を目的として保有している。発行者との対話を通じて経営方針等への理解を深め、必要に応じて経営に関する提言を行う可能性がある。現時点で、重要提案行為等を行う具体的な予定はない。",
 "code": "6771",
 "ratio": 5.18,
-"ratio_prev": 0.0,
-"change": 5.18,
-"purpose": "May make proposals to management",
-"activist_flag": true,
+"ratio_prev": null,
+"change": null,
+"purpose": "Pure investment",
+"activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6HQ",
+"kind": "initial",
+"issuer_edinet": "E01819",
+"own": 4.22,
 "check": null
 },
 {
@@ -20897,6 +20926,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z66X",
+"kind": "initial",
+"issuer_edinet": "E34748",
 "check": null
 },
 {
@@ -21011,7 +21042,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6KA",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02836",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Z6AN",
@@ -22892,7 +22925,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6D3",
-"check": null
+"kind": "change",
+"issuer_edinet": "E34352",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Z5EU",

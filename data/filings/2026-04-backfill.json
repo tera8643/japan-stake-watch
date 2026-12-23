@@ -979,12 +979,14 @@
 "purpose_ja": "純投資及び状況に応じて重要提案行為等を行うこと。",
 "code": "3921",
 "ratio": 5.0,
-"ratio_prev": 0.0,
-"change": 5.0,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y1RD",
+"kind": "initial",
+"issuer_edinet": "E31902",
 "check": null
 },
 {
@@ -2024,12 +2026,14 @@
 "purpose_ja": "純投資および将来的なアライアンスの検討",
 "code": "7256",
 "ratio": 6.77,
-"ratio_prev": 0.0,
-"change": 6.77,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y0VA",
+"kind": "initial",
+"issuer_edinet": "E02174",
 "check": null
 },
 {
@@ -5146,7 +5150,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XZHG",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00027",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Y003",
@@ -5184,7 +5190,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XZHH",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05645",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XZHL",
@@ -5222,7 +5230,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XZHO",
-"check": null
+"kind": "change",
+"issuer_edinet": "E01932",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XZHK",
@@ -5241,7 +5251,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XZHK",
-"check": null
+"kind": "change",
+"issuer_edinet": "E35483",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Y044",
@@ -11706,7 +11718,7 @@
 {
 "doc_id": "S100XZ75",
 "submitted": "2026-04-15 16:41",
-"filer": "Kjoji Okumura",
+"filer": "Koji Okumura",
 "filer_ja": "奥村 浩士",
 "filer_edinet": "E21505",
 "issuer": "Nippon Shikizai, Inc.",
@@ -11720,6 +11732,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XZ75",
+"kind": "change",
+"issuer_edinet": "E01040",
 "check": "both below 5%"
 },
 {
@@ -11910,6 +11924,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XYF6",
+"kind": "initial",
+"issuer_edinet": "E05283",
+"own": 24.48,
+"joined": 3.85,
 "check": null
 },
 {
@@ -12029,7 +12047,7 @@
 {
 "doc_id": "S100XY4K",
 "submitted": "2026-04-10 12:48",
-"filer": "Hashimoto shun",
+"filer": "Shun Hashimoto",
 "filer_ja": "橋本舜",
 "filer_edinet": "E38090",
 "issuer": "BASE FOOD, Inc.",
@@ -12043,6 +12061,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XY4K",
+"kind": "initial",
+"issuer_edinet": "E38104",
 "check": null
 },
 {
@@ -12480,6 +12500,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XX5V",
+"kind": "initial",
+"issuer_edinet": "E00570",
 "check": null
 },
 {
@@ -12879,7 +12901,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XYHV",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00570",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XYH2",
@@ -13392,6 +13416,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XLPU",
+"kind": "initial",
+"issuer_edinet": "E25620",
 "check": null
 },
 {
@@ -13989,17 +14015,20 @@
 "filer": "IAPF3 Co., Ltd.",
 "filer_ja": "IAPF3株式会社",
 "filer_edinet": "E41454",
-"issuer": "株式会社ワットマン",
+"issuer": "WATT MANN CO., LTD.",
 "issuer_ja": "株式会社ワットマン",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下「会社法」といいます。）第180条に基づき、発行者の普通株式（以下「発行者株",
 "code": "9927",
 "ratio": 92.03,
-"ratio_prev": 19.7,
-"change": 72.33,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XWKT",
+"kind": "initial",
+"issuer_edinet": "E03186",
+"own": 68.81,
 "check": null
 },
 {
@@ -14773,12 +14802,15 @@
 "purpose_ja": "発行者との資本業務提携",
 "code": "3672",
 "ratio": 70.47,
-"ratio_prev": 70.47,
-"change": 0.0,
+"ratio_prev": null,
+"change": null,
 "purpose": "Capital / business alliance",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XXJW",
+"kind": "initial",
+"issuer_edinet": "E27280",
+"own": 25.54,
 "check": null
 },
 {
@@ -15585,7 +15617,7 @@
 "filer": "SBI Non-Bank Holdings Co., Ltd.",
 "filer_ja": "SBIノンバンクホールディングス株式会社",
 "filer_edinet": "E38010",
-"issuer": "SBIリーシングサービス株式会社",
+"issuer": "SBI Leasing Services Co., Ltd.",
 "issuer_ja": "SBIリーシングサービス株式会社",
 "purpose_ja": "安定株主として保有",
 "code": "5834",
@@ -15596,6 +15628,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XXR4",
+"kind": "initial",
+"issuer_edinet": "E37986",
 "check": null
 },
 {
@@ -17718,12 +17752,15 @@
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者は、発行者の普通株式（「本株式」）及び新株予約権を取得することを目的として、2026年２月16日から2026年３月31日までを買付け等の期間とする公開買",
 "code": "9338",
 "ratio": 97.82,
-"ratio_prev": 18.16,
-"change": 79.66,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XXJV",
+"kind": "initial",
+"issuer_edinet": "E38192",
+"own": 88.6,
 "check": null
 },
 {
@@ -19358,6 +19395,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XQN8",
+"kind": "initial",
+"issuer_edinet": "E05573",
 "check": null
 },
 {
@@ -20650,7 +20689,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XWV9",
-"check": null
+"kind": "change",
+"issuer_edinet": "E38007",
+"own": 0.43,
+"joined": 5.58,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XWK0",
@@ -20669,6 +20712,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XWK0",
+"kind": "change",
+"issuer_edinet": "E02005",
 "check": "both below 5%"
 },
 {
@@ -20886,17 +20931,20 @@
 "filer": "KOHNAN SHOJI CO., LTD.",
 "filer_ja": "コーナン商事株式会社",
 "filer_edinet": "E03273",
-"issuer": "アレンザホールディングス株式会社",
+"issuer": "Alleanza Holdings Co., Ltd.",
 "issuer_ja": "アレンザホールディングス株式会社",
 "purpose_ja": "提出者１は、（６）「当該株券等に関する担保契約等重要な契約」に記載のとおり、2026年２月12日付で、提出者２との間で、（ⅰ）提出者１による発行者の普通株式（以下「発行者株式」といいます。）及び発行者の新株予約権に対する公開買付け（以下「本",
 "code": "3546",
 "ratio": 89.32,
-"ratio_prev": 50.6,
-"change": 38.72,
+"ratio_prev": null,
+"change": null,
 "purpose": "Held as collateral",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XX7Y",
+"kind": "initial",
+"issuer_edinet": "E32382",
+"own": 38.78,
 "check": null
 },
 {
@@ -24488,6 +24536,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XV97",
+"kind": "initial",
+"issuer_edinet": "E05573",
 "check": null
 },
 {

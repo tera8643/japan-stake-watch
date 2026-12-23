@@ -1289,6 +1289,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VI5P",
+"kind": "initial",
+"issuer_edinet": "E36989",
+"own": 0.0,
 "check": null
 },
 {
@@ -2220,7 +2223,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VIQN",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40060",
+"own": 18.8,
+"joined": 41.26,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VI2W",
@@ -2296,7 +2303,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VIT5",
-"check": null
+"kind": "change",
+"issuer_edinet": "E36098",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VHHQ",
@@ -2372,6 +2381,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VGVF",
+"kind": "initial",
+"issuer_edinet": "E04538",
 "check": null
 },
 {
@@ -4190,12 +4201,14 @@
 "purpose_ja": "代表理事が発行会社の創業者であり、安定株主として保有しております。",
 "code": "9435",
 "ratio": 10.16,
-"ratio_prev": 0.0,
-"change": 10.16,
+"ratio_prev": null,
+"change": null,
 "purpose": "Long-term stable shareholding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VE4T",
+"kind": "initial",
+"issuer_edinet": "E04948",
 "check": null
 },
 {
@@ -7263,7 +7276,7 @@
 "filer": "MARUYASU INDUSTRIES CO.,LTD",
 "filer_ja": "マルヤス工業株式会社",
 "filer_edinet": "E39976",
-"issuer": "住友理工株式会社",
+"issuer": "Sumitomo Riko Company Limited",
 "issuer_ja": "住友理工株式会社",
 "purpose_ja": "営業上の取引関係の維持･強化のため",
 "code": "5191",
@@ -7274,7 +7287,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VDNT",
-"check": null
+"kind": "change",
+"issuer_edinet": "E01097",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VFRR",
@@ -8313,12 +8328,14 @@
 "purpose_ja": "純投資",
 "code": "2134",
 "ratio": 12.32,
-"ratio_prev": 0.0,
-"change": 12.32,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VFKY",
+"kind": "initial",
+"issuer_edinet": "E03745",
 "check": null
 },
 {
@@ -11443,7 +11460,7 @@
 "filer": "Hidekazu Nagashima",
 "filer_ja": "永嶋 秀和",
 "filer_edinet": "E15776",
-"issuer": "株式会社THEグローバル社",
+"issuer": "The Global Ltd.",
 "issuer_ja": "株式会社THEグローバル社",
 "purpose_ja": "",
 "code": "3271",
@@ -11454,6 +11471,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VF5K",
+"kind": "initial",
+"issuer_edinet": "E24340",
+"own": 0.0,
 "check": null
 },
 {
@@ -11899,17 +11919,20 @@
 "filer": "NIKKON Holdings Co., Ltd.",
 "filer_ja": "ニッコンホールディングス株式会社",
 "filer_edinet": "E04191",
-"issuer": "中央紙器工業株式会社",
+"issuer": "CHUOH PACK INDUSTRY CO.,LTD.",
 "issuer_ja": "中央紙器工業株式会社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者は、発行者の普通株式（以下「本株式」といいます。）を取得することを目的として、2025年2月3日から2025年3月18日までを買付け等の期間とする公開買",
 "code": "3952",
 "ratio": 90.64,
-"ratio_prev": 22.97,
-"change": 67.67,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VEKJ",
+"kind": "initial",
+"issuer_edinet": "E00681",
+"own": 67.68,
 "check": null
 },
 {
@@ -12018,12 +12041,15 @@
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき発行者の普通株式の併合（以下「本株式併合」といいます。）を行",
 "code": "6967",
 "ratio": 93.86,
-"ratio_prev": 50.0,
-"change": 43.86,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VFGL",
+"kind": "initial",
+"issuer_edinet": "E01957",
+"own": 43.86,
 "check": null
 },
 {
@@ -14241,12 +14267,14 @@
 "purpose_ja": "純投資",
 "code": "6181",
 "ratio": 5.01,
-"ratio_prev": 0.0,
-"change": 5.01,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VEG0",
+"kind": "initial",
+"issuer_edinet": "E31855",
 "check": null
 },
 {
@@ -16717,7 +16745,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VDUQ",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00585",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VDQ9",
@@ -17610,6 +17640,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VD8Q",
+"kind": "initial",
+"issuer_edinet": "E36421",
 "check": null
 },
 {
@@ -17629,6 +17661,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VCIT",
+"kind": "initial",
+"issuer_edinet": "E37159",
 "check": null
 },
 {
@@ -17743,7 +17777,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VD93",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00585",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VDBS",
@@ -17990,6 +18026,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VA8Q",
+"kind": "initial",
+"issuer_edinet": "E36707",
+"own": 12.73,
 "check": null
 },
 {
@@ -18389,7 +18428,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VC5J",
-"check": null
+"kind": "change",
+"issuer_edinet": "E22440",
+"own": 9.43,
+"joined": 0.33,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VCC4",
@@ -18408,7 +18451,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VCC4",
-"check": null
+"kind": "change",
+"issuer_edinet": "E22440",
+"own": 9.43,
+"joined": 0.33,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VCNN",
@@ -23614,6 +23661,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VA6B",
+"kind": "initial",
+"issuer_edinet": "E03054",
 "check": null
 },
 {

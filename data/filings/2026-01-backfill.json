@@ -1403,6 +1403,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XEQP",
+"kind": "initial",
+"issuer_edinet": "E34065",
+"own": 0.66,
 "check": null
 },
 {
@@ -2030,7 +2033,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XHT8",
-"check": null
+"kind": "change",
+"issuer_edinet": "E41187",
+"own": 35.04,
+"joined": 40.4,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XHXN",
@@ -2741,17 +2748,20 @@
 "filer": "JG35 Inc.",
 "filer_ja": "株式会社JG35",
 "filer_edinet": "E41165",
-"issuer": "Fast Fitness Japan",
+"issuer": "Fast Fitness Japan Incorporated",
 "issuer_ja": "株式会社Fast Fitness Japan",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者は、発行者の普通株式（以下「本株式」といいます。）及び2018年３月２日開催の発行者の臨時株主総会の決議に基づき発行された第５回新株予約権を取得すること",
 "code": "7092",
 "ratio": 95.09,
-"ratio_prev": 48.53,
-"change": 46.56,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XHPO",
+"kind": "initial",
+"issuer_edinet": "E35318",
+"own": 47.15,
 "check": null
 },
 {
@@ -6370,7 +6380,7 @@
 "filer": "Nobuhiro Sakakibara",
 "filer_ja": "榊原 暢宏",
 "filer_edinet": "E10360",
-"issuer": "株式会社アクアライン",
+"issuer": "Aqualine Ltd.",
 "issuer_ja": "株式会社アクアライン",
 "purpose_ja": "純投資",
 "code": "6173",
@@ -6381,7 +6391,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XH31",
-"check": null
+"kind": "change",
+"issuer_edinet": "E31694",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XGIG",
@@ -7154,12 +7166,16 @@
 "purpose_ja": "証券投資信託の財産及び投資一任契約による顧客資金として保有。",
 "code": "7246",
 "ratio": 5.02,
-"ratio_prev": 0.0,
-"change": 5.02,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment for clients (asset manager)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XGJX",
+"kind": "initial",
+"issuer_edinet": "E02154",
+"own": 4.84,
+"joined": 0.18,
 "check": null
 },
 {
@@ -7369,6 +7385,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XGMY",
+"kind": "initial",
+"issuer_edinet": "E31851",
 "check": null
 },
 {
@@ -7382,12 +7400,14 @@
 "purpose_ja": "純投資",
 "code": "4679",
 "ratio": 7.96,
-"ratio_prev": 0.0,
-"change": 7.96,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XGTK",
+"kind": "initial",
+"issuer_edinet": "E04990",
 "check": null
 },
 {
@@ -8262,6 +8282,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XGB4",
+"kind": "initial",
+"issuer_edinet": "E34177",
+"own": 25.82,
 "check": null
 },
 {
@@ -10023,12 +10046,14 @@
 "purpose_ja": "純投資。現経営陣の経営方針を尊重し、中長期的な企業価値向上を純粋に支援する。",
 "code": "3656",
 "ratio": 27.64,
-"ratio_prev": 0.0,
-"change": 27.64,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XGFM",
+"kind": "initial",
+"issuer_edinet": "E25867",
 "check": null
 },
 {
@@ -10390,6 +10415,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XDO7",
+"kind": "initial",
+"issuer_edinet": "E31731",
 "check": null
 },
 {
@@ -11486,12 +11513,14 @@
 "purpose_ja": "株式会社太平製作所と取引関係にある企業及び個人が株式会社太平製作所株式の取得により、相互間の親睦関係の増進に寄与する。",
 "code": "6342",
 "ratio": 6.21,
-"ratio_prev": 0.0,
-"change": 6.21,
+"ratio_prev": null,
+"change": null,
 "purpose": "Strategic / business-relationship holding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XFJT",
+"kind": "initial",
+"issuer_edinet": "E01547",
 "check": null
 },
 {
@@ -11511,6 +11540,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XEKZ",
+"kind": "initial",
+"issuer_edinet": "E40060",
+"own": 18.07,
 "check": null
 },
 {
@@ -15096,12 +15128,14 @@
 "purpose_ja": "純投資",
 "code": "4679",
 "ratio": 7.95,
-"ratio_prev": 0.0,
-"change": 7.95,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XF3H",
+"kind": "initial",
+"issuer_edinet": "E04990",
 "check": null
 },
 {
@@ -15387,6 +15421,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XE7W",
+"kind": "initial",
+"issuer_edinet": "E04990",
 "check": null
 },
 {
@@ -16204,6 +16240,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XD91",
+"kind": "initial",
+"issuer_edinet": "E41187",
+"own": 35.04,
 "check": null
 },
 {
@@ -16540,12 +16579,15 @@
 "purpose_ja": "投資及び建設的な対話（エンゲージメント）を通じた中長期的な企業価値の向上（状況に応じて重要提案行為等を行うことを含む）",
 "code": "4404",
 "ratio": 5.52,
-"ratio_prev": 0.0,
-"change": 5.52,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XEMX",
+"kind": "initial",
+"issuer_edinet": "E00881",
+"own": 0.0,
 "check": null
 },
 {
@@ -18997,6 +19039,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XDMB",
+"kind": "initial",
+"issuer_edinet": "E31625",
 "check": null
 },
 {
@@ -19732,12 +19776,14 @@
 "purpose_ja": "純投資及び重要提案行為等を行うこと。",
 "code": "6997",
 "ratio": 7.17,
-"ratio_prev": 0.0,
-"change": 7.17,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XE9V",
+"kind": "initial",
+"issuer_edinet": "E01926",
 "check": null
 },
 {
@@ -20555,6 +20601,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XDRM",
+"kind": "initial",
+"issuer_edinet": "E36795",
 "check": null
 },
 {
@@ -20954,6 +21002,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XDHF",
+"kind": "initial",
+"issuer_edinet": "E25867",
+"own": 3.46,
+"joined": 2.6,
 "check": null
 },
 {

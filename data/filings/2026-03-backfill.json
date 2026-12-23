@@ -1340,12 +1340,15 @@
 "purpose_ja": "投資及び建設的な対話（エンゲージメント）を通じた中長期的な企業価値の向上（状況に応じて重要提案行為等を行うことを含む）",
 "code": "3512",
 "ratio": 5.01,
-"ratio_prev": 0.0,
-"change": 5.01,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XVOK",
+"kind": "initial",
+"issuer_edinet": "E00573",
+"own": 0.31,
 "check": null
 },
 {
@@ -3303,7 +3306,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XSP2",
-"check": null
+"kind": "change",
+"issuer_edinet": "E34090",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XULC",
@@ -4880,7 +4885,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XULU",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02698",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XS1P",
@@ -5944,7 +5951,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XSLR",
-"check": null
+"kind": "change",
+"issuer_edinet": "E35642",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XR2F",
@@ -11236,16 +11245,20 @@
 "filer_edinet": "E06485",
 "issuer": "Asahi Kasei Corporation",
 "issuer_ja": "旭化成株式会社",
-"purpose_ja": "証券業務に係わる商品在庫として保有している。",
+"purpose_ja": "信託財産の運用として保有している。",
 "code": "3407",
 "ratio": 5.0,
 "ratio_prev": null,
 "change": null,
-"purpose": "Securities business (trading inventory / stock lending)",
+"purpose": "Held as trustee (trust assets)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XRS9",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00877",
+"own": 4.89,
+"joined": 0.12,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XRM3",
@@ -11809,12 +11822,14 @@
 "purpose_ja": "代表理事が発行会社の創業者であり、安定株主として保有しております。",
 "code": "9435",
 "ratio": 10.23,
-"ratio_prev": 0.0,
-"change": 10.23,
+"ratio_prev": null,
+"change": null,
 "purpose": "Long-term stable shareholding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XKQV",
+"kind": "initial",
+"issuer_edinet": "E04948",
 "check": null
 },
 {
@@ -11847,12 +11862,15 @@
 "purpose_ja": "投資及び建設的な対話（エンゲージメント）を通じた中長期的な企業価値の向上（状況に応じて重要提案行為等を行うことを含む）",
 "code": "4229",
 "ratio": 5.15,
-"ratio_prev": 0.0,
-"change": 5.15,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XRWF",
+"kind": "initial",
+"issuer_edinet": "E00448",
+"own": 0.05,
 "check": null
 },
 {
@@ -12165,7 +12183,7 @@
 "filer": "Sato Tatsuya",
 "filer_ja": "佐藤 竜也",
 "filer_edinet": "E36101",
-"issuer": "株式会社カラダノート",
+"issuer": "KARADANOTE, INC.",
 "issuer_ja": "株式会社カラダノート",
 "purpose_ja": "発行会社の代表取締役であり、安定株主として保有しております。",
 "code": "4014",
@@ -12176,6 +12194,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XRNE",
+"kind": "initial",
+"issuer_edinet": "E35989",
+"own": 38.69,
 "check": null
 },
 {
@@ -14255,7 +14276,7 @@
 "filer": "R1 Inc.",
 "filer_ja": "R1株式会社",
 "filer_edinet": "E41262",
-"issuer": "ラクスル株式会社",
+"issuer": "RAKSUL INC.",
 "issuer_ja": "ラクスル株式会社",
 "purpose_ja": "発行者の非公開化を目的とした重要提案行為を行うこと。提出者は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき発行者の普通株式の併合を行うこと（以下「本株式併合」といいます。）及び本株式併合の効力発生を条件として",
 "code": "4384",
@@ -14266,6 +14287,9 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XRDQ",
+"kind": "initial",
+"issuer_edinet": "E33966",
+"own": 86.11,
 "check": null
 },
 {
@@ -14646,7 +14670,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XRFV",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02350",
+"own": 0.21,
+"joined": 4.8,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XRHC",
@@ -16179,12 +16207,15 @@
 "purpose_ja": "投資及び建設的な対話（エンゲージメント）を通じた中長期的な企業価値の向上（状況に応じて重要提案行為等を行うことを含む）",
 "code": "4027",
 "ratio": 5.03,
-"ratio_prev": 0.0,
-"change": 5.03,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XQO2",
+"kind": "initial",
+"issuer_edinet": "E00764",
+"own": 3.8,
 "check": null
 },
 {
@@ -16193,17 +16224,20 @@
 "filer": "Roodhalsgans 1 K.K.",
 "filer_ja": "Roodhalsgans 1株式会社",
 "filer_edinet": "E41378",
-"issuer": "株式会社豆蔵",
+"issuer": "MAMEZO CO.,LTD.",
 "issuer_ja": "株式会社豆蔵",
 "purpose_ja": "発行者の非公開化を目的とした重要提案行為等を行うことを目的としております。具体的には、提出者１は、会社法（平成17年法律第86号。その後の改正を含みます。）第179条第１項に規定する特別支配株主として、会社法第２編第２章第４節の２の規定に基",
 "code": "202A",
 "ratio": 95.15,
-"ratio_prev": 67.99,
-"change": 27.16,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XR6Y",
+"kind": "initial",
+"issuer_edinet": "E39691",
+"own": 29.22,
 "check": null
 },
 {
@@ -17110,12 +17144,15 @@
 "purpose_ja": "投資及び建設的な対話（エンゲージメント）を通じた中長期的な企業価値の向上（状況に応じて重要提案行為等を行うことを含む）",
 "code": "4620",
 "ratio": 5.01,
-"ratio_prev": 0.0,
-"change": 5.01,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XQO0",
+"kind": "initial",
+"issuer_edinet": "E00832",
+"own": 4.31,
 "check": null
 },
 {
@@ -17306,6 +17343,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XQKI",
+"kind": "initial",
+"issuer_edinet": "E03498",
 "check": null
 },
 {
@@ -19092,6 +19131,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XPZ9",
+"kind": "initial",
+"issuer_edinet": "E00781",
 "check": null
 },
 {
@@ -19751,12 +19792,15 @@
 "purpose_ja": "投資及び建設的な対話（エンゲージメント）を通じた中長期的な企業価値の向上（状況に応じて重要提案行為等を行うことを含む）",
 "code": "3513",
 "ratio": 5.15,
-"ratio_prev": 0.0,
-"change": 5.15,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XPXR",
+"kind": "initial",
+"issuer_edinet": "E00572",
+"own": 0.08,
 "check": null
 },
 {
@@ -21866,6 +21910,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XPN7",
+"kind": "initial",
+"issuer_edinet": "E03451",
 "check": null
 },
 {
@@ -22303,7 +22349,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XOVM",
-"check": null
+"kind": "change",
+"issuer_edinet": "E38192",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XOT5",
@@ -22664,6 +22712,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XM57",
+"kind": "initial",
+"issuer_edinet": "E01251",
 "check": null
 },
 {
@@ -23253,6 +23303,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XOJK",
+"kind": "initial",
+"issuer_edinet": "E22049",
 "check": null
 },
 {
@@ -26458,12 +26510,14 @@
 "purpose_ja": "純投資",
 "code": "3803",
 "ratio": 5.91,
-"ratio_prev": 0.0,
-"change": 5.91,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XOU2",
+"kind": "initial",
+"issuer_edinet": "E05573",
 "check": null
 },
 {
@@ -28339,12 +28393,14 @@
 "purpose_ja": "純投資",
 "code": "5721",
 "ratio": 7.19,
-"ratio_prev": 0.0,
-"change": 7.19,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XORE",
+"kind": "initial",
+"issuer_edinet": "E01300",
 "check": null
 },
 {
@@ -28353,7 +28409,7 @@
 "filer": "Shogakukan.Inc",
 "filer_ja": "株式会社小学館",
 "filer_edinet": "E21120",
-"issuer": "ブックオフホールディングス株式会社",
+"issuer": "BOOKOFF GROUP HOLDINGS LIMITED",
 "issuer_ja": "ブックオフホールディングス株式会社",
 "purpose_ja": "良好な取引関係を維持発展させていくため、安定株主として保有しております。",
 "code": "9278",
@@ -28364,7 +28420,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XOBH",
-"check": null
+"kind": "change",
+"issuer_edinet": "E34102",
+"own": 2.62,
+"joined": 2.62,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XOSF",
@@ -30644,6 +30704,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XOHJ",
+"kind": "change",
+"issuer_edinet": "E31354",
 "check": "both below 5%"
 },
 {

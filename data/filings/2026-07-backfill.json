@@ -2005,12 +2005,14 @@
 "purpose_ja": "純投資",
 "code": "3189",
 "ratio": 5.61,
-"ratio_prev": 0.0,
-"change": 5.61,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YSX1",
+"kind": "initial",
+"issuer_edinet": "E30020",
 "check": null
 },
 {
@@ -3071,11 +3073,13 @@
 "ratio": 14.84,
 "ratio_prev": null,
 "change": null,
-"purpose": "May make proposals to management",
-"activist_flag": true,
+"purpose": "Pure investment",
+"activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YS4O",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40175",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YSQG",
@@ -10151,17 +10155,20 @@
 "filer": "Media Co., Ltd.",
 "filer_ja": "メディア株式会社",
 "filer_edinet": "E41737",
-"issuer": "オリコン株式会社",
+"issuer": "Oricon Inc.",
 "issuer_ja": "オリコン株式会社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下同じです。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいま",
 "code": "4800",
 "ratio": 75.04,
-"ratio_prev": 31.16,
-"change": 43.88,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YRKX",
+"kind": "initial",
+"issuer_edinet": "E05143",
+"own": 27.13,
 "check": null
 },
 {
@@ -12442,7 +12449,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YQGR",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02501",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YQC4",
@@ -12879,6 +12888,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YOP1",
+"kind": "initial",
+"issuer_edinet": "E03498",
 "check": null
 },
 {
@@ -12917,7 +12928,9 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YQH2",
-"check": null
+"kind": "change",
+"issuer_edinet": "E36635",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100YQL1",
@@ -13354,6 +13367,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YQ8R",
+"kind": "initial",
+"issuer_edinet": "E36210",
 "check": null
 },
 {
@@ -13761,17 +13776,20 @@
 "filer": "KINDEN CORPORATION",
 "filer_ja": "株式会社きんでん",
 "filer_edinet": "E00075",
-"issuer": "株式会社弘電社",
+"issuer": "The Kodensha,Co.,Ltd.",
 "issuer_ja": "株式会社弘電社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下同じです。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいま",
 "code": "1948",
 "ratio": 91.42,
-"ratio_prev": 50.01,
-"change": 41.41,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YOAU",
+"kind": "initial",
+"issuer_edinet": "E02569",
+"own": 41.41,
 "check": null
 },
 {
@@ -13829,6 +13847,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YOQH",
+"kind": "initial",
+"issuer_edinet": "E03226",
+"own": 36.68,
 "check": null
 },
 {
@@ -15020,12 +15041,14 @@
 "purpose_ja": "中長期の純投資",
 "code": "5216",
 "ratio": 6.26,
-"ratio_prev": 0.0,
-"change": 6.26,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YP5D",
+"kind": "initial",
+"issuer_edinet": "E01205",
 "check": null
 },
 {
@@ -20392,7 +20415,7 @@
 "filer": "TCG2511 Co., Ltd.",
 "filer_ja": "TCG2511株式会社",
 "filer_edinet": "E41390",
-"issuer": "日本ドライケミカル株式会社",
+"issuer": "Nippon Dry-Chemical CO.,LTD.",
 "issuer_ja": "日本ドライケミカル株式会社",
 "purpose_ja": "提出者１は、発行者の普通株式（以下「発行者株式」といいます。）を取得することを目的として、令和８年５月14日から令和８年６月29日までを買付け等の期間とする公開買付け（以下「本公開買付け」といいます。）を実施いたしました。本公開買付けは令和",
 "code": "1909",
@@ -20403,6 +20426,9 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YP2P",
+"kind": "initial",
+"issuer_edinet": "E25282",
+"own": 49.3,
 "check": null
 },
 {
@@ -21961,6 +21987,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YGJC",
+"kind": "initial",
+"issuer_edinet": "E05320",
+"own": 15.93,
 "check": null
 },
 {

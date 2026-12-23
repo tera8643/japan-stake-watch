@@ -1897,6 +1897,8 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100W8K8",
+"kind": "initial",
+"issuer_edinet": "E40698",
 "check": null
 },
 {
@@ -1916,6 +1918,8 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100W8L2",
+"kind": "initial",
+"issuer_edinet": "E40698",
 "check": null
 },
 {
@@ -2030,7 +2034,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100W6Y4",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40060",
+"own": 18.8,
+"joined": 41.26,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100W8U9",
@@ -5070,6 +5078,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100W3GM",
+"kind": "initial",
+"issuer_edinet": "E05395",
+"own": 13.3,
 "check": null
 },
 {
@@ -7464,7 +7475,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100W1GS",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05175",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VYW7",
@@ -8042,7 +8055,7 @@
 "filer": "WORLD HOLDINGS CO.,LTD.",
 "filer_ja": "株式会社ワールドホールディングス",
 "filer_edinet": "E05467",
-"issuer": "nmsホールディングス株式会社",
+"issuer": "nms Holdings Corporation",
 "issuer_ja": "nmsホールディングス株式会社",
 "purpose_ja": "発行者との事業上の提携を目的とした政策投資",
 "code": "2162",
@@ -8053,7 +8066,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100W1EP",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05676",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VWZE",
@@ -8072,6 +8087,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VWZE",
+"kind": "initial",
+"issuer_edinet": "E31335",
 "check": null
 },
 {
@@ -9144,17 +9161,20 @@
 "filer": "Shionogi & Co., Ltd.",
 "filer_ja": "塩野義製薬株式会社",
 "filer_edinet": "E00923",
-"issuer": "鳥居薬品株式会社",
+"issuer": "TORII PHARMACEUTICAL CO., LTD.",
 "issuer_ja": "鳥居薬品株式会社",
 "purpose_ja": "提出者は、発行者の完全子会社化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下同じです。）第180条に基づき、発行者の普通株式（以下「発行者株式」とい",
 "code": "4551",
 "ratio": 91.58,
-"ratio_prev": 53.47,
-"change": 38.11,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100W00G",
+"kind": "initial",
+"issuer_edinet": "E00934",
+"own": 38.11,
 "check": null
 },
 {
@@ -14228,7 +14248,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VWRH",
-"check": null
+"kind": "change",
+"issuer_edinet": "E37764",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VWU7",
@@ -17914,7 +17936,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VWBF",
-"check": null
+"kind": "change",
+"issuer_edinet": "E01724",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VVSO",
@@ -19518,7 +19542,7 @@
 "filer": "Yosuke Kimura",
 "filer_ja": "木村 陽祐",
 "filer_edinet": "E39030",
-"issuer": "パラマウントベッドホールディングス株式会社",
+"issuer": "PARAMOUNT BED HOLDINGS CO.,LTD.",
 "issuer_ja": "パラマウントベッドホールディングス株式会社",
 "purpose_ja": "経営参加・・・経営者として、会社の安定した株主構成に寄与するため",
 "code": "7817",
@@ -19529,7 +19553,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VVGT",
-"check": null
+"kind": "change",
+"issuer_edinet": "E25664",
+"own": 1.39,
+"joined": 9.59,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VV1I",

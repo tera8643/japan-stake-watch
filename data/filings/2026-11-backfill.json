@@ -62,17 +62,19 @@
 "filer": "FGA TRUST Limited",
 "filer_ja": "FGA TRUST Limited",
 "filer_edinet": "E42395",
-"issuer": "株式会社海帆",
+"issuer": "kaihan co.,Ltd.",
 "issuer_ja": "株式会社海帆",
 "purpose_ja": "純投資",
 "code": "3133",
 "ratio": 14.28,
-"ratio_prev": 0.0,
-"change": 14.28,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZGS9",
+"kind": "initial",
+"issuer_edinet": "E31367",
 "check": null
 },
 {
@@ -917,17 +919,19 @@
 "filer": "FGA TRUST Limited",
 "filer_ja": "FGA TRUST Limited",
 "filer_edinet": "E42395",
-"issuer": "株式会社海帆",
+"issuer": "kaihan co.,Ltd.",
 "issuer_ja": "株式会社海帆",
 "purpose_ja": "純投資",
 "code": "3133",
 "ratio": 13.27,
-"ratio_prev": 0.0,
-"change": 13.27,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZGWF",
+"kind": "initial",
+"issuer_edinet": "E31367",
 "check": null
 },
 {
@@ -2581,7 +2585,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZJAY",
-"check": null
+"kind": "change",
+"issuer_edinet": "E42213",
+"own": 3.1,
+"joined": 3.1,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100ZKOI",
@@ -3088,12 +3096,14 @@
 "purpose_ja": "純投資",
 "code": "2667",
 "ratio": 11.05,
-"ratio_prev": 0.0,
-"change": 11.05,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZK5A",
+"kind": "initial",
+"issuer_edinet": "E02922",
 "check": null
 },
 {
@@ -3645,7 +3655,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZKAZ",
-"check": null
+"kind": "change",
+"issuer_edinet": "E42193",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100ZKAQ",
@@ -4880,6 +4892,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZJXL",
+"kind": "initial",
+"issuer_edinet": "E39190",
 "check": null
 },
 {
@@ -5982,7 +5996,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZJ3G",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05268",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100ZIHR",
@@ -7540,7 +7556,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZINT",
-"check": null
+"kind": "change",
+"issuer_edinet": "E42190",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100ZIXB",
@@ -11587,6 +11605,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZIA9",
+"kind": "initial",
+"issuer_edinet": "E05617",
+"own": 40.65,
+"joined": 5.84,
 "check": null
 },
 {
@@ -13077,17 +13099,19 @@
 "filer": "FGA TRUST Limited",
 "filer_ja": "FGA TRUST Limited",
 "filer_edinet": "E42395",
-"issuer": "株式会社海帆",
+"issuer": "kaihan co.,Ltd.",
 "issuer_ja": "株式会社海帆",
 "purpose_ja": "純投資",
 "code": "3133",
 "ratio": 15.31,
-"ratio_prev": 0.0,
-"change": 15.31,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZGR8",
+"kind": "initial",
+"issuer_edinet": "E31367",
 "check": null
 },
 {
@@ -15463,6 +15487,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZD38",
+"kind": "initial",
+"issuer_edinet": "E39677",
+"own": 48.04,
 "check": null
 },
 {
@@ -16926,7 +16953,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZECV",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39555",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Z9WK",
@@ -17192,6 +17221,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZB7D",
+"kind": "initial",
+"issuer_edinet": "E05527",
 "check": null
 },
 {
@@ -17363,7 +17394,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZDLC",
-"check": null
+"kind": "change",
+"issuer_edinet": "E01529",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100ZB1V",
@@ -17870,12 +17903,15 @@
 "purpose_ja": "投資一任契約または投資信託委託契約に基づく純投資",
 "code": "280A",
 "ratio": 15.18,
-"ratio_prev": 14.84,
-"change": 0.34,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment for clients (asset manager)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZBU1",
+"kind": "initial",
+"issuer_edinet": "E40175",
+"own": 0.34,
 "check": null
 },
 {
@@ -18625,17 +18661,19 @@
 "filer": "FGA TRUST Limited",
 "filer_ja": "FGA TRUST Limited",
 "filer_edinet": "E42395",
-"issuer": "株式会社海帆",
+"issuer": "kaihan co.,Ltd.",
 "issuer_ja": "株式会社海帆",
 "purpose_ja": "純投資",
 "code": "3133",
 "ratio": 15.31,
-"ratio_prev": 0.0,
-"change": 15.31,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZD1Q",
+"kind": "initial",
+"issuer_edinet": "E31367",
 "check": null
 },
 {
@@ -23272,7 +23310,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YXXT",
-"check": null
+"kind": "change",
+"issuer_edinet": "E38474",
+"own": 1.62,
+"joined": 33.79,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100ZBU9",
@@ -24579,11 +24621,13 @@
 "ratio": 5.94,
 "ratio_prev": null,
 "change": null,
-"purpose": "Other (see original filing)",
+"purpose": "Management participation",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZBMA",
-"check": null
+"kind": "change",
+"issuer_edinet": "E42213",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100ZB5H",

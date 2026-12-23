@@ -263,7 +263,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VORI",
-"check": null
+"kind": "change",
+"issuer_edinet": "E27208",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VOE3",
@@ -1327,7 +1329,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VO67",
-"check": null
+"kind": "change",
+"issuer_edinet": "E27208",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VODD",
@@ -6210,6 +6214,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VNI9",
+"kind": "initial",
+"issuer_edinet": "E05480",
 "check": null
 },
 {
@@ -6370,7 +6376,7 @@
 "filer": "Team Energy GI",
 "filer_ja": "Team Energy GI株式会社",
 "filer_edinet": "E39664",
-"issuer": "レジル株式会社",
+"issuer": "Rezil Inc.",
 "issuer_ja": "レジル株式会社",
 "purpose_ja": "純投資",
 "code": "A176",
@@ -6381,7 +6387,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VNK5",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39488",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VNKL",
@@ -7616,7 +7624,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VKR3",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39115",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VN34",
@@ -9871,12 +9881,15 @@
 "purpose_ja": "資本業務提携を目的とした政策投資",
 "code": "4579",
 "ratio": 20.37,
-"ratio_prev": 11.38,
-"change": 8.99,
+"ratio_prev": null,
+"change": null,
 "purpose": "Strategic / business-relationship holding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VEXR",
+"kind": "initial",
+"issuer_edinet": "E25269",
+"own": 10.61,
 "check": null
 },
 {
@@ -13799,17 +13812,21 @@
 "filer": "Foresight Co., Ltd.",
 "filer_ja": "株式会社フォーサイト",
 "filer_edinet": "E40434",
-"issuer": "株式会社プロトコーポレーション",
+"issuer": "PROTO CORPORATION",
 "issuer_ja": "株式会社プロトコーポレーション",
 "purpose_ja": "提出者1は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者1は、発行者の普通株式（以下「発行者株式」といいます。）を取得することを目的として、令和7年2月5日から同年4月4日までを買付け等の期間とする公開買付",
 "code": "4298",
 "ratio": 66.46,
-"ratio_prev": 32.47,
-"change": 33.99,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VLKU",
+"kind": "initial",
+"issuer_edinet": "E05210",
+"own": 29.81,
+"joined": 2.03,
 "check": null
 },
 {
@@ -14445,7 +14462,7 @@
 "filer": "Kyobashi Kousan, Inc.",
 "filer_ja": "京橋興産株式会社",
 "filer_edinet": "E31431",
-"issuer": "株式会社シーアールイー",
+"issuer": "CRE, Inc.",
 "issuer_ja": "株式会社シーアールイー",
 "purpose_ja": "発行会社の代表取締役会長の資産管理会社であり、安定株主として保有しております。",
 "code": "3458",
@@ -14456,6 +14473,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VL01",
+"kind": "initial",
+"issuer_edinet": "E31441",
+"own": 40.95,
 "check": null
 },
 {
@@ -14570,6 +14590,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VKA6",
+"kind": "initial",
+"issuer_edinet": "E02576",
 "check": null
 },
 {
@@ -14722,6 +14744,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VL07",
+"kind": "initial",
+"issuer_edinet": "E01176",
 "check": null
 },
 {
@@ -15672,7 +15696,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VL9B",
-"check": null
+"kind": "change",
+"issuer_edinet": "E36405",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VL9S",
@@ -16008,12 +16034,16 @@
 "purpose_ja": "純投資および建設的な対話を通じた中長期的な企業価値向上（状況に応じて重要提案行為等を行うことを含む）",
 "code": "3750",
 "ratio": 5.52,
-"ratio_prev": 0.0,
-"change": 5.52,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VLC8",
+"kind": "initial",
+"issuer_edinet": "E05443",
+"own": 5.05,
+"joined": 0.46,
 "check": null
 },
 {
@@ -16060,17 +16090,19 @@
 "filer": "GFA Co., Ltd.",
 "filer_ja": "GFA株式会社",
 "filer_edinet": "E03740",
-"issuer": "ピクセルカンパニーズ株式会社",
+"issuer": "PIXEL COMPANYZ INC.",
 "issuer_ja": "ピクセルカンパニーズ株式会社",
 "purpose_ja": "純投資",
 "code": "2743",
 "ratio": 5.55,
-"ratio_prev": 0.0,
-"change": 5.55,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VKYZ",
+"kind": "initial",
+"issuer_edinet": "E02949",
 "check": null
 },
 {
@@ -17420,7 +17452,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VJFS",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40236",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VKGW",
@@ -21271,12 +21305,15 @@
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下同じです。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいま",
 "code": "4304",
 "ratio": 74.86,
-"ratio_prev": 34.2,
-"change": 40.66,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VKE0",
+"kind": "initial",
+"issuer_edinet": "E05218",
+"own": 45.49,
 "check": null
 },
 {
@@ -22759,7 +22796,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VKF8",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39555",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VKGO",
@@ -23006,6 +23045,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VK0T",
+"kind": "initial",
+"issuer_edinet": "E00271",
 "check": null
 },
 {
@@ -23228,12 +23269,14 @@
 "purpose_ja": "長期保有",
 "code": "2901",
 "ratio": 5.03,
-"ratio_prev": 0.0,
-"change": 5.03,
+"ratio_prev": null,
+"change": null,
 "purpose": "Long-term stable shareholding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VJS0",
+"kind": "initial",
+"issuer_edinet": "E00471",
 "check": null
 },
 {
@@ -25818,7 +25861,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VJNY",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39737",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VJST",
@@ -25864,7 +25909,7 @@
 "filer": "FUJI CORPORATION",
 "filer_ja": "株式会社FUJI",
 "filer_edinet": "E01495",
-"issuer": "浜井産業株式会社",
+"issuer": "HAMAI CO.,LTD",
 "issuer_ja": "浜井産業株式会社",
 "purpose_ja": "取引関係を強化維持するため",
 "code": "6131",
@@ -25875,6 +25920,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VIAE",
+"kind": "initial",
+"issuer_edinet": "E01492",
 "check": null
 },
 {
@@ -26996,6 +27043,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VH2L",
+"kind": "initial",
+"issuer_edinet": "E31131",
+"own": 8.44,
 "check": null
 },
 {
@@ -27332,12 +27382,15 @@
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき発行者株式の併合（以下「本株式併合」といいます。）を行うこと",
 "code": "4435",
 "ratio": 93.69,
-"ratio_prev": 25.75,
-"change": 67.94,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VJP7",
+"kind": "initial",
+"issuer_edinet": "E34712",
+"own": 73.02,
 "check": null
 },
 {

@@ -54,6 +54,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z537",
+"kind": "initial",
+"issuer_edinet": "E42171",
 "check": null
 },
 {
@@ -105,12 +107,15 @@
 "purpose_ja": "提出者１は、発行者株式の非公開化を目的とした重要提案行為等を行う予定です。具体的には、提出者１は、2026年８月７日から2026年９月24日までを公開買付期間とし、買付予定数を13,373,171株とし、公開買付価格を発行者株式１株当たり1",
 "code": "3676",
 "ratio": 84.19,
-"ratio_prev": 39.45,
-"change": 44.74,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z48E",
+"kind": "initial",
+"issuer_edinet": "E27655",
+"own": 46.83,
 "check": null
 },
 {
@@ -1194,6 +1199,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z491",
+"kind": "initial",
+"issuer_edinet": "E01906",
 "check": null
 },
 {
@@ -2353,7 +2360,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z1Y2",
-"check": null
+"kind": "change",
+"issuer_edinet": "E42000",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Z42F",
@@ -2995,10 +3004,12 @@
 "ratio": 24.18,
 "ratio_prev": 23.08,
 "change": 1.1,
-"purpose": "Other (see original filing)",
+"purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z427",
+"kind": "initial",
+"issuer_edinet": "E30999",
 "check": null
 },
 {
@@ -5982,7 +5993,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z2AV",
-"check": null
+"kind": "change",
+"issuer_edinet": "E32814",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Z2IR",
@@ -9923,7 +9936,7 @@
 "filer": "Kaikai Kiki Co., Ltd.",
 "filer_ja": "有限会社カイカイキキ",
 "filer_edinet": "E23776",
-"issuer": "株式会社オーバーラップホールディングス",
+"issuer": "OVERLAP Holdings, Inc.",
 "issuer_ja": "株式会社オーバーラップホールディングス",
 "purpose_ja": "純投資",
 "code": "414A",
@@ -9934,7 +9947,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z1WN",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40904",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Z27P",
@@ -11131,6 +11146,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z2C7",
+"kind": "initial",
+"issuer_edinet": "E01587",
 "check": null
 },
 {
@@ -13115,7 +13132,7 @@
 "filer": "AQUAPLECON CORPORATION",
 "filer_ja": "アクアプレコン株式会社",
 "filer_edinet": "E36913",
-"issuer": "アップコン株式会社",
+"issuer": "UPCON CORPORATION",
 "issuer_ja": "アップコン株式会社",
 "purpose_ja": "安定株主として長期保有を目的としております。",
 "code": "5075",
@@ -13126,6 +13143,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YZG1",
+"kind": "initial",
+"issuer_edinet": "E36862",
+"own": 15.3,
 "check": null
 },
 {
@@ -13525,6 +13545,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z0AN",
+"kind": "initial",
+"issuer_edinet": "E03495",
+"own": 3.91,
 "check": null
 },
 {
@@ -13544,6 +13567,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z0AL",
+"kind": "initial",
+"issuer_edinet": "E03495",
+"own": 3.91,
 "check": null
 },
 {
@@ -13563,6 +13589,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z0AD",
+"kind": "initial",
+"issuer_edinet": "E03495",
+"own": 3.91,
 "check": null
 },
 {
@@ -15604,7 +15633,7 @@
 "filer": "Goto Kiyotaka",
 "filer_ja": "後藤 清孝",
 "filer_edinet": "E41575",
-"issuer": "株式会社システムエグゼ",
+"issuer": "SystemEXE, Inc.",
 "issuer_ja": "株式会社システムエグゼ",
 "purpose_ja": "発行者の取締役であり、安定株主として保有しています。",
 "code": "548A",
@@ -15615,7 +15644,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z0L5",
-"check": null
+"kind": "change",
+"issuer_edinet": "E41485",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Z0O7",
@@ -18161,7 +18192,9 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YZUV",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02017",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100Z02E",

@@ -1061,7 +1061,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VB7K",
-"check": null
+"kind": "change",
+"issuer_edinet": "E03313",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VB7C",
@@ -1080,7 +1082,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VB7C",
-"check": null
+"kind": "change",
+"issuer_edinet": "E36405",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VB74",
@@ -1099,7 +1103,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VB74",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05707",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VB0R",
@@ -4994,6 +5000,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VAB3",
+"kind": "initial",
+"issuer_edinet": "E37175",
 "check": null
 },
 {
@@ -6514,6 +6522,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V3VI",
+"kind": "initial",
+"issuer_edinet": "E34486",
+"own": 2.56,
 "check": null
 },
 {
@@ -9459,6 +9470,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V5Q3",
+"kind": "initial",
+"issuer_edinet": "E39018",
 "check": null
 },
 {
@@ -12360,12 +12373,15 @@
 "purpose_ja": "純投資及び発行者のコーポレートガバナンス、取締役会の構成、経営・事業・財務状況及び戦略、資本政策、株主対策等について対話を行うことがある。",
 "code": "8225",
 "ratio": 12.11,
-"ratio_prev": 12.11,
-"change": 0.0,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V7U6",
+"kind": "initial",
+"issuer_edinet": "E02787",
+"own": 2.89,
 "check": null
 },
 {
@@ -12556,6 +12572,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V7HN",
+"kind": "initial",
+"issuer_edinet": "E26332",
 "check": null
 },
 {
@@ -16869,6 +16887,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V69P",
+"kind": "initial",
+"issuer_edinet": "E01717",
+"own": 12.96,
 "check": null
 },
 {
@@ -16907,6 +16928,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V6A2",
+"kind": "initial",
+"issuer_edinet": "E01717",
+"own": 10.29,
 "check": null
 },
 {
@@ -16926,6 +16950,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V6B1",
+"kind": "initial",
+"issuer_edinet": "E01717",
+"own": 7.3,
 "check": null
 },
 {
@@ -17572,6 +17599,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V6JH",
+"kind": "initial",
+"issuer_edinet": "E27050",
 "check": null
 },
 {
@@ -20511,12 +20540,14 @@
 "purpose_ja": "公益財団法人の基本財産であり、安定株主として長期保有することを目的としております。",
 "code": "9305",
 "ratio": 8.22,
-"ratio_prev": 0.0,
-"change": 8.22,
+"ratio_prev": null,
+"change": null,
 "purpose": "Foundation endowment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V4VL",
+"kind": "initial",
+"issuer_edinet": "E04291",
 "check": null
 },
 {
@@ -20696,17 +20727,20 @@
 "filer": "SMFL MIRAI Partners Co.,Ltd.",
 "filer_ja": "SMFLみらいパートナーズ株式会社",
 "filer_edinet": "E36299",
-"issuer": "株式会社シーアールイー",
+"issuer": "CRE, Inc.",
 "issuer_ja": "株式会社シーアールイー",
 "purpose_ja": "発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、発行者の普通株式（以下「発行者株式」といいます。）を対象とする2025年１月29日から2025年３月13日までを公開買付期間とした提出者による公開",
 "code": "3458",
 "ratio": 56.2,
-"ratio_prev": 41.01,
-"change": 15.19,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100V6K1",
+"kind": "initial",
+"issuer_edinet": "E31441",
+"own": 0.0,
 "check": null
 },
 {

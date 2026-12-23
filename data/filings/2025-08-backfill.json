@@ -1403,7 +1403,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WKX2",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05573",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WLAV",
@@ -2695,6 +2697,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WJRV",
+"kind": "initial",
+"issuer_edinet": "E36155",
+"own": 5.62,
 "check": null
 },
 {
@@ -2714,6 +2719,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WGAF",
+"kind": "initial",
+"issuer_edinet": "E36155",
+"own": 13.69,
 "check": null
 },
 {
@@ -7046,6 +7054,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WKCE",
+"kind": "initial",
+"issuer_edinet": "E31267",
 "check": null
 },
 {
@@ -7065,6 +7075,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WKBI",
+"kind": "initial",
+"issuer_edinet": "E31267",
 "check": null
 },
 {
@@ -7103,6 +7115,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WKC1",
+"kind": "initial",
+"issuer_edinet": "E31267",
 "check": null
 },
 {
@@ -8984,6 +8998,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WJUL",
+"kind": "initial",
+"issuer_edinet": "E00173",
 "check": null
 },
 {
@@ -9353,17 +9369,20 @@
 "filer": "M Corporation",
 "filer_ja": "株式会社M",
 "filer_edinet": "E40789",
-"issuer": "日本コンセプト株式会社",
+"issuer": "NIPPON CONCEPT CORPORATION",
 "issuer_ja": "日本コンセプト株式会社",
 "purpose_ja": "提出者は、発行者の普通株式（以下「発行者株式」といいます。）の全て（ただし、発行者が所有する自己株式及び共同保有者が所有する発行者株式（以下「本株式」といいます。）の全てを除きます。）を取得し、発行者株式を非公開化することを目的とした重要提",
 "code": "9386",
 "ratio": 87.6,
-"ratio_prev": 29.0,
-"change": 58.6,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WIVR",
+"kind": "initial",
+"issuer_edinet": "E26869",
+"own": 58.6,
 "check": null
 },
 {
@@ -11435,6 +11454,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WFZT",
+"kind": "initial",
+"issuer_edinet": "E00443",
+"own": 2.85,
 "check": null
 },
 {
@@ -12081,6 +12103,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WICQ",
+"kind": "initial",
+"issuer_edinet": "E01113",
+"own": 2.94,
 "check": null
 },
 {
@@ -12119,6 +12144,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WF4Q",
+"kind": "initial",
+"issuer_edinet": "E05601",
 "check": null
 },
 {
@@ -12322,12 +12349,15 @@
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行う予定です。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいます。）の併合（以下「本株式併",
 "code": "6095",
 "ratio": 82.07,
-"ratio_prev": 28.97,
-"change": 53.1,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WJJX",
+"kind": "initial",
+"issuer_edinet": "E30650",
+"own": 62.15,
 "check": null
 },
 {
@@ -12575,7 +12605,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WJ93",
-"check": null
+"kind": "change",
+"issuer_edinet": "E40216",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WIBF",
@@ -12716,7 +12748,7 @@
 "filer": "Zoshinkai Holdings Inc.",
 "filer_ja": "株式会社増進会ホールディングス",
 "filer_edinet": "E20994",
-"issuer": "TAC",
+"issuer": "TAC CO.,LTD.",
 "issuer_ja": "TAC株式会社",
 "purpose_ja": "",
 "code": "4319",
@@ -12727,7 +12759,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WJ0R",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05231",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WJ30",
@@ -12917,7 +12951,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WJ1U",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39662",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WG6R",
@@ -13158,12 +13194,14 @@
 "purpose_ja": "中長期保有",
 "code": "3810",
 "ratio": 11.67,
-"ratio_prev": 0.0,
-"change": 11.67,
+"ratio_prev": null,
+"change": null,
 "purpose": "Long-term stable shareholding",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WGBB",
+"kind": "initial",
+"issuer_edinet": "E05601",
 "check": null
 },
 {
@@ -13701,7 +13739,7 @@
 {
 "doc_id": "S100WIPC",
 "submitted": "2025-08-13 09:50",
-"filer": "Hashimoto shun",
+"filer": "Shun Hashimoto",
 "filer_ja": "橋本 舜",
 "filer_edinet": "E38090",
 "issuer": "BASE FOOD, Inc.",
@@ -13715,7 +13753,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WIPC",
-"check": null
+"kind": "change",
+"issuer_edinet": "E38104",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WFA0",
@@ -13739,7 +13779,7 @@
 {
 "doc_id": "S100WIPR",
 "submitted": "2025-08-13 10:07",
-"filer": "Hashimoto shun",
+"filer": "Shun Hashimoto",
 "filer_ja": "橋本 舜",
 "filer_edinet": "E38090",
 "issuer": "BASE FOOD, Inc.",
@@ -13753,7 +13793,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WIPR",
-"check": null
+"kind": "change",
+"issuer_edinet": "E38104",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WIPX",
@@ -13829,6 +13871,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WHTW",
+"kind": "initial",
+"issuer_edinet": "E31131",
+"own": 7.97,
 "check": null
 },
 {
@@ -14361,6 +14406,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WGX7",
+"kind": "initial",
+"issuer_edinet": "E01141",
 "check": null
 },
 {
@@ -14456,6 +14503,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WHO1",
+"kind": "initial",
+"issuer_edinet": "E02336",
 "check": null
 },
 {
@@ -14469,12 +14518,14 @@
 "purpose_ja": "純投資",
 "code": "2667",
 "ratio": 38.72,
-"ratio_prev": 0.0,
-"change": 38.72,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WIIQ",
+"kind": "initial",
+"issuer_edinet": "E02922",
 "check": null
 },
 {
@@ -14749,7 +14800,7 @@
 "filer": "NIHONCHIKAGIJUTSU",
 "filer_ja": "株式会社日本地下技術",
 "filer_edinet": "E33463",
-"issuer": "コーアツ工業株式会社",
+"issuer": "KOATSU KOGYO CO., LTD.",
 "issuer_ja": "コーアツ工業株式会社",
 "purpose_ja": "投資",
 "code": "1743",
@@ -14760,7 +14811,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WID8",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00299",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WID9",
@@ -14787,7 +14840,7 @@
 "filer": "MINAMINIHONUNYUKENSETSU",
 "filer_ja": "株式会社南日本運輸建設",
 "filer_edinet": "E33464",
-"issuer": "コーアツ工業株式会社",
+"issuer": "KOATSU KOGYO CO., LTD.",
 "issuer_ja": "コーアツ工業株式会社",
 "purpose_ja": "投資",
 "code": "1743",
@@ -14798,7 +14851,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WID6",
-"check": null
+"kind": "change",
+"issuer_edinet": "E00299",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WID7",
@@ -16231,7 +16286,7 @@
 "filer": "UBS AG",
 "filer_ja": "ユービーエス・エイ・ジー(銀行)",
 "filer_edinet": "E06459",
-"issuer": "株式会社DDグループ",
+"issuer": "DD GROUP Co.,Ltd.",
 "issuer_ja": "株式会社DDグループ",
 "purpose_ja": "当行における中長期的なディーリング目的による保有。",
 "code": "3037",
@@ -16242,7 +16297,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WH1W",
-"check": null
+"kind": "change",
+"issuer_edinet": "E05673",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WGY7",
@@ -16280,7 +16337,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WHBT",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39928",
+"own": 19.54,
+"joined": 39.71,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WGY0",
@@ -17971,6 +18032,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WELR",
+"kind": "initial",
+"issuer_edinet": "E30880",
+"own": 20.11,
 "check": null
 },
 {
@@ -19510,7 +19574,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WH1C",
-"check": null
+"kind": "change",
+"issuer_edinet": "E01589",
+"own": 1.02,
+"joined": 4.26,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WGLS",
@@ -19757,7 +19825,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WH26",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02129",
+"own": 1.45,
+"joined": 3.73,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WH29",
@@ -20821,7 +20893,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WFU9",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02749",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WGH6",
@@ -22683,6 +22757,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WFR7",
+"kind": "initial",
+"issuer_edinet": "E03103",
 "check": null
 },
 {

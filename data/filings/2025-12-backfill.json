@@ -111,6 +111,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XD06",
+"kind": "initial",
+"issuer_edinet": "E04497",
+"own": 8.75,
+"joined": 0.07,
 "check": null
 },
 {
@@ -187,6 +191,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XCB9",
+"kind": "initial",
+"issuer_edinet": "E31580",
+"own": 3.35,
 "check": null
 },
 {
@@ -320,6 +327,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XCBB",
+"kind": "initial",
+"issuer_edinet": "E31580",
+"own": 3.34,
 "check": null
 },
 {
@@ -396,6 +406,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XCBG",
+"kind": "initial",
+"issuer_edinet": "E31580",
+"own": 3.3,
 "check": null
 },
 {
@@ -567,7 +580,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XDF4",
-"check": null
+"kind": "change",
+"issuer_edinet": "E04914",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XD6V",
@@ -1536,6 +1551,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100W6JH",
+"kind": "initial",
+"issuer_edinet": "E01084",
+"own": 9.9,
+"joined": 1.34,
 "check": null
 },
 {
@@ -3303,6 +3322,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XCLX",
+"kind": "initial",
+"issuer_edinet": "E05066",
 "check": null
 },
 {
@@ -3748,7 +3769,7 @@
 "filer": "Long Corridor Asset Management Limited",
 "filer_ja": "Long Corridor Asset Management Limited",
 "filer_edinet": "E36069",
-"issuer": "株式会社アクアライン",
+"issuer": "Aqualine Ltd.",
 "issuer_ja": "株式会社アクアライン",
 "purpose_ja": "純投資（提出者は投資一任契約に基づき投資権限を有する）",
 "code": "6173",
@@ -3759,6 +3780,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XC1X",
+"kind": "initial",
+"issuer_edinet": "E31694",
 "check": null
 },
 {
@@ -3886,12 +3909,15 @@
 "purpose_ja": "発行者の非公開化を目的としております。したがって、以下の重要提案行為等を行う予定です。提出者は、発行者の普通株式の併合（以下「本株式併合」といいます。）を行うこと及び本株式併合の効力発生を条件として単元株式数の定めを廃止する旨の定款の一部変",
 "code": "7088",
 "ratio": 92.66,
-"ratio_prev": 36.95,
-"change": 55.71,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XCYX",
+"kind": "initial",
+"issuer_edinet": "E35487",
+"own": 55.71,
 "check": null
 },
 {
@@ -7567,17 +7593,20 @@
 "filer": "Bospolder 1 K.K.",
 "filer_ja": "Bospolder 1株式会社",
 "filer_edinet": "E41156",
-"issuer": "フジテック株式会社",
+"issuer": "FUJITEC CO., LTD.",
 "issuer_ja": "フジテック株式会社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいます。）の併合（",
 "code": "6406",
 "ratio": 86.76,
-"ratio_prev": 6.39,
-"change": 80.37,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XC9B",
+"kind": "initial",
+"issuer_edinet": "E01622",
+"own": 78.49,
 "check": null
 },
 {
@@ -7852,7 +7881,7 @@
 "filer": "Yoshiteru Akita",
 "filer_ja": "穐田 誉輝",
 "filer_edinet": "E23311",
-"issuer": "株式会社くふうカンパニーホールディングス",
+"issuer": "Kufu Company Holdings Inc.",
 "issuer_ja": "株式会社くふうカンパニーホールディングス",
 "purpose_ja": "長期保有することを目的としております。",
 "code": "4376",
@@ -7863,6 +7892,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XA5W",
+"kind": "initial",
+"issuer_edinet": "E36733",
 "check": null
 },
 {
@@ -8462,16 +8493,20 @@
 "filer_edinet": "E06485",
 "issuer": "OPTEX GROUP Company,Limited",
 "issuer_ja": "オプテックスグループ株式会社",
-"purpose_ja": "証券業務に係わる商品在庫として保有している。",
+"purpose_ja": "信託財産の運用として保有している。",
 "code": "6914",
 "ratio": 5.59,
 "ratio_prev": null,
 "change": null,
-"purpose": "Securities business (trading inventory / stock lending)",
+"purpose": "Held as trustee (trust assets)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XB8Z",
-"check": null
+"kind": "change",
+"issuer_edinet": "E01998",
+"own": 4.75,
+"joined": 0.84,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XB30",
@@ -9467,17 +9502,20 @@
 "filer": "Fujitsu Limited",
 "filer_ja": "富士通株式会社",
 "filer_edinet": "E01766",
-"issuer": "株式会社ブレインパッド",
+"issuer": "BrainPad Inc.",
 "issuer_ja": "株式会社ブレインパッド",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下同じです。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいま",
 "code": "3655",
 "ratio": 81.02,
-"ratio_prev": 7.59,
-"change": 73.43,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XBWK",
+"kind": "initial",
+"issuer_edinet": "E25817",
+"own": 80.92,
 "check": null
 },
 {
@@ -9510,12 +9548,15 @@
 "purpose_ja": "投資及び建設的な対話（エンゲージメント）を通じた中長期的な企業価値の向上（状況に応じて重要提案行為等を行うことを含む）",
 "code": "3954",
 "ratio": 6.34,
-"ratio_prev": 0.0,
-"change": 6.34,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XB8T",
+"kind": "initial",
+"issuer_edinet": "E00686",
+"own": 0.02,
 "check": null
 },
 {
@@ -12089,17 +12130,20 @@
 "filer": "YAHO Co., Ltd.",
 "filer_ja": "YAHO株式会社",
 "filer_edinet": "E41103",
-"issuer": "ヤスハラケミカル株式会社",
+"issuer": "YASUHARA CHEMICAL CO.,LTD.",
 "issuer_ja": "ヤスハラケミカル株式会社",
 "purpose_ja": "提出者1は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者1は、発行者の普通株式（以下「発行者株式」といいます。）を取得することを目的として、令和7年11月4日から同年12月16日までを買付け等の期間とする公",
 "code": "4957",
 "ratio": 77.35,
-"ratio_prev": 11.41,
-"change": 65.94,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XB1C",
+"kind": "initial",
+"issuer_edinet": "E01033",
+"own": 48.06,
 "check": null
 },
 {
@@ -12271,6 +12315,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XB3T",
+"kind": "initial",
+"issuer_edinet": "E31851",
 "check": null
 },
 {
@@ -12564,7 +12610,7 @@
 "filer": "Kushim Insight, Inc.",
 "filer_ja": "株式会社クシムインサイト",
 "filer_edinet": "E33969",
-"issuer": "株式会社アクアライン",
+"issuer": "Aqualine Ltd.",
 "issuer_ja": "株式会社アクアライン",
 "purpose_ja": "純投資",
 "code": "6173",
@@ -12575,7 +12621,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XAMF",
-"check": null
+"kind": "change",
+"issuer_edinet": "E31694",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100XAIA",
@@ -13077,17 +13125,20 @@
 "filer": "DAIWA HOUSE INDUSTRY CO., LTD.",
 "filer_ja": "大和ハウス工業株式会社",
 "filer_edinet": "E00048",
-"issuer": "住友電設株式会社",
+"issuer": "SUMITOMO DENSETSU CO.,LTD.",
 "issuer_ja": "住友電設株式会社",
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、会社法（平成17年法律第86号。その後の改正を含みます。以下同じです。）第180条に基づき、発行者の普通株式（以下「発行者株式」といいま",
 "code": "1949",
 "ratio": 90.41,
-"ratio_prev": 50.03,
-"change": 40.38,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X9S2",
+"kind": "initial",
+"issuer_edinet": "E00114",
+"own": 40.38,
 "check": null
 },
 {
@@ -13240,6 +13291,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100XA3H",
+"kind": "initial",
+"issuer_edinet": "E05363",
 "check": null
 },
 {
@@ -13989,7 +14042,7 @@
 "filer": "Kushim Insight, Inc.",
 "filer_ja": "株式会社クシムインサイト",
 "filer_edinet": "E33969",
-"issuer": "株式会社アクアライン",
+"issuer": "Aqualine Ltd.",
 "issuer_ja": "株式会社アクアライン",
 "purpose_ja": "純投資",
 "code": "6173",
@@ -14000,7 +14053,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X9YK",
-"check": null
+"kind": "change",
+"issuer_edinet": "E31694",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100X82E",
@@ -15273,7 +15328,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X86Q",
-"check": null
+"kind": "change",
+"issuer_edinet": "E01141",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100X9IM",
@@ -15851,7 +15908,7 @@
 "filer": "Takeshi Okochi",
 "filer_ja": "大垣内 剛",
 "filer_edinet": "E31759",
-"issuer": "株式会社アクアライン",
+"issuer": "Aqualine Ltd.",
 "issuer_ja": "株式会社アクアライン",
 "purpose_ja": "発行会社の創業者であり、安定株主として長期保有しております。",
 "code": "6173",
@@ -15862,6 +15919,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X8TK",
+"kind": "initial",
+"issuer_edinet": "E31694",
 "check": null
 },
 {
@@ -15900,7 +15959,9 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X9S3",
-"check": null
+"kind": "change",
+"issuer_edinet": "E31344",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100X8UY",
@@ -16893,7 +16954,7 @@
 {
 "doc_id": "S100X8GF",
 "submitted": "2025-12-09 09:42",
-"filer": "TANI MASATO",
+"filer": "TOKYO BASE Co., Ltd.",
 "filer_ja": "株式会社TOKYO BASE",
 "filer_edinet": "E31742",
 "issuer": "TOKYO BASE Co., Ltd.",
@@ -16907,6 +16968,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X8GF",
+"kind": "initial",
+"issuer_edinet": "E31742",
+"own": 27.32,
 "check": null
 },
 {
@@ -21019,7 +21083,7 @@
 "filer": "KANEDATAKUYA",
 "filer_ja": "金田 卓也",
 "filer_edinet": "E40863",
-"issuer": "株式会社アクアライン",
+"issuer": "Aqualine Ltd.",
 "issuer_ja": "株式会社アクアライン",
 "purpose_ja": "純投資",
 "code": "6173",
@@ -21030,6 +21094,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X87Y",
+"kind": "change",
+"issuer_edinet": "E31694",
 "check": "both below 5%"
 },
 {
@@ -21087,6 +21153,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X8G2",
+"kind": "initial",
+"issuer_edinet": "E00695",
 "check": null
 },
 {
@@ -24952,7 +25020,7 @@
 "filer": "Takeshi Okochi",
 "filer_ja": "大垣内 剛",
 "filer_edinet": "E31759",
-"issuer": "株式会社アクアライン",
+"issuer": "Aqualine Ltd.",
 "issuer_ja": "株式会社アクアライン",
 "purpose_ja": "発行会社の創業者であり、安定株主として長期保有しております。",
 "code": "6173",
@@ -24963,6 +25031,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X51X",
+"kind": "initial",
+"issuer_edinet": "E31694",
 "check": null
 },
 {

@@ -1853,12 +1853,14 @@
 "purpose_ja": "純投資",
 "code": "2338",
 "ratio": 13.17,
-"ratio_prev": 0.0,
-"change": 13.17,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X6CB",
+"kind": "initial",
+"issuer_edinet": "E05315",
 "check": null
 },
 {
@@ -2467,6 +2469,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X5ZI",
+"kind": "initial",
+"issuer_edinet": "E32163",
+"own": 10.56,
 "check": null
 },
 {
@@ -2646,7 +2651,7 @@
 "filer": "TMKR Co., Ltd.",
 "filer_ja": "株式会社TMKR",
 "filer_edinet": "E41019",
-"issuer": "パラマウントベッドホールディングス株式会社",
+"issuer": "PARAMOUNT BED HOLDINGS CO.,LTD.",
 "issuer_ja": "パラマウントベッドホールディングス株式会社",
 "purpose_ja": "提出者１（以下「公開買付者」といいます。）は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、公開買付者は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき、発行者の普通株式の",
 "code": "7817",
@@ -2657,7 +2662,11 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X5QF",
-"check": null
+"kind": "change",
+"issuer_edinet": "E25664",
+"own": 49.29,
+"joined": 29.29,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100X5LC",
@@ -5583,7 +5592,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X69V",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02882",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100X5ZZ",
@@ -5672,12 +5683,15 @@
 "purpose_ja": "当社が無限責任組合員となっている投資事業組合からの純投資",
 "code": "6551",
 "ratio": 5.05,
-"ratio_prev": 0.0,
-"change": 5.05,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment for clients (asset manager)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X59R",
+"kind": "initial",
+"issuer_edinet": "E33272",
+"own": 4.41,
 "check": null
 },
 {
@@ -5938,12 +5952,14 @@
 "purpose_ja": "投資及び状況に応じて経営陣への助言、重要提案行為等を行うこと",
 "code": "8202",
 "ratio": 23.72,
-"ratio_prev": 0.0,
-"change": 23.72,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X5GR",
+"kind": "initial",
+"issuer_edinet": "E03101",
 "check": null
 },
 {
@@ -6394,12 +6410,16 @@
 "purpose_ja": "証券投資信託の財産及び投資一任契約による顧客資金として保有。",
 "code": "4062",
 "ratio": 5.15,
-"ratio_prev": 0.0,
-"change": 5.15,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment for clients (asset manager)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X5HY",
+"kind": "initial",
+"issuer_edinet": "E00775",
+"own": 4.89,
+"joined": 0.28,
 "check": null
 },
 {
@@ -8503,12 +8523,15 @@
 "purpose_ja": "投資及び建設的な対話（エンゲージメント）を通じた中長期的な企業価値の向上（状況に応じて重要提案行為等を行うことを含む）",
 "code": "4112",
 "ratio": 5.26,
-"ratio_prev": 0.0,
-"change": 5.26,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X5BS",
+"kind": "initial",
+"issuer_edinet": "E00809",
+"own": 0.03,
 "check": null
 },
 {
@@ -9828,7 +9851,7 @@
 "filer": "Imon Corporation Inc.",
 "filer_ja": "株式会社井門コーポレーション",
 "filer_edinet": "E12197",
-"issuer": "サンユー建設株式会社",
+"issuer": "SANYU CONSTRUCTION CO.,LTD.",
 "issuer_ja": "サンユー建設株式会社",
 "purpose_ja": "安定株主として長期保有するため。ただし、（６）「当該株券等に関する担保契約等重要な契約」に記載のとおり、提出者１は、令和7年11月12日付で、共同保有者による発行者の普通株式（以下「発行者株式」という。）に対する公開買付け（以下「本公開買付",
 "code": "1841",
@@ -9839,6 +9862,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X4XR",
+"kind": "initial",
+"issuer_edinet": "E00101",
+"own": 6.47,
+"joined": 2.94,
 "check": null
 },
 {
@@ -10162,6 +10189,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X50Q",
+"kind": "change",
+"issuer_edinet": "E00906",
 "check": "both below 5%"
 },
 {
@@ -12290,6 +12319,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WYAR",
+"kind": "initial",
+"issuer_edinet": "E01176",
 "check": null
 },
 {
@@ -12936,6 +12967,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WYRO",
+"kind": "initial",
+"issuer_edinet": "E40398",
 "check": null
 },
 {
@@ -13639,7 +13672,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100X0CG",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02980",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100WYH2",
@@ -15889,7 +15924,7 @@
 "filer": "Yasutoyo Fusejima",
 "filer_ja": "伏島 靖豊",
 "filer_edinet": "E06732",
-"issuer": "フロイント産業株式会社",
+"issuer": "Freund Corporation",
 "issuer_ja": "フロイント産業株式会社",
 "purpose_ja": "提出者５は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者５は、会社法（平成17年法律第86号。その後の改正を含みます。）第180条に基づき、本公開買付け（以下に定義します。）の終了後に本スクイーズアウト手続",
 "code": "6312",
@@ -15900,6 +15935,10 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WY0K",
+"kind": "initial",
+"issuer_edinet": "E01706",
+"own": 6.62,
+"joined": 60.68,
 "check": null
 },
 {
@@ -18598,6 +18637,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WXUZ",
+"kind": "initial",
+"issuer_edinet": "E37175",
 "check": null
 },
 {
@@ -18636,6 +18677,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WXV8",
+"kind": "initial",
+"issuer_edinet": "E40979",
+"own": 32.19,
+"joined": 15.35,
 "check": null
 },
 {
@@ -18674,6 +18719,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WYXT",
+"kind": "initial",
+"issuer_edinet": "E02247",
 "check": null
 },
 {
@@ -21087,6 +21134,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100WX9K",
+"kind": "initial",
+"issuer_edinet": "E03101",
+"own": 5.88,
 "check": null
 },
 {

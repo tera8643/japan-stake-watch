@@ -2182,6 +2182,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VTQG",
+"kind": "initial",
+"issuer_edinet": "E40546",
+"own": 35.47,
+"joined": 25.43,
 "check": null
 },
 {
@@ -3094,7 +3098,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VT1S",
-"check": null
+"kind": "change",
+"issuer_edinet": "E02489",
+"own": 45.49,
+"joined": 0.66,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VTD4",
@@ -3189,7 +3197,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VTFI",
-"check": null
+"kind": "change",
+"issuer_edinet": "E03756",
+"own": 2.46,
+"joined": 3.03,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VT7V",
@@ -4101,7 +4113,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VSX7",
-"check": null
+"kind": "change",
+"issuer_edinet": "E36405",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VQBL",
@@ -4177,6 +4191,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VT7F",
+"kind": "initial",
+"issuer_edinet": "E36405",
 "check": null
 },
 {
@@ -4690,6 +4706,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VT93",
+"kind": "initial",
+"issuer_edinet": "E36405",
 "check": null
 },
 {
@@ -6324,6 +6342,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VSOM",
+"kind": "initial",
+"issuer_edinet": "E37157",
 "check": null
 },
 {
@@ -6845,17 +6865,20 @@
 "filer": "K.K. BCJ-92",
 "filer_ja": "株式会社BCJ-92",
 "filer_edinet": "E40478",
-"issuer": "株式会社ジャムコ",
+"issuer": "JAMCO CORPORATION",
 "issuer_ja": "株式会社ジャムコ",
 "purpose_ja": "提出者１は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。提出者１は、発行者の普通株式（「本株式」）を取得することを目的として、2025年４月21日から2025年５月21日までを買付け等の期間とする公開買付け（「本",
 "code": "7408",
 "ratio": 89.49,
-"ratio_prev": 33.34,
-"change": 56.15,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VRWX",
+"kind": "initial",
+"issuer_edinet": "E02254",
+"own": 45.05,
 "check": null
 },
 {
@@ -11372,12 +11395,15 @@
 "purpose_ja": "提出者は、発行者の非公開化を目的とした重要提案行為等を行うことを予定しております。具体的には、提出者は、発行者の普通株式の全て（但し、共同保有者の株式会社エプシモーヴェが所有する発行者株式（以下「本不応募株式」といいます。）を除きます。）を",
 "code": "4267",
 "ratio": 97.41,
-"ratio_prev": 48.84,
-"change": 48.57,
+"ratio_prev": null,
+"change": null,
 "purpose": "May make proposals to management",
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VRUJ",
+"kind": "initial",
+"issuer_edinet": "E37358",
+"own": 48.57,
 "check": null
 },
 {
@@ -11663,7 +11689,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VRAS",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39906",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VQND",
@@ -11758,6 +11786,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VPF9",
+"kind": "initial",
+"issuer_edinet": "E01657",
 "check": null
 },
 {
@@ -12032,17 +12062,20 @@
 "filer": "Sumitomo Forestry Co., Ltd.",
 "filer_ja": "住友林業株式会社",
 "filer_edinet": "E00011",
-"issuer": "LeTech",
+"issuer": "LeTech Corporation",
 "issuer_ja": "株式会社LeTech",
 "purpose_ja": "提出者は、発行者を非公開化し、提出者の完全子会社とすることを予定しております。なお、提出者は、発行者の普通株式（以下「発行者株式」といいます。）等を取得することを目的として、2025年３月31日から2025年５月14日を公開買付期間とする公",
 "code": "3497",
 "ratio": 83.42,
-"ratio_prev": 10.55,
-"change": 72.87,
+"ratio_prev": null,
+"change": null,
 "purpose": "Tender offer / taking private / making it a subsidiary",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VRGJ",
+"kind": "initial",
+"issuer_edinet": "E34322",
+"own": 68.66,
 "check": null
 },
 {
@@ -12550,12 +12583,14 @@
 "purpose_ja": "純投資",
 "code": "3808",
 "ratio": 24.89,
-"ratio_prev": 0.0,
-"change": 24.89,
+"ratio_prev": null,
+"change": null,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VR5F",
+"kind": "initial",
+"issuer_edinet": "E05587",
 "check": null
 },
 {
@@ -13234,12 +13269,14 @@
 "purpose_ja": "ネパール水力電力発電所事業における共同出資事業に関する保有",
 "code": "3133",
 "ratio": 5.32,
-"ratio_prev": 0.0,
-"change": 5.32,
+"ratio_prev": null,
+"change": null,
 "purpose": "Other (see original filing)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VQQ7",
+"kind": "initial",
+"issuer_edinet": "E31367",
 "check": null
 },
 {
@@ -13601,6 +13638,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VPQ0",
+"kind": "initial",
+"issuer_edinet": "E02328",
+"own": 35.11,
 "check": null
 },
 {
@@ -14627,6 +14667,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VPEH",
+"kind": "initial",
+"issuer_edinet": "E03434",
+"own": 3.19,
 "check": null
 },
 {
@@ -17268,7 +17311,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VP21",
-"check": null
+"kind": "change",
+"issuer_edinet": "E04179",
+"own": 0.65,
+"joined": 4.37,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VPRB",
@@ -17800,7 +17847,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VPF1",
-"check": null
+"kind": "change",
+"issuer_edinet": "E03299",
+"own": 9.51,
+"joined": 1.18,
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VPTV",
@@ -18408,6 +18459,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VPHN",
+"kind": "initial",
+"issuer_edinet": "E40647",
+"own": 40.53,
+"joined": 40.52,
 "check": null
 },
 {
@@ -18427,6 +18482,8 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VPI4",
+"kind": "initial",
+"issuer_edinet": "E40647",
 "check": null
 },
 {
@@ -19643,7 +19700,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VPIE",
-"check": null
+"kind": "change",
+"issuer_edinet": "E39788",
+"check": "change report without a previous stake"
 },
 {
 "doc_id": "S100VO9P",
@@ -20783,6 +20842,9 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100VO99",
+"kind": "initial",
+"issuer_edinet": "E03478",
+"own": 1.83,
 "check": null
 },
 {
