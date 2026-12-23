@@ -20,7 +20,7 @@ from stakewatch import nfkc, check_item, fill_previous, highlights, consistency_
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
 REPO_URL = "https://github.com/tera8643/japan-stake-watch"  # 公開ソース（解説ページ・構造化データから参照）
-SIGNUP = os.environ.get("SIGNUP_URL") or "https://buttondown.com/japanstakewatch"
+SIGNUP = os.environ.get("SIGNUP_URL") or "https://buttondown.com/JapanOwnershipLedger"
 CSS = layout.CSS
 ACTIVIST_LONG = "Purpose includes making important proposals to management (activist intent)"
 PURPOSE_FIX = {"Discretionary investment for clients": "Pure investment for clients (asset manager)"}

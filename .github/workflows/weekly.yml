@@ -61,7 +61,7 @@ jobs:
         run: python src/sitegen.py data/filings docs
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://tera8643.github.io/japan-stake-watch' }}
-          SIGNUP_URL: ${{ vars.SIGNUP_URL || 'https://buttondown.com/japanstakewatch' }}
+          SIGNUP_URL: ${{ vars.SIGNUP_URL || 'https://buttondown.com/JapanOwnershipLedger' }}
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}   # 任意: Cloudflare Web Analytics（無料）。未設定なら解析なし
       - uses: ./.github/actions/deploy-site
         if: ${{ !cancelled() }}

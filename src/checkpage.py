@@ -118,7 +118,7 @@ def _sample_body(site: str) -> str:
         f"<a class='btn' href='{site}/report/?from=sample'>Join the waitlist</a><p class='fine'>No payment is taken now.</p></div>")
 
 
-def build(out: str, site: str, css: str = "", verify_meta: str = "", site_user: str = "japanstakewatch") -> list[tuple[str, None]]:
+def build(out: str, site: str, css: str = "", verify_meta: str = "", site_user: str = layout.BD_USER) -> list[tuple[str, None]]:
     os.makedirs(f"{out}/check", exist_ok=True)
     os.makedirs(f"{out}/report", exist_ok=True)
 

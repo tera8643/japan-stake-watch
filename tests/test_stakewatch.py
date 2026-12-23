@@ -391,3 +391,16 @@ def test_search_entry_points(tmp_path):
     assert None not in ds.values()
     assert "Tender offers in Japan 2026" in (out / "tender-offers.html").read_text()
     assert "Elliott Management Japan holdings" in (out / "activists" / "elliott.html").read_text()
+
+
+def test_signup_links_use_the_current_buttondown_name(tmp_path):
+    """Buttondownのユーザー名を変えたのに、フォームやリンクが古い名前のまま残るのを防ぐ。"""
+    import re, sitegen, layout, stakewatch
+    d = tmp_path / "data" / "filings"; d.mkdir(parents=True)
+    (d / "a.json").write_text("[]")
+    out = tmp_path / "docs"
+    sitegen.build(str(d), str(out))
+    pages = "".join(p.read_text() for p in out.rglob("*.html"))
+    names = set(re.findall(r"buttondown\.com/api/emails/embed-subscribe/([^'\"]+)", pages))
+    assert names == {layout.BD_USER}
+    assert stakewatch.SIGNUP.endswith("/" + layout.BD_USER) and sitegen.SIGNUP == stakewatch.SIGNUP
