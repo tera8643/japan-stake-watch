@@ -44,6 +44,7 @@ runs:
         artifact_name: github-pages-${{ github.run_attempt }}
     # ここに来るのは公開に成功したときだけ（公開できていないURLを検索エンジンに知らせない）
     - name: notify search engines (IndexNow, free)
+      continue-on-error: true
       shell: bash
       run: python src/indexnow.py docs /tmp/old_sitemap.xml
       env:

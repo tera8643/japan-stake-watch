@@ -207,6 +207,7 @@ def update_index(key: str, end: dt.date, index_path: str = INDEX, back_days: int
     """提出書類一覧（日付ごと）から、会社ごとの最新の有報・半期報告書のdocIDを索引にする。
     前回より新しい日は毎回、古い日は1回あたり back_days 日ずつ（最大 max_back 日前まで）さかのぼる。"""
     idx = json.load(open(index_path)) if os.path.exists(index_path) else {"newest": None, "oldest": None, "docs": {}}
+    end = min(end, dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date() - dt.timedelta(days=1))  # 当日と先の日付は、まだ書類が出そろっていないので「確認済み」にしない
     days = []
     newest = dt.date.fromisoformat(idx["newest"]) if idx["newest"] else None
     oldest = dt.date.fromisoformat(idx["oldest"]) if idx["oldest"] else end + dt.timedelta(days=1)
