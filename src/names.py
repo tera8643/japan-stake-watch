@@ -10,7 +10,7 @@
 JPXの上場銘柄一覧は利用規約で商用の二次利用が禁止されているため使わない（2026-12-20確認）。
 """
 from __future__ import annotations
-import csv, io, json, os, re, sys, time, unicodedata, zipfile, datetime as dt
+import csv, html, io, json, os, re, sys, time, unicodedata, zipfile, datetime as dt
 import urllib.parse, urllib.request
 
 API = "https://api.edinet-fsa.go.jp/api/v2"
@@ -27,7 +27,7 @@ IPO_DAYS = 90
 
 
 def nfkc(t: str) -> str:
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", t or "")).strip()
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", html.unescape(t or ""))).strip()  # 有報の英訳名は「&amp;」のまま入っていることがある
 
 
 def ja_key(t: str) -> str:
@@ -107,6 +107,7 @@ class Names:
         for i in items:
             ja, code = nfkc(i.get("issuer_ja") or ""), i.get("code")
             if ja and code:
+                code = self.fix_code(code, ja)
                 self.ja_hint[code] = ja
                 if i.get("issuer_edinet"):
                     self.ed_hint[code] = i["issuer_edinet"]
@@ -130,7 +131,7 @@ class Names:
         if not c.get("en"):
             c = self.extra.get(code) or {}
         if c.get("en"):
-            return c["en"], "annual-report"
+            return nfkc(c["en"]), "annual-report"
         if code not in self.en_by_code and self.en_by_edinet.get(self.edinet_of(code, ja) or ""):
             return self.en_by_edinet[self.edinet_of(code, ja)], "edinet-codelist-by-name"
         ln = latin_name(ja or self.ja_by_code.get(code, "") or self.ja_hint.get(code, ""))
@@ -139,7 +140,8 @@ class Names:
         return None, ""
 
     def fix_code(self, code: str, issuer_ja: str) -> str:
-        """2026-12-19以前のデータの修復: 証券コードが日本語の発行者名と食い違う場合、名前からコードを引き直す。"""
+        """証券コードが日本語の発行者名と食い違う場合、名前からコードを引き直す（提出者の打ち間違い 3133→3313 など。
+        2026-12-19以前のデータの修復も兼ねる）。"""
         if not issuer_ja or not self.code_by_ja:
             return code
         if code in self.ja_by_code and ja_key(self.ja_by_code[code]) == ja_key(issuer_ja):
@@ -269,6 +271,8 @@ def resolve(names: Names, codes, key: str, end: dt.date, budget_sec: int = 480, 
             try:
                 q = urllib.parse.urlencode({"type": 5, "Subscription-Key": key})
                 en = english_from_rows(_rows(_get(f"{API}/documents/{doc[0]}?{q}")))
+                if en and re.search(r"asset management", en, re.I) and "投資法人" in names.ja_hint.get(code, ""):
+                    en = None  # 投資法人の表紙に、資産運用会社の英訳名だけが書かれていることがある
             except Exception as e:  # noqa: BLE001
                 print(f"name skip {code}: {e}", file=sys.stderr)
                 continue

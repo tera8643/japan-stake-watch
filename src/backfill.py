@@ -24,46 +24,72 @@ def load(path: str) -> list:
     return json.load(open(path)) if os.path.exists(path) else []
 
 
+def needs_recheck(cur: dict, meta: dict, path: str) -> bool:
+    """2026-12-23 以前の抽出で取り違えた可能性がある報告か。初めての報告なのに前回割合がある（共同保有者の値を拾った）、
+    または変更報告書なのに前回割合が無い（「新規5%超」と誤表示される）もの。週報・日次で配信した分は件数が少ないので全件を見直す。
+    取り直した報告には kind が付くので二度は取らない。"""
+    if "kind" in cur:
+        return False
+    if not path.endswith("-backfill.json"):
+        return True
+    desc = meta.get("docDescription") or ""
+    return (desc.startswith("大量保有報告書") and cur.get("ratio_prev") is not None) or (desc.startswith("変更報告書") and cur.get("ratio_prev") is None)
+
+
 def run(key: str, today: dt.date, budget_min: float, target_days: int) -> dict:
     os.makedirs("data/filings", exist_ok=True)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     floor = today - dt.timedelta(days=target_days)
     if not state.get("next"):
-        # 既存データ（毎日の自動取得）より前の日から始める
+        # 既存データ（毎日の自動取得）の最初の日から始める（その日は一部しか取れていないことがある。取得済みの報告は飛ばす）
         known = [i["submitted"][:10] for f in os.listdir("data/filings") if f.endswith(".json")
                  for i in load(f"data/filings/{f}") if i.get("submitted")]
-        start = dt.date.fromisoformat(min(known)) - dt.timedelta(days=1) if known else today - dt.timedelta(days=1)
+        start = dt.date.fromisoformat(min(known)) if known else today - dt.timedelta(days=1)
         state = {"next": start.isoformat(), "days": 0, "filings": 0, "no_csv_days": 0}
     day = dt.date.fromisoformat(state["next"])
     deadline = time.time() + budget_min * 60
-    seen = set()
-    for f in os.listdir("data/filings"):
-        if f.endswith(".json"):
-            seen |= {i["doc_id"] for i in load(f"data/filings/{f}")}
-    bucket_path, bucket = None, []
+    store = {f"data/filings/{f}": load(f"data/filings/{f}") for f in sorted(os.listdir("data/filings")) if f.endswith(".json")}
+    where: dict = {}  # doc_id → 保存場所（週報と日次の両方に入っている報告もある）
+    for path, items in store.items():
+        for n, i in enumerate(items):
+            where.setdefault(i["doc_id"], []).append((path, n))
+    changed: set = set()
+
+    def flush() -> None:
+        for path in changed:
+            json.dump(store[path], open(path, "w"), ensure_ascii=False, indent=0)
+        changed.clear()
+
     while day >= floor and time.time() < deadline:
         try:
             metas = sw.list_filings(day.isoformat(), key)
         except Exception as e:  # noqa: BLE001  一時的な障害は次回に持ち越す
             print(f"list failed {day}: {e}", file=sys.stderr)
             break
-        if month_path(day) != bucket_path:
-            if bucket_path:
-                json.dump(bucket, open(bucket_path, "w"), ensure_ascii=False, indent=0)
-            bucket_path, bucket = month_path(day), load(month_path(day))
         n_new = 0
         for meta in metas:
-            if meta["docID"] in seen:
+            old = where.get(meta["docID"], [])
+            if old and not any(needs_recheck(store[p][n], meta, p) for p, n in old):
                 continue
             try:
                 it = sw.summarize(meta, sw.extract(sw.fetch_csv_rows(meta["docID"], key)))
                 it["check"] = sw.check_item(it)
-                bucket.append(it)
-                seen.add(meta["docID"])
-                n_new += 1
             except Exception as e:  # noqa: BLE001
                 print(f"skip {meta.get('docID')}: {e}", file=sys.stderr)
+                continue
+            if old:
+                state["rechecked"] = state.get("rechecked", 0) + 1
+            else:
+                bucket = store.setdefault(month_path(day), [])
+                bucket.append(None)
+                old = where[meta["docID"]] = [(month_path(day), len(bucket) - 1)]
+                n_new += 1
+            for p, n in old:
+                store[p][n] = it
+                changed.add(p)
             time.sleep(0.25)
+        if day.day == 1:
+            flush()
         # 平日なのにCSV付きの報告が0件の日が続いたら、CSVの提供期間より前に来たとみなして止める
         state["no_csv_days"] = state.get("no_csv_days", 0) + 1 if (not metas and day.weekday() < 5) else 0
         state["days"] += 1
@@ -74,8 +100,7 @@ def run(key: str, today: dt.date, budget_min: float, target_days: int) -> dict:
             state["done"] = True
             break
         time.sleep(0.25)
-    if bucket_path:
-        json.dump(bucket, open(bucket_path, "w"), ensure_ascii=False, indent=0)
+    flush()
     if day < floor:
         state["done"] = True
     json.dump(state, open(STATE, "w"), indent=1)

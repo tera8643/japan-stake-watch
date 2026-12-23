@@ -458,7 +458,7 @@ Other <code>type</code> values return the original XBRL (1), the PDF (2), attach
 <ul>
 <li><b>Match element IDs exactly.</b> The CSV also carries the filer's own cover data, including <code>SecurityCodeDEI</code>, the filer's own securities code when the filer is itself listed.
 Searching labels for “証券コード” picks that up instead of the issuer's code. We made this mistake early on and now match the full element ID.</li>
-<li><b>Take the combined ratio.</b> When there are joint holders, the holding ratio appears once per holder and once in the summary table. The largest value is the combined figure, which is the one that counts for the 5% rule.</li>
+<li><b>Take the combined ratio.</b> When there are joint holders, the holding ratio appears once per holder and once in the summary table. The largest value is the combined figure, which is the one that counts for the 5% rule. Do not do the same for the previous ratio: in a first report the combined previous ratio is empty, while a joint holder who filed earlier may still show one. Use <code>コンテキストID</code> to tell the holders (<code>…JointHolder1Member</code>) from the total.</li>
 <li><b>Ratios are fractions.</b> <code>0.0690</code> in the CSV is 6.90% in the PDF.</li>
 <li><b>First report or change report.</b> Both have <code>docTypeCode</code> 350. A change report fills in the ratio in the previous report; a first report leaves it empty.</li>
 <li><b>Classify the purpose from the main sentence.</b> The purpose field is free text, and a trailing note about collateral or lending can mislead a keyword match.</li>

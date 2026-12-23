@@ -1,12 +1,361 @@
 {
+ "2971": {
+  "doc": "S100ZAE4",
+  "tried": "2026-12-23"
+ },
+ "2972": {
+  "date": "2026-11-27",
+  "doc": "S100ZKO6",
+  "en": "SANKEI REAL ESTATE Inc."
+ },
+ "2979": {
+  "date": "2026-08-26",
+  "doc": "S100YYUP",
+  "en": "SOSiLA Logistics REIT, Inc."
+ },
+ "2989": {
+  "date": "2026-10-29",
+  "doc": "S100ZAT6",
+  "en": "Tokaido REIT, Inc."
+ },
+ "3226": {
+  "date": "2026-11-30",
+  "doc": "S100ZKNI",
+  "en": "Mitsui Fudosan Accommodations Fund Inc."
+ },
+ "3234": {
+  "date": "2026-10-28",
+  "doc": "S100ZA3V",
+  "en": "MORI HILLS REIT INVESTMENT CORPORATION"
+ },
+ "3249": {
+  "date": "2026-10-22",
+  "doc": "S100Z97F",
+  "en": "Industrial &amp; Infrastructure Fund Investment Corporation"
+ },
+ "3269": {
+  "date": "2026-10-27",
+  "doc": "S100ZA47",
+  "en": "Advance Residence Investment Corporation"
+ },
+ "3279": {
+  "date": "2026-08-27",
+  "doc": "S100YZ1Y",
+  "en": "Activia Properties Inc."
+ },
+ "3282": {
+  "date": "2026-10-23",
+  "doc": "S100Z9Q0",
+  "en": "Comforia Residential REIT,Inc"
+ },
+ "3283": {
+  "date": "2026-08-28",
+  "doc": "S100YZ1R",
+  "en": "Nippon Prologis REIT, Inc."
+ },
+ "3287": {
+  "date": "2026-07-24",
+  "doc": "S100YRWX",
+  "en": "Hoshino Resorts REIT, Inc."
+ },
+ "3290": {
+  "date": "2026-11-27",
+  "doc": "S100ZKBL",
+  "en": "One REIT, Inc."
+ },
+ "3292": {
+  "date": "2026-10-26",
+  "doc": "S100Z9VS",
+  "en": "AEON REIT Investment Corporation"
+ },
+ "3295": {
+  "date": "2026-11-25",
+  "doc": "S100ZJXI",
+  "en": "Hulic Reit, Inc."
+ },
+ "3296": {
+  "date": "2026-09-29",
+  "doc": "S100Z4QO",
+  "en": "NIPPON REIT Investment Corporation"
+ },
+ "3309": {
+  "date": "2026-07-30",
+  "doc": "S100YT2U",
+  "en": "Sekisui House Reit, Inc."
+ },
+ "3451": {
+  "date": "2026-07-30",
+  "doc": "S100YT01",
+  "en": "Tosei Reit Investment Corporation"
+ },
+ "3455": {
+  "date": "2026-10-28",
+  "doc": "S100ZA9E",
+  "en": "Healthcare &amp; Medical Investment Corporation"
+ },
+ "3459": {
+  "date": "2026-10-29",
+  "doc": "S100ZATH",
+  "en": "Samty Residential Investment Corporation"
+ },
+ "3462": {
+  "date": "2026-11-27",
+  "doc": "S100ZKKZ",
+  "en": "Nomura Real Estate Master Fund, Inc."
+ },
+ "3463": {
+  "date": "2026-10-28",
+  "doc": "S100ZA9W",
+  "en": "Ichigo Hotel REIT Investment Corporation"
+ },
+ "3466": {
+  "date": "2026-11-27",
+  "doc": "S100ZKO2",
+  "en": "LaSalle LOGIPORT REIT"
+ },
+ "3468": {
+  "date": "2026-10-29",
+  "doc": "S100ZAMP",
+  "en": "Star Asia Investment Corporation"
+ },
+ "3471": {
+  "date": "2026-10-27",
+  "doc": "S100ZA7L",
+  "en": "Mitsui Fudosan Logistics Park Inc."
+ },
+ "3472": {
+  "date": "2026-08-26",
+  "doc": "S100YYUU",
+  "en": "Nippon Hotel &amp; Residential Investment Corporation"
+ },
+ "3476": {
+  "date": "2026-07-30",
+  "doc": "S100YT0B",
+  "en": "MIRAI Corporation"
+ },
+ "3481": {
+  "date": "2026-11-24",
+  "doc": "S100ZJKW",
+  "en": "Mitsubishi Estate Logistics REIT Investment Corporation"
+ },
+ "3487": {
+  "date": "2026-09-24",
+  "doc": "S100Z3E7",
+  "en": "CRE Logistics REIT, Inc."
+ },
+ "3488": {
+  "date": "2026-11-27",
+  "doc": "S100ZKM3",
+  "en": "CENTRAL REIT Investment Corporation"
+ },
+ "3492": {
+  "date": "2026-11-27",
+  "doc": "S100ZKPB",
+  "en": "MIRARTH Real Estate Investment Corporation"
+ },
+ "3544": {
+  "date": "2026-08-06",
+  "doc": "S100YUHC",
+  "en": "SATUDORA HOLDINGS CO.,LTD."
+ },
+ "3902": {
+  "date": "2026-03-24",
+  "doc": "S100XSN5",
+  "en": "Medical Data Vision Co.,Ltd."
+ },
+ "401A": {
+  "date": "2026-10-29",
+  "doc": "S100ZAT8",
+  "en": "Kasumigaseki Hotel REIT Investment Corporation"
+ },
  "4380": {
   "date": "2026-09-14",
   "doc": "S100Z27W",
   "en": "M-mart Inc."
  },
+ "4494": {
+  "date": "2026-05-27",
+  "doc": "S100Y6VZ",
+  "en": "Vario Secure Inc."
+ },
+ "509A": {
+  "date": "2026-08-28",
+  "doc": "S100YZF0",
+  "en": "Green Light Renewable Energy Infrastructure Fund"
+ },
  "6070": {
   "date": "2026-11-13",
   "doc": "S100ZG3E",
   "en": "CAREERLINK CO., LTD."
+ },
+ "652A": {
+  "date": "2026-10-22",
+  "doc": "S100Z9KE",
+  "en": "toggle holdings, Inc."
+ },
+ "669A": {
+  "date": "2026-11-24",
+  "doc": "S100ZJKH",
+  "en": "M&amp;A Loyal Advisory Co., Ltd."
+ },
+ "676A": {
+  "date": "2026-12-07",
+  "doc": "S100ZMED",
+  "en": "SmartNews, Inc."
+ },
+ "686A": {
+  "date": "2026-12-10",
+  "doc": "S100ZN5K",
+  "en": "IG Holdings Corporation"
+ },
+ "688A": {
+  "date": "2026-12-10",
+  "doc": "S100ZN2J",
+  "en": "Connecty Inc."
+ },
+ "7082": {
+  "date": "2026-08-14",
+  "doc": "S100YWTG",
+  "en": "Jimoty, Inc."
+ },
+ "711A": {
+  "date": "2026-12-11",
+  "doc": "S100ZNGJ",
+  "en": "UNITEC FOODS CO.,LTD."
+ },
+ "7940": {
+  "date": "2026-06-17",
+  "doc": "S100YDAF",
+  "en": "WAVELOCK HOLDINGS CO., LTD."
+ },
+ "8951": {
+  "date": "2026-09-29",
+  "doc": "S100Z4TG",
+  "en": "Nippon Building Fund Inc."
+ },
+ "8952": {
+  "date": "2026-06-25",
+  "doc": "S100YKO3",
+  "en": "Japan Real Estate Investment Corporation"
+ },
+ "8953": {
+  "date": "2026-11-27",
+  "doc": "S100ZK4I",
+  "en": "Japan Metropolitan Fund Investment Corporation"
+ },
+ "8954": {
+  "date": "2026-11-24",
+  "doc": "S100ZJ8Y",
+  "en": "ORIX JREIT Inc."
+ },
+ "8955": {
+  "date": "2026-09-25",
+  "doc": "S100Z46N",
+  "en": "Japan Prime Realty Investment Corporation"
+ },
+ "8956": {
+  "date": "2026-07-30",
+  "doc": "S100YT3Q",
+  "en": "NTT UD REIT Investment Corporation"
+ },
+ "8957": {
+  "date": "2026-10-30",
+  "doc": "S100ZB16",
+  "en": "TOKYU REIT, Inc."
+ },
+ "8958": {
+  "date": "2026-06-23",
+  "doc": "S100YIB4",
+  "en": "Global One Real Estate Investment Corporation"
+ },
+ "8960": {
+  "date": "2026-08-26",
+  "doc": "S100YYJB",
+  "en": "United Urban Investment Corporation"
+ },
+ "8961": {
+  "date": "2026-11-26",
+  "doc": "S100ZJYZ",
+  "en": "MORI TRUST REIT, Inc."
+ },
+ "8963": {
+  "date": "2026-09-28",
+  "doc": "S100Z4K8",
+  "en": "Invincible Investment Corporation"
+ },
+ "8966": {
+  "date": "2026-11-19",
+  "doc": "S100ZJ02",
+  "en": "HEIWA REAL ESTATE REIT, Inc."
+ },
+ "8967": {
+  "date": "2026-10-29",
+  "doc": "S100ZAKY",
+  "en": "Japan Logistics Fund, Inc."
+ },
+ "8968": {
+  "date": "2026-11-27",
+  "doc": "S100ZKM9",
+  "en": "Fukuoka REIT Corporation"
+ },
+ "8972": {
+  "date": "2026-07-30",
+  "doc": "S100YSXH",
+  "en": "KDX Realty Investment Corporation"
+ },
+ "8975": {
+  "date": "2026-07-27",
+  "doc": "S100YSI5",
+  "en": "Ichigo Office REIT Investment Corporation"
+ },
+ "8976": {
+  "date": "2026-08-20",
+  "doc": "S100YXWO",
+  "en": "Daiwa Office Investment Corporation"
+ },
+ "8977": {
+  "date": "2026-08-25",
+  "doc": "S100YYFW",
+  "en": "Hankyu Hanshin REIT, Inc."
+ },
+ "8979": {
+  "date": "2026-07-28",
+  "doc": "S100YSP8",
+  "en": "Starts Proceed Investment Corporation"
+ },
+ "8984": {
+  "date": "2026-11-19",
+  "doc": "S100ZJ0P",
+  "en": "Daiwa House REIT Investment Corporation"
+ },
+ "8985": {
+  "date": "2026-09-17",
+  "doc": "S100Z2XE",
+  "en": "Japan Hotel REIT Investment Corporation"
+ },
+ "8986": {
+  "date": "2026-12-21",
+  "doc": "S100ZONL",
+  "en": "Daiwa Securities Living Investment Corporation"
+ },
+ "8987": {
+  "date": "2026-09-25",
+  "doc": "S100Z3M4",
+  "en": "Japan Excellent, Inc."
+ },
+ "9284": {
+  "date": "2026-09-29",
+  "doc": "S100Z4ZH",
+  "en": "Canadian Solar Infrastructure Fund, Inc."
+ },
+ "9285": {
+  "date": "2026-09-29",
+  "doc": "S100Z528",
+  "en": "Tokyo Infrastructure Energy Investment Corporation"
+ },
+ "9287": {
+  "date": "2026-02-26",
+  "doc": "S100XNLN",
+  "en": "Japan Infrastructure Fund Investment Corporation"
  }
 }

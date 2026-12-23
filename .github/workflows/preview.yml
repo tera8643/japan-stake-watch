@@ -7,8 +7,6 @@ on:
       end_date:
         description: "号の日付（土曜）YYYY-MM-DD。空なら次の土曜"
         default: ""
-  push:
-    branches: [claude/project-thread-m6p16o]
 permissions:
   contents: read
 jobs:
@@ -35,5 +33,3 @@ jobs:
           MODE: weekly
           PREVIEW: preview.md
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
-      - name: dump (temporary)
-        run: python tools/diag.py

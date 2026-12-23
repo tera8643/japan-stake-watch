@@ -325,16 +325,18 @@ def summarize(meta: dict, x: dict) -> dict:
     if kind == "initial" and prev == 0:  # 初めての報告で「直前の割合」に0と書く提出者がいる
         prev = None
     activist = may_propose(x.get("purpose", "")) or proposal_stated(x.get("proposal", ""))
+    code = (x.get("sec_code") or meta.get("secCode") or "")[:4]
+    code = NAMES.fix_code(code, nfkc(x.get("issuer", ""))) if NAMES else code  # 提出者の打ち間違い（3133→3313 など）
     out = {
         "doc_id": meta["docID"],
         "submitted": meta.get("submitDateTime", ""),
         "filer": filer_name(x.get("filer_en"), meta.get("filerName", ""), meta.get("edinetCode", "")),
         "filer_ja": nfkc(meta.get("filerName", "")),
         "filer_edinet": meta.get("edinetCode", ""),
-        "issuer": issuer_name((x.get("sec_code") or "")[:4], x.get("issuer", "")),
+        "issuer": issuer_name(code, x.get("issuer", "")),
         "issuer_ja": nfkc(x.get("issuer", "")),
         "purpose_ja": (x.get("purpose") or "")[:120],
-        "code": (x.get("sec_code") or meta.get("secCode") or "")[:4],
+        "code": code,
         "ratio": now, "ratio_prev": prev,
         "change": None if (now is None or prev is None) else round(now - prev, 2),
         "purpose": purpose_en(x.get("purpose", "")),
@@ -397,7 +399,7 @@ def _latest_pairs(items: list[dict]) -> list[dict]:
     return list(out.values())
 
 
-def highlights(items: list[dict], site: str | None = None, limit: int = 7, picked: list | None = None) -> list[str]:
+def highlights(items: list[dict], site: str | None = None, limit: int = 8, picked: list | None = None) -> list[str]:
     """今週の注目点を事実だけの短い英文で作る（Markdown）。評価・推奨の言葉は使わない。"""
     site = site or SITE
     items = [i for i in _latest_pairs(items) if not i.get("check") and i.get("ratio") is not None and not i.get("is_amendment")]
@@ -408,35 +410,42 @@ def highlights(items: list[dict], site: str | None = None, limit: int = 7, picke
     out: list[str] = []
     seen: set = set()
 
-    def add(i, text):
+    def add(i, text) -> bool:
         if i["code"] in seen or len(out) >= limit:  # 同じ会社の話は1つだけ（買収では買い手と売り手が同じ週に報告する）
-            return
+            return False
         seen.add(i["code"])
         out.append(text)
         if picked is not None:  # サイトで「何を意味するか」を添えるため、選んだ報告も返す
             picked.append(i)
+        return True
+
+    def take(n, cands, key, tell):
+        """並べた順に n 件まで載せる（同じ会社がもう載っていれば、次の候補に進む）。"""
+        for i in sorted(cands, key=key):
+            n -= n > 0 and tell(i)
 
     def new(i):
         why = "" if re.match(r"Other|Not stated", i["purpose"]) else f". Stated purpose: {i['purpose'].lower()}"
         why = " and states it may make proposals to management" if i["activist_flag"] else why
         own = f", together with joint holders ({i['own']:.2f}% on its own)" if i.get("own") is not None and i["ratio"] - i["own"] >= 1 else ""
         own += "," if own and i["activist_flag"] else ""
-        add(i, f"**{i['filer']}** disclosed a new **{i['ratio']:.2f}%** stake in {co(i)}{own}{why}" + (" †" if i["activist_flag"] else ""))
+        return add(i, f"**{i['filer']}** disclosed a new **{i['ratio']:.2f}%** stake in {co(i)}{own}{why}" + (" †" if i["activist_flag"] else ""))
+
+    def cut(i):
+        if i["ratio"] == 0:
+            return add(i, f"**{i['filer']}** sold out of {co(i)} (previously {i['ratio_prev']:.2f}%)")
+        return add(i, f"**{i['filer']}** cut its stake in {co(i)} from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**")
 
     # 経営への提案の可能性（†）を先に。過半数を持つ親会社や買収者より、少数株主の動きを優先する
-    for i in sorted((i for i in items if i["activist_flag"] and i["change"] is None), key=lambda i: (i["ratio"] >= 50, -i["ratio"]))[:2]:
-        new(i)
-    up = [i for i in items if (i["change"] or 0) > 0 and not joined_only(i)]
-    for i in sorted((i for i in up if i["activist_flag"]), key=lambda i: (i["ratio"] >= 50, -i["change"]))[:2]:
-        add(i, f"**{i['filer']}** raised its stake in {co(i)} to **{i['ratio']:.2f}%** (+{i['change']:.2f}pt) and states it may make proposals to management †")
-    for i in sorted((i for i in items if i["change"] is None and not i["activist_flag"]), key=lambda i: -i["ratio"])[:2]:
-        new(i)
-    for i in sorted((i for i in up if not i["activist_flag"]), key=lambda i: -i["change"])[:1]:
-        add(i, f"**{i['filer']}** raised its stake in {co(i)} from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**")
-    for i in sorted((i for i in items if (i["change"] or 0) < 0), key=lambda i: i["change"])[:1]:
-        verb = "sold out of" if i["ratio"] == 0 else "cut its stake in"
-        tail = "" if i["ratio"] == 0 else f" from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**"
-        add(i, f"**{i['filer']}** {verb} {co(i)}{tail}" + (f" (previously {i['ratio_prev']:.2f}%)" if i["ratio"] == 0 else ""))
+    first = [i for i in items if i["change"] is None]
+    up = [i for i in items if (i["change"] or 0) >= 1 and not joined_only(i)]  # 1ポイント未満は注目点にしない
+    take(2, (i for i in first if i["activist_flag"]), lambda i: (i["ratio"] >= 50, -i["ratio"]), new)
+    take(2, (i for i in up if i["activist_flag"]), lambda i: (i["ratio"] >= 50, -i["change"]), lambda i: add(
+        i, f"**{i['filer']}** raised its stake in {co(i)} to **{i['ratio']:.2f}%** (+{i['change']:.2f}pt) and states it may make proposals to management †"))
+    take(2, first, lambda i: -i["ratio"], new)  # 大きな新規は、† の有無にかかわらず載せる（買収の成立など）
+    take(1, (i for i in up if not i["activist_flag"]), lambda i: -i["change"], lambda i: add(
+        i, f"**{i['filer']}** raised its stake in {co(i)} from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**"))
+    take(1, (i for i in items if (i["change"] or 0) < 0), lambda i: i["change"], cut)
     return out
 
 
