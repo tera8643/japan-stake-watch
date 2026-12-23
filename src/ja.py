@@ -81,7 +81,9 @@ def meaning(i) -> str | None:
         out.append(f"{LADDER_JA[down[0]][0]}を下回った。{LADDER_JA[down[0]][3]}")
     elif i.get("change") is not None and abs(i["change"]) >= 5:
         out.append(f"1回の届け出で{abs(i['change']):.1f}ポイントの大きな動き。")
-    if i.get("activist_flag"):
+    if i.get("activist_flag") and r >= 50:
+        out.append("提出者は経営陣に重要な提案を行う可能性があるとも記載している（親会社やTOBの買い手は通常こう記載する）。")
+    elif i.get("activist_flag"):
         out.append("提出者は経営陣に重要な提案を行う可能性があると記載している。アクティビストの動きの多くはこの記載から始まる（親会社やTOBの買い手も記載する）。")
     return "".join(out) or None
 

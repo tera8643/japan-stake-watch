@@ -61,7 +61,9 @@ def meaning(i) -> str | None:
         out.append(f"Now below {down[1]}. {down[4]}")
     elif i.get("change") is not None and abs(i["change"]) >= 5:
         out.append(f"A large single move: {abs(i['change']):.1f} points in one filing.")
-    if i.get("activist_flag"):
+    if i.get("activist_flag") and r >= 50:  # 親会社や買収者。アクティビストの話として説明しない
+        out.append("The filer also states it may make proposals to management, as parent companies and tender offer bidders usually do.")
+    elif i.get("activist_flag"):
         out.append("The filer reserves the right to make proposals to management, the disclosure most activist campaigns begin with "
                    "(parent companies and bidders tick it too).")
     return " ".join(out) or None
