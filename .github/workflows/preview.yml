@@ -1,0 +1,24 @@
+name: preview
+# 週報の試し組み（点検用）。Buttondownのキーを渡さず、リポジトリへの書き込み権限も持たないので、メールは送れない
+on:
+  push:
+    branches: [claude/project-thread-m6p16o]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: fetch EDINET code list
+        run: |
+          mkdir -p codelist
+          curl -sfL "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip" -o /tmp/codes.zip \
+            && unzip -o -j /tmp/codes.zip -d codelist
+      - name: diag
+        run: python tools/diag.py
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
