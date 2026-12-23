@@ -355,7 +355,7 @@ def summarize(meta: dict, x: dict) -> dict:
 
 
 SITE = os.environ.get("SITE_URL") or "https://tera8643.github.io/japan-stake-watch"
-SIGNUP = os.environ.get("SIGNUP_URL") or "https://buttondown.com/japanstakewatch"
+SIGNUP = os.environ.get("SIGNUP_URL") or "https://buttondown.com/JapanOwnershipLedger"
 ACTIVIST_LONG = "Purpose includes making important proposals to management (activist intent)"
 
 

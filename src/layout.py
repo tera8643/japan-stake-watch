@@ -4,7 +4,7 @@ from __future__ import annotations
 import html, json
 
 VERIFY = "<meta name='google-site-verification' content='N9mMq-gy4V20LB2NUa3iu9hLFDw58RwpY83ELVfB4Us'>"
-BD_USER = "japanstakewatch"
+BD_USER = "JapanOwnershipLedger"
 # 任意のアクセス解析（Cloudflare Web Analytics、無料・Cookieなし）。Actionsの変数 CF_BEACON_TOKEN を入れた時だけ有効。
 import os as _os
 CF_BEACON = _os.environ.get("CF_BEACON_TOKEN", "").strip()

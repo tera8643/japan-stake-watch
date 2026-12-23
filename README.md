@@ -3,7 +3,7 @@
 Japan's large shareholding reports (the "5% rule" filings) in plain English.
 
 - **Website:** https://tera8643.github.io/japan-stake-watch/ — a page per company and per filer, weekly archive, and a list of filers that say they may make proposals to management.
-- **Free weekly email:** https://buttondown.com/japanstakewatch
+- **Free weekly email:** https://buttondown.com/JapanOwnershipLedger
 
 ## On the site
 - [Activist investor tracker](https://tera8643.github.io/japan-stake-watch/activists/) — holdings of Oasis, Effissimo, Elliott, the Murakami-related funds, Dalton, 3D and others, from their 5% filings
