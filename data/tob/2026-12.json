@@ -96,5 +96,61 @@
 "target_edinet": "E14079",
 "code": "",
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP8T"
+},
+{
+"doc_id": "S100ZPLB",
+"submitted": "2026-12-23 10:52",
+"kind": "amended",
+"self_tender": false,
+"bidder": "Sekisui House,Ltd.",
+"bidder_ja": "積水ハウス株式会社",
+"bidder_edinet": "E00143",
+"target": "Gifu landscape architect Co.,Ltd.",
+"target_ja": "株式会社岐阜造園",
+"target_edinet": "E32682",
+"code": "1438",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZPLB"
+},
+{
+"doc_id": "S100ZOYQ",
+"submitted": "2026-12-23 16:02",
+"kind": "launched",
+"self_tender": false,
+"bidder": "Kamigumi Co., Ltd.",
+"bidder_ja": "株式会社上組",
+"bidder_edinet": "E04345",
+"target": "SANRITSU CORPORATION",
+"target_ja": "株式会社サンリツ",
+"target_edinet": "E04353",
+"code": "9366",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOYQ"
+},
+{
+"doc_id": "S100ZQ8U",
+"submitted": "2026-12-23 16:07",
+"kind": "amended",
+"self_tender": false,
+"bidder": "AP97",
+"bidder_ja": "株式会社AP97",
+"bidder_edinet": "E42500",
+"target": "Nareru Group Inc.",
+"target_ja": "株式会社ナレルグループ",
+"target_edinet": "E38728",
+"code": "9163",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZQ8U"
+},
+{
+"doc_id": "S100ZQB4",
+"submitted": "2026-12-23 16:33",
+"kind": "amended",
+"self_tender": false,
+"bidder": "BCJ-116",
+"bidder_ja": "株式会社BCJ-116",
+"bidder_edinet": "E42361",
+"target": "HOKURIKU ELECTRIC INDUSTRY CO., LTD.",
+"target_ja": "北陸電気工業株式会社",
+"target_edinet": "E01817",
+"code": "6989",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZQB4"
 }
 ]
