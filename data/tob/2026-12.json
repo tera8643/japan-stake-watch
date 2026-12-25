@@ -152,5 +152,33 @@
 "target_edinet": "E01817",
 "code": "6989",
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZQB4"
+},
+{
+"doc_id": "S100ZQGO",
+"submitted": "2026-12-24 15:42",
+"kind": "result",
+"self_tender": true,
+"bidder": "JTEKT Corporation",
+"bidder_ja": "株式会社ジェイテクト",
+"bidder_edinet": "E01602",
+"target": "JTEKT Corporation",
+"target_ja": "株式会社ジェイテクト",
+"target_edinet": "E01602",
+"code": "6473",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZQGO"
+},
+{
+"doc_id": "S100ZQG1",
+"submitted": "2026-12-24 16:43",
+"kind": "result",
+"self_tender": false,
+"bidder": "CSRI17号株式会社",
+"bidder_ja": "CSRI17号株式会社",
+"bidder_edinet": "E42331",
+"target": "KAJI TECHNOLOGY CORPORATION",
+"target_ja": "株式会社加地テック",
+"target_edinet": "E01529",
+"code": "6391",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZQG1"
 }
 ]
