@@ -427,35 +427,51 @@ def highlights(items: list[dict], site: str | None = None, limit: int = 8, picke
     def new(i):
         why = "" if re.match(r"Other|Not stated", i["purpose"]) else f". Stated purpose: {i['purpose'].lower()}"
         why = " and states it may make proposals to management" if i["activist_flag"] else why
-        own = f", together with joint holders ({i['own']:.2f}% on its own)" if i.get("own") is not None and i["ratio"] - i["own"] >= 1 else ""
+        own = f", together with joint holders ({i['own']:.2f}% on its own)" if group(i) else ""
         own += "," if own and i["activist_flag"] else ""
         return add(i, f"**{i['filer']}** disclosed a new **{i['ratio']:.2f}%** stake in {co(i)}{own}{why}" + (" †" if i["activist_flag"] else ""))
+
+    def group(i):
+        return i.get("own") is not None and i["ratio"] - i["own"] >= 1
+
+    def who(i, verb):  # 合計のうち本人以外の分が大きいときは、本人だけの売買のように書かない
+        return f"**{i['filer']}** " + (f"and joint holders {verb} their combined stake" if group(i) else f"{verb} its stake")
 
     def cut(i):
         if i["ratio"] == 0:
             return add(i, f"**{i['filer']}** sold out of {co(i)} (previously {i['ratio_prev']:.2f}%)")
-        return add(i, f"**{i['filer']}** cut its stake in {co(i)} from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**")
+        return add(i, f"{who(i, 'cut')} in {co(i)} from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**")
 
     # 経営への提案の可能性（†）を先に。過半数を持つ親会社や買収者より、少数株主の動きを優先する
     first = [i for i in items if i["change"] is None]
     up = [i for i in items if (i["change"] or 0) >= 1 and not joined_only(i)]  # 1ポイント未満は注目点にしない
     take(2, (i for i in first if i["activist_flag"]), lambda i: (i["ratio"] >= 50, -i["ratio"]), new)
     take(2, (i for i in up if i["activist_flag"]), lambda i: (i["ratio"] >= 50, -i["change"]), lambda i: add(
-        i, f"**{i['filer']}** raised its stake in {co(i)} to **{i['ratio']:.2f}%** (+{i['change']:.2f}pt) and states it may make proposals to management †"))
+        i, f"{who(i, 'raised')} in {co(i)} to **{i['ratio']:.2f}%** (+{i['change']:.2f}pt) and {'state they' if group(i) else 'states it'} may make proposals to management †"))
     take(2, first, lambda i: -i["ratio"], new)  # 大きな新規は、† の有無にかかわらず載せる（買収の成立など）
     take(1, (i for i in up if not i["activist_flag"]), lambda i: -i["change"], lambda i: add(
-        i, f"**{i['filer']}** raised its stake in {co(i)} from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**"))
+        i, f"{who(i, 'raised')} in {co(i)} from {i['ratio_prev']:.2f}% to **{i['ratio']:.2f}%**"))
     take(1, (i for i in items if (i["change"] or 0) < 0), lambda i: i["change"], cut)
     return out
 
 
 def fill_previous(items: list[dict], history: list[dict]) -> None:
-    """変更報告書なのに「直前の割合」が空の報告は、こちらで記録している前回の報告の割合で補う（無ければ check_item が保留にする）。"""
+    """変更報告書なのに「直前の割合」が空の報告は、こちらで記録している前回の報告の割合で補う（無ければ check_item が保留にする）。
+    訂正報告書は書類名から種類が分からないので、訂正の元になった報告から種類と前回の割合を引き継ぐ（変更報告書の訂正を「新規5%超」と誤らないため）。"""
     last: dict = {}
+    orig: dict = {}
     for i in sorted({i["doc_id"]: i for i in history + items}.values(), key=lambda i: i.get("submitted", "")):
         k = (i.get("filer_edinet") or i.get("filer"), i.get("code"))
-        if i.get("kind") == "change" and i.get("ratio_prev") is None and i.get("ratio") is not None and k in last:
+        if i.get("is_amendment"):
+            o = orig.get(k)
+            if o and not i.get("kind") and i.get("ratio_prev") is None and i.get("ratio") is not None:
+                i["kind"] = o.get("kind")
+                if o.get("ratio_prev") is not None:
+                    i["ratio_prev"], i["change"] = o["ratio_prev"], round(i["ratio"] - o["ratio_prev"], 2)
+        elif i.get("kind") == "change" and i.get("ratio_prev") is None and i.get("ratio") is not None and k in last:
             i["ratio_prev"], i["change"] = last[k], round(i["ratio"] - last[k], 2)
+        if not i.get("is_amendment"):
+            orig[k] = i
         if i.get("ratio") is not None:
             last[k] = i["ratio"]
 
@@ -743,8 +759,6 @@ def collect(end: dt.date, days: int, key: str, history: list[dict] | None = None
                     debug.append({"docID": meta["docID"], "docDescription": meta.get("docDescription"),
                                   "rows": [[r.get("要素ID"), r.get("項目名"), (r.get("値") or "")[:40]] for r in rows]})
                 it = summarize(meta, extract(rows))
-                if it.get("kind") == "change" and it["ratio_prev"] is None:
-                    fill_previous([it], history or [])
                 it["check"] = check_item(it)
                 items.append(it)
                 if it["check"] and len(anomalies) < 40:  # 原因調査用（値は短く切る）
@@ -753,6 +767,9 @@ def collect(end: dt.date, days: int, key: str, history: list[dict] | None = None
                                                for r in rows if re.search(r"Ratio|割合|Name|氏名|名称", (r.get("要素ID") or "") + (r.get("項目名") or ""))]})
             except Exception as e:  # 1件の失敗で全体を止めない
                 print(f"skip {meta.get('docID')}: {e}", file=sys.stderr)
+    fill_previous(items, history or [])  # 同じ週の元の報告も見るため、集め終えてからまとめて補う
+    for it in items:
+        it["check"] = check_item(it)
     if debug:
         os.makedirs("data/debug", exist_ok=True)
         json.dump(debug, open(f"data/debug/{end.isoformat()}.json", "w"), ensure_ascii=False, indent=1)

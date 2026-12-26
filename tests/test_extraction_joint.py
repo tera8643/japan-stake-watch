@@ -256,3 +256,22 @@ def test_site_fills_a_blank_previous_stake_from_our_record(tmp_path):
     sitegen.build(str(d), str(tmp_path / "docs"), codelist="none")
     page = (tmp_path / "docs" / "company" / "1111.html").read_text()
     assert "an increase of 1.50 points" in page
+
+
+def test_amendment_of_a_change_report_is_not_new():
+    """変更報告書の訂正（書類名は「訂正報告書」だけ）を「新規5%超」としない。元の報告に前回割合が無ければ一緒に保留にする。"""
+    def rep(doc, kind, amended, code="1111", ratio=94.0, prev=None, day="21"):
+        return {"doc_id": doc, "submitted": f"2026-12-{day} 09:00", "filer": "F", "filer_edinet": "E1", "issuer": "Acme", "code": code, "kind": kind,
+                "is_amendment": amended, "ratio": ratio, "ratio_prev": prev, "change": None if prev is None else round(ratio - prev, 2)}
+    a, b = rep("A", "change", False), rep("B", None, True, day="22")
+    c, d = rep("C", "initial", False, "2222"), rep("D", None, True, "2222", day="22")
+    e, f = rep("E", "change", False, "3333", 9.0, 7.0), rep("F", None, True, "3333", 9.5, day="22")
+    sw.fill_previous([b, d, f], [a, c, e])
+    assert sw.check_item(a) and sw.check_item(b)
+    assert sw.check_item(d) is None and d["change"] is None
+    assert f["ratio_prev"] == 7.0 and f["change"] == 2.5
+
+
+def test_raise_by_a_group_is_not_told_as_one_holder():
+    text = sw.highlights([{**_hl("9475", "Shigeo Kuroda", 90.1, 29.2), "own": 10.34}])[0]
+    assert text.startswith("**Shigeo Kuroda** and joint holders raised their combined stake in [Co9475]")
