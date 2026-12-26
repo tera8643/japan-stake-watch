@@ -180,5 +180,19 @@
 "target_edinet": "E01529",
 "code": "6391",
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZQG1"
+},
+{
+"doc_id": "S100ZQS2",
+"submitted": "2026-12-25 13:18",
+"kind": "result",
+"self_tender": false,
+"bidder": "OPI・ITホールディングス株式会社",
+"bidder_ja": "OPI・ITホールディングス株式会社",
+"bidder_edinet": "E42401",
+"target": "Internetworking and Broadband Consulting Co.,Ltd.",
+"target_ja": "アイビーシー株式会社",
+"target_edinet": "E31754",
+"code": "3920",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZQS2"
 }
 ]
