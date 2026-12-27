@@ -2,7 +2,7 @@
 
 Japan's large shareholding reports (the "5% rule" filings) in plain English.
 
-- **Website:** https://tera8643.github.io/japan-stake-watch/ — a page per company and per filer, weekly archive, and a list of filers that say they may make proposals to management.
+- **Website:** https://tera8643.github.io/japan-stake-watch/ — a page per company and per filer, updated every business day, a weekly archive, and a list of filers that say they may make proposals to management.
 - **Free weekly email:** https://buttondown.com/JapanOwnershipLedger
 
 ## On the site
@@ -32,14 +32,14 @@ Source data: EDINET, Financial Services Agency of Japan, used under the Public D
 
 ---
 
-# Japan Ownership Ledger（仮称）— 英語の5%ルール週報
+# Japan Ownership Ledger — 運用メモ（日本語）
 
-EDINETの大量保有報告書・変更報告書を毎週自動取得し、英語の表にして配信する。
+EDINETの大量保有報告書・変更報告書を平日毎日自動取得し、英語のサイトに載せ、土曜に週報を配信する。
 - 費用: EDINET API 無料 / GitHub Actions 無料枠 / Buttondown 100人まで無料（AI APIは不使用）
 - 出典表示: PDL1.0に従い、出典と加工の旨を各号末尾に記載
 - 実行: GitHub Actions
-  - 土曜7:00 JST: 無料週報（MODE=weekly）
-  - 平日7:00 JST: データ蓄積、PAID_ENABLED=1 なら有料読者に前日速報（email_type=premium、値は要確認）
+  - 土曜: 無料週報（MODE=weekly）。予定は7:00 JSTだが、GitHubの定時実行は毎日3〜5時間遅れるので、実際に届くのは11時前後
+  - 平日: データ蓄積（同じく11時前後）、PAID_ENABLED=1 なら有料読者に前日速報（email_type=premium、値は要確認）
   - 毎回: 英語サイト（会社別ページ・sitemap）を再生成して GitHub Pages に公開
 - 安全装置: 対象0件・抽出成功率70%未満なら送信せず失敗終了（GitHubがオーナーへ通知）
 - 設定（リポジトリ変数）: SEND_STATUS（draft→about_to_send）, PAID_ENABLED, SITE_URL, SIGNUP_URL
@@ -55,12 +55,6 @@ EDINETの大量保有報告書・変更報告書を毎週自動取得し、英�
   - 解消した Issue は自動で閉じる（ラベル「自動監視」）
 - 安全装置: 件数0・取得失敗が多い・普段（過去26週の中央値）の3割未満 → 一時障害として送らず再実行。抽出の不具合（範囲外の値・保留過多）→ 停止を記録し、再実行せず通知
 - 検索流入: sitemap.xml（lastmod付き）、RSS（feed.xml）、更新ページを毎回 IndexNow（Bing等）へ通知
-
-## 未検証（本番キーで最初に確認すること）
-- CSV内の要素ID・項目名が想定どおりか（extract() は英語IDと日本語項目名の両方で探索）
-- 保有割合の表記（0.0812形式か8.12形式か）
-- 変更報告書の docTypeCode（350に含まれる想定）
-- EDINETコードリスト（data/EdinetcodeDlInfo.csv）を置くと社名が英語表記になる
 
 ## テスト
 python -m pytest -q tests

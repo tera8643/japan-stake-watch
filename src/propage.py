@@ -12,7 +12,7 @@ PRICE = "US$15 a month"
 def teaser(site: str) -> str:
     """トップページなどに置く短い案内。"""
     return (f"<p class='pro-teaser'><span class='kicker' style='margin:0'>Coming: Pro</span> Every filing the morning after it is made, "
-            f"each weekday at 7am Tokyo time. <a href='{site}/pro/'>Join the waiting list</a></p>")
+            f"each weekday, Tokyo time. <a href='{site}/pro/'>Join the waiting list</a></p>")
 
 
 def build(out: str, site: str) -> str:
@@ -23,7 +23,7 @@ def build(out: str, site: str) -> str:
             f"<input type='hidden' name='utm_source' value='site'><input type='hidden' name='utm_medium' value='pro'>"
             f"<input type='hidden' name='utm_campaign' value='{CAMPAIGN}'>"
             "<button type='submit'>Join the waiting list</button></form>")
-    rows = [("When you hear about a filing", "The Saturday after", "The next weekday morning, 7am Tokyo"),
+    rows = [("When you hear about a filing", "The Saturday after", "The next weekday morning"),
             ("Coverage by email", "Highlights and largest moves; full list on the website", "Every 5% filing, one email per business day"),
             ("Website: company and filer pages, history", "Included", "Included"),
             ("Each filing shown with the filer's earlier reports on that company", "On the company page", "In the email itself"),

@@ -29,7 +29,7 @@ def test_tob_from_meta_and_deals():
     assert tob.from_meta(meta("S5", "240", "E11111", ""), nm) is None        # 対象不明は記録しない
     ds = tob.deals([launch, result, self_t])
     d = [x for x in ds if x["code"] == "9999"][0]
-    assert d["launched"] == "2026-12-01" and tob.status(d).startswith("Completed")
+    assert d["launched"] == "2026-12-01" and tob.status(d).startswith("Ended")
     md = "\n".join(tob.render_md([launch, result, self_t], "https://x"))
     assert "Result reported" in md and "self-tender" in md
 

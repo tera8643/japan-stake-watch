@@ -172,7 +172,7 @@ def stories(site: str, ds, more: bool = True) -> str:
 
 
 def subscribe_box(site: str, medium: str) -> str:
-    return ("<div class='subscribe'><h3>土曜版（英語のメール・無料）</h3><p>毎週土曜の朝7時に、その週のすべての届け出を英語でまとめてお届けします。"
+    return ("<div class='subscribe'><h3>土曜版（英語のメール・無料）</h3><p>毎週土曜に、その週のすべての届け出を英語でまとめてお届けします。"
             "新規の大量保有、大きな買い増しと売却、提案の可能性を記載した提出者まで。</p>"
             f"<form class='sub' action='https://buttondown.com/api/emails/embed-subscribe/{layout.BD_USER}' method='post'>"
             "<input type='email' name='email' placeholder='メールアドレス' required aria-label='メールアドレス'>"
