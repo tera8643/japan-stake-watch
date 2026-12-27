@@ -1,7 +1,7 @@
 """英語のプライバシーポリシーと利用規約。運営者の本名・住所は載せない（個人運営のため）。"""
 from __future__ import annotations
 
-UPDATED = "2026-12-18"
+UPDATED = "2026-12-28"
 
 PRIVACY = f"""<div class='prose'>
 <p class='muted'>Last updated: {UPDATED}</p>
@@ -12,14 +12,14 @@ PRIVACY = f"""<div class='prose'>
 <li><b>Your email address</b>, when you subscribe to the weekly digest or join a waitlist (for example the company-check report).</li>
 <li><b>Sign-up context</b>: which page or form you used (for example “home” or “company-check waitlist”). We use this to understand which pages are useful.</li>
 <li><b>Email engagement data</b> that our newsletter provider may record, such as whether an email was delivered or opened and which links were clicked.</li>
-<li><b>Anything you send us</b>, for example when you reply to an email.</li>
+<li><b>Anything you send us</b>, for example when you reply to an email or use the question form on this site. With a question we also receive the page you asked from. Sending one subscribes you to the weekly digest, as the form says.</li>
 </ul>
 <p>We do not ask for your name, company or payment details, and we do not buy or sell personal data.</p>
 
 <h2>How we use it</h2>
 <ul>
 <li>To send you the emails you signed up for: the weekly digest and, if you joined a waitlist, a notice when that product launches.</li>
-<li>To answer your messages and correct errors you report.</li>
+<li>To answer your messages and correct errors you report. If we publish your question with our answer, we leave out your name and email address.</li>
 <li>To see, in aggregate, which pages and emails are useful, so we can improve them.</li>
 </ul>
 <p>We process this data on the basis of your consent (you subscribe yourself and can withdraw at any time) and our legitimate interest in running and improving the publication.</p>

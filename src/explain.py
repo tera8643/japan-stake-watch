@@ -82,7 +82,7 @@ def ladder_svg(markers, big: bool = False, caption: str = "", shorts: dict | Non
     W = 760 if big else 640
     L, R = 14, 14
     k = len([m for m in markers[:3] if m[1] is not None])
-    base = 22 + 16 * k if k else 18
+    base = 22 + 21 * k if k else 18
     H = base + (54 if big else 30)
 
     def x(v):
@@ -92,15 +92,15 @@ def ladder_svg(markers, big: bool = False, caption: str = "", shorts: dict | Non
     for v, label, short, _, _ in LADDER:
         g.append(f"<line x1='{x(v):.1f}' x2='{x(v):.1f}' y1='{base - 7}' y2='{base + 7}' stroke='#a8261b' stroke-width='1.5'/>")
         if big or v != 10.0 or not any(m[1] and abs(m[1] - 7.5) < 4 for m in markers):
-            g.append(f"<text x='{x(v):.1f}' y='{base + 22}' text-anchor='middle' class='lm'>{MARK_LABEL[v]}{'%' if v in (5.0, 10.0, 90.0) else ''}</text>")
+            g.append(f"<text x='{x(v):.1f}' y='{base + 22}' text-anchor='middle' class='lm{' x' if v == 10.0 else ''}'>{MARK_LABEL[v]}{'%' if v in (5.0, 10.0, 90.0) else ''}</text>")
         if big:
             g.append(f"<text x='{x(v):.1f}' y='{base + (50 if v == 10.0 else 37)}' text-anchor='{'start' if v == 10.0 else 'middle'}' class='ls'>{(shorts or {}).get(v, short)}</text>")
-    g.append(f"<text x='{L}' y='{base + 22}' class='lm'>0</text><text x='{W - R}' y='{base + 22}' text-anchor='end' class='lm'>100%</text>")
+    g.append(f"<text x='{L}' y='{base + 22}' class='lm x'>0</text><text x='{W - R}' y='{base + 22}' text-anchor='end' class='lm x'>100%</text>")
     for n, (name, v) in enumerate(markers[:3]):
         if v is None:
             continue
         c = "#151515" if n else "#a8261b"
-        ty = base - 16 - n * 16
+        ty = base - 17 - n * 21
         anchor = "end" if v > 70 else "start"
         dx = -6 if anchor == "end" else 6
         g.append(f"<path d='M{x(v):.1f},{base - 3} l-5,-8 h10 z' fill='{c}'/>"

@@ -28,7 +28,7 @@ GUIDES = [  # (path, title, short description)
     ("guide/activist-investors-in-japan.html", "Activist investors in Japan: who discloses proposals to management",
      "Which filers state in their 5% filings that they may make important proposals to management, which companies they target, and how to read the flag."),
     ("guide/cross-shareholding-unwinding-japan.html", "Cross-shareholding unwinding in Japan: strategic holders selling down",
-     "Tracking Japanese cross-shareholdings being sold: 5% filings by strategic and business-relationship holders that cut or exit their stakes, updated every week."),
+     "Tracking Japanese cross-shareholdings being sold: 5% filings by strategic and business-relationship holders that cut or exit their stakes, updated every business day."),
     ("guide/japan-tender-offer-rules.html", "Japan's tender offer (TOB) rules explained: the 30% threshold from May 2026",
      "When a tender offer is mandatory in Japan, how long it runs, what the target company must file, and what changed on 1 May 2026, with the latest offers filed on EDINET."),
     ("guide/edinet-api-large-shareholding-reports.html", "EDINET API: download Japan's large shareholding reports (Python example)",
@@ -92,7 +92,7 @@ Holdings below 5% are not reported, so this shows only the larger blocks.</p></d
     qas = [("What is cross-shareholding in Japan?",
             "Cross-shareholdings (政策保有株式) are shares a company holds in business partners, banks or customers to support the relationship rather than for investment return. Japan's Corporate Governance Code asks companies to explain and reduce them."),
            ("How can I track cross-shareholding sales?",
-            "Sales of blocks of 5% or more appear in large shareholding reports. This page lists filings by strategic and business-relationship holders whose stake fell, updated every week. Smaller sales appear only in annual reports."),
+            "Sales of blocks of 5% or more appear in large shareholding reports. This page lists filings by strategic and business-relationship holders whose stake fell, updated every business day. Smaller sales appear only in annual reports."),
            ("Does a sale by a strategic holder mean the shares were sold on the market?",
             "Not necessarily. The shares may be sold on the market, through an offering, back to the company, or to another investor. Check the original filing and the company's announcements.")]
     return body, qas
@@ -482,6 +482,11 @@ API details as of December 2026; check the official specification for changes.</
     return body, qas
 
 
+def _starts_late(years: list[str], y: str, v: list[dict]) -> bool:
+    """もう終わった年なのに、記録がその年の途中から始まっているか。"""
+    return y != years[0] and min(i["submitted"] for i in v)[5:7] != "01"
+
+
 def rankings(site, items, write, rows, filer_link, stats):
     """年ごとのランキング（rankings/YYYY.html）と一覧（rankings/index.html）。"""
     urls = []
@@ -514,9 +519,11 @@ def rankings(site, items, write, rows, filer_link, stats):
         crw = "".join(f"<tr><td class='lead-cell' data-label='Company'><a href='{site}/company/{c}.html'>{html.escape(names[c])}</a> <span class='muted'>{c}</span></td>"
                       f"<td class='num' data-label='Filers'>{len(f)}</td></tr>" for c, f in crowded)
         partial = y == years[0]
+        late = _starts_late(years, y, v)  # 記録が年の途中から始まっている年（2024年は最後の1週間だけ）
         body = (f"<p class='lead'>Rankings of Japan's large shareholding reports filed in {y}"
                 + (" so far" if partial else "") + f" ({len(v):,} reports, {span}), from the filings tracked by Japan Ownership Ledger."
-                + (" Updated every week." if partial else "") + "</p>" + stats(v)
+                + (" Updated every business day." if partial else "")
+                + (f" Our records begin on {span[:10]}, so this is not a ranking of the whole year." if late else "") + "</p>" + stats(v)
                 + (("<h2>Largest new 5%+ positions</h2>" + rows(news, with_company=True)) if news else "")
                 + layout.subscribe_box(site, "rankings")
                 + (("<h2>Biggest stake increases</h2>" + rows(ups, with_company=True)) if ups else "")
@@ -529,9 +536,11 @@ def rankings(site, items, write, rows, filer_link, stats):
         title = f"Japan 5% filings in {y}: largest new stakes and most active investors"
         write(f"rankings/{y}.html", title,
               f"Rankings of Japanese large shareholding (5% rule) reports in {y}: largest new 5%+ positions, biggest increases, most active filers and most-held companies, in English.",
-              body, crumbs=[("rankings/", "Rankings"), (None, y)])
-        urls.append((f"{site}/rankings/{y}.html", max(i["submitted"][:10] for i in v)))
-    li = "".join(f"<li>{_a(site, f'rankings/{y}.html', f'{y}')} <span class='muted'>· {len(by_year[y]):,} reports</span></li>" for y in years)
+              body, crumbs=[("rankings/", "Rankings"), (None, y)], robots="noindex,follow" if late else "")
+        if not late:
+            urls.append((f"{site}/rankings/{y}.html", max(i["submitted"][:10] for i in v)))
+    li = "".join(f"<li>{_a(site, f'rankings/{y}.html', f'{y}')} <span class='muted'>· {sum(not i.get('is_amendment') for i in by_year[y]):,} reports"
+                 + (f", from {min(i['submitted'][:10] for i in by_year[y])} only" if _starts_late(years, y, by_year[y]) else "") + "</span></li>" for y in years)
     write("rankings/", "Rankings of Japan's 5% shareholding filings by year",
           "Yearly rankings of Japanese large shareholding reports: largest new stakes, biggest increases, most active investors and most-held companies.",
           f"<p class='lead'>Yearly rankings built from every large shareholding report tracked by Japan Ownership Ledger.</p><ul class='cols'>{li}</ul>"

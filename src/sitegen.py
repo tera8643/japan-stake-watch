@@ -15,6 +15,7 @@ import edge  # 公開買付・アクティビスト追跡・サイト内検索
 import tob as tob_mod
 import questions as qa_mod  # 読者の質問コーナー
 import ja as ja_mod  # 日本語版（主要ページ）
+import filers as filers_mod  # 提出者の名寄せ
 import explain  # 初心者向けの読み解き・続きのある話・フォロー
 from stakewatch import nfkc, check_item, fill_previous, highlights, consistency_notes, purpose_en, may_propose
 
@@ -73,10 +74,11 @@ def rows(items, with_company=False, with_filer=True):
     for i in items:
         flag = " <span class='badge b-flag' title='Filer states it may make important proposals to management'>† Proposals</span>" if i["activist_flag"] else ""
         amd = " <span class='badge b-amd'>Amended</span>" if i.get("is_amendment") else ""
+        then = f"<span class='ja'>then {html.escape(i['filer_then'])}</span>" if i.get("filer_then") else ""  # 社名変更前の報告
         note = (f" <span class='badge b-note' title='{html.escape(i['note'])}'>Check filing</span>") if i.get("note") else ""
         co = (f"<td class='lead-cell' data-label='Company'><a href='{SITE}/company/{i['code']}.html'>{_name(i['issuer'])}</a> "
               f"<span class='muted'>{html.escape(i['code'])}</span></td>") if with_company else ""
-        fl = f"<td{'' if with_company else ' class=lead-cell'} data-label='Filer'>{filer_link(i)}{amd}</td>" if with_filer else ""
+        fl = f"<td{'' if with_company else ' class=lead-cell'} data-label='Filer'>{filer_link(i)}{amd}{then}</td>" if with_filer else ""
         out.append(f"<tr data-d='{html.escape(i['submitted'][:10])}'><td class='date' data-label='Filed'>{html.escape(i['submitted'][:10])}</td>{co}{fl}"
                    f"<td class='num' data-label='Stake'>{_stake(i)}</td><td class='num' data-label='Change'>{_chg(i)}{note}</td>"
                    f"<td data-label='Purpose'>{html.escape(_purpose(i))}{flag}</td>"
@@ -113,6 +115,8 @@ def filer_href(name: str) -> str | None:
 
 def slug(name: str) -> str | None:
     """英語（ASCII）名の提出者だけページを作る。日本語名は検索需要が低いので対象外。"""
+    if name in filers_mod.SLUGS:
+        return filers_mod.SLUGS[name]
     if not name or not name.isascii() or not re.search(r"[A-Za-z]", name):
         return None
     out = "".join(c.lower() if c.isalnum() else "-" for c in name)
@@ -131,7 +135,7 @@ def stats(items) -> str:
     n_new = sum(1 for i in items if i["change"] is None)
     n_flag = sum(1 for i in items if i["activist_flag"])
     cells = [(len(items), "filings"), (n_new, "new 5%+ positions"), (n_up, "increases"), (n_down, "decreases"), (n_flag, "may make proposals †")]
-    return "<div class='stats'>" + "".join(f"<div class='stat'><b>{v}</b><span>{l}</span></div>" for v, l in cells) + "</div>"
+    return "<div class='stats'>" + "".join(f"<div class='stat'><b>{v:,}</b><span>{l}</span></div>" for v, l in cells) + "</div>"
 
 
 def latest_by_filer(items):
@@ -299,7 +303,7 @@ def _localise(i, nm: names_mod.Names):
     """古いデータの修復と名前の整形: 証券コードの取り違え（2026-12-19以前）を日本語名で直し、英語社名を当てる。"""
     i = dict(i)
     ja = nfkc(i.get("issuer_ja") or i["issuer"])
-    i["code"] = nm.fix_code(i.get("code", ""), ja) if i.get("issuer_ja") else i.get("code", "")
+    i["code"] = nm.fix_code(i.get("code", ""), ja)
     en = nm.issuer_en(i["code"], ja)[0]
     i["issuer"] = nfkc(en) if en else ja
     i["issuer_ja"] = ja if ja != i["issuer"] else None
@@ -310,7 +314,8 @@ def _localise(i, nm: names_mod.Names):
         f = nfkc(listed)  # 代表者の個人名などが英語名の欄に書かれていた報告（stakewatch.filer_name と同じ規則を過去分にも当てる）
     if f in names_mod_EMPTY:
         f = nfkc(i.get("filer_ja") or "") or "Filer name not provided"
-    i["filer"] = edge.FILER_EN.get(names_mod.ja_key(f), person_case(f))
+    f = filers_mod.tidy(person_case(f), is_person({**i, "filer": f}))
+    i["filer"] = edge.FILER_EN.get(names_mod.ja_key(i.get("filer_ja") or "")) or edge.FILER_EN.get(names_mod.ja_key(f), f)
     i["purpose"] = PURPOSE_FIX.get(i["purpose"], i["purpose"])
     pj = i.get("purpose_ja") or ""
     if i.get("activist_flag") and re.search(r"重要な?提案行為", pj) and not may_propose(pj):
@@ -373,6 +378,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         by_co[i["code"]].append(i)
         weeks.setdefault(week_of(i["submitted"][:10]), []).append(i)
         months.setdefault(i["submitted"][:7], []).append(i)
+    moved = filers_mod.unify(all_raw, slug)  # 同じ提出者の表記ゆれをまとめ、同姓同名の別人を分ける
     consistency_notes(all_raw)  # 怪しい値（前回の割合の食い違い）に注意表示
     for d in ("company", "filer", "week"):
         os.makedirs(f"{out}/{d}", exist_ok=True)
@@ -412,7 +418,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
                 + tob_sections.get(code, "") + "<h2>All filings</h2>" + rows(items) + rel + faq + qa_mod.ask_box(SITE, f"company/{code}", name))
         top = sorted((h for h in latest_by_filer(items).values() if h["ratio"] is not None), key=lambda h: -h["ratio"])[:2]
         desc = (f"Major shareholders of {name} ({code}) from Japan's 5% rule filings, in English"
-                + (": " + ", ".join(f"{h['filer']} {pct(h['ratio'])}" for h in top) if top else "") + ". Updated weekly.")
+                + (": " + ", ".join(f"{h['filer']} {pct(h['ratio'])}" for h in top) if top else "") + ". Updated every business day.")
         write(f"company/{code}.html", title, desc[:300], body, jsonld=[ld], h1="", key=f"c:{code}",
               crumbs=[("companies.html", "Companies"), (None, f"{name} ({code})")])
         urls.append((f"{SITE}/company/{code}.html", items[0]["submitted"][:10]))
@@ -460,6 +466,10 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         if not quiet:
             urls.append((f"{SITE}/filer/{sl}.html", items[0]["submitted"][:10]))
 
+    for old, new in moved.items():  # 名寄せで無くなったページは、まとめた先へ転送する（検索結果や外部のリンクを切らさない）
+        if old not in by_filer and new in by_filer:
+            open(f"{out}/filer/{old}.html", "w").write(layout.redirect(f"{SITE}/filer/{new}.html", by_filer[new][0]["filer"]))
+
     act_urls = edge.activists(SITE, out, all_items, write, rows, filer_link, newest)
     urls += act_urls
 
@@ -467,20 +477,19 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     fl_list = "".join(f"<li><a href='{SITE}/filer/{sl}.html'>{html.escape(v[0]['filer'])}</a> <span class='muted'>· {len({i['code'] for i in v})}</span></li>"
                       for sl, v in fl_sorted)
     write("filers.html", "Investors filing 5% reports in Japan", "Funds, companies and individuals that filed large shareholding reports on Japanese listed companies, with their stakes in English.",
-          f"<p class='lead'>{len(by_filer)} filers with an English name, and the number of Japanese companies each reported on.</p>"
+          f"<p class='lead'>{len(by_filer):,} filers with an English name, and the number of Japanese companies each reported on.</p>"
           "<input class='filter' id='q' type='search' placeholder='Filter by name…' aria-label='Filter filers'>"
           f"<ul class='cols' id='cl'>{fl_list}</ul>" + FILTER_JS, crumbs=[(None, "Investors")])
     urls.append((f"{SITE}/filers.html", newest))
 
-    newest_wk_done = week_of(newest) if newest and dt.date.fromisoformat(newest).weekday() == 5 else (
-        (dt.date.fromisoformat(week_of(newest)) - dt.timedelta(days=7)).isoformat() if newest else "")
+    today_jst = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()
     for wk, items in weeks.items():
         items.sort(key=lambda i: i["submitted"], reverse=True)
         n_up = sum(1 for i in items if (i["change"] or 0) > 0)
         n_down = sum(1 for i in items if (i["change"] or 0) < 0)
         n_new = sum(1 for i in items if i["change"] is None)
         n_flag = sum(1 for i in items if i["activist_flag"])
-        partial = wk > newest_wk_done
+        partial = wk > today_jst  # 土曜になれば、その週の報告は出そろっている（土日は提出が無い）
         intro = ((f"<p class='kicker'>Week in progress: updated each weekday</p>" if partial else "")
                  + f"<p class='lead'>{len(items)} large shareholding reports were tracked for the week ending {wk}: "
                  f"{n_new} new 5%+ positions, {n_up} increases and {n_down} decreases. "
@@ -501,7 +510,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     mo_list = "".join(f"<li><a href='{SITE}/month/{m}.html'>{dt.date.fromisoformat(m + '-01').strftime('%B %Y')}</a> <span class='muted'>· {len(v)}</span></li>"
                       for m, v in sorted(months.items(), reverse=True))
     write("weeks.html", "Archive of Japan 5% filings by week and month", "Every week and month of Japanese large shareholding reports, in English.",
-          f"<p class='lead'>Every large shareholding report tracked so far, by month and by week ({len(all_items)} filings).</p>"
+          f"<p class='lead'>Every large shareholding report tracked so far, by month and by week ({len(all_items):,} filings).</p>"
           f"<h2>Monthly reviews</h2><ul class='cols'>{mo_list}</ul><h2>Weeks</h2>{wk_list}"
           + layout.subscribe_box(SITE, "weeks"), crumbs=[(None, "Archive")])
     urls.append((f"{SITE}/weeks.html", newest))
@@ -517,7 +526,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         for i in items:
             cnt[i["filer"]] += 1
         busiest = sorted(cnt.items(), key=lambda kv: -kv[1])[:10]
-        body = (f"<p class='lead'>{len(items)} large shareholding reports on {len({i['code'] for i in items})} Japanese companies were tracked in {label}.</p>"
+        body = (f"<p class='lead'>{len(items):,} large shareholding reports on {len({i['code'] for i in items})} Japanese companies were tracked in {label}.</p>"
                 + stats(items)
                 + brief_ol(items, "The month in brief", limit=8)
                 + (("<h2>Largest new 5%+ positions</h2>" + rows(news, with_company=True)) if news else "")
@@ -545,7 +554,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     co_list = "".join(f"<li><a href='{SITE}/company/{c}.html'>{_name(v[0]['issuer'], v[0].get('issuer_ja') if not names_mod.is_english(v[0]['issuer']) else None)}</a> "
                       f"<span class='muted'>{c}</span></li>" for c, v in co_sorted)
     write("companies.html", "Japanese companies with 5% shareholding filings", "All Japanese listed companies tracked by Japan Ownership Ledger, with their large shareholding reports in English.",
-          f"<p class='lead'>{len(by_co)} listed companies with at least one large shareholding report tracked so far. Search by English name or securities code.</p>"
+          f"<p class='lead'>{len(by_co):,} listed companies with at least one large shareholding report tracked so far. Search by English name or securities code.</p>"
           "<input class='filter' id='q' type='search' placeholder='Filter by name or code…' aria-label='Filter companies'>"
           f"<ul class='cols' id='cl'>{co_list}</ul>" + FILTER_JS,
           crumbs=[(None, "Companies")])
@@ -623,7 +632,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
             + (f"<a href='{SITE}/week/{latest_wk}.html'>Full list for the week ending {latest_wk} →</a>" if latest_wk else "") + "</p>"
             + why + quick
             + (f"<h2>Most active investors</h2><ul class='cols'>{fl_links}</ul><p><a href='{SITE}/filers.html'>All investors →</a></p>" if fl_links else "")
-            + f"<p><a href='{SITE}/companies.html'>Browse all {len(by_co)} companies →</a> &nbsp; <a href='{SITE}/weeks.html'>Weekly and monthly archive →</a>"
+            + f"<p><a href='{SITE}/companies.html'>Browse all {len(by_co):,} companies →</a> &nbsp; <a href='{SITE}/weeks.html'>Weekly and monthly archive →</a>"
             + (f" &nbsp; <a href='{SITE}/month/{max(months)}.html'>{dt.date.fromisoformat(max(months) + '-01').strftime('%B %Y')} in review →</a>" if months else "") + "</p>"
             + "<h2>Guides</h2><ul class='cols'>" + f"<li><a href='{SITE}/start/'>Start here: reading the ledger in three minutes</a></li>"
             + "".join(f"<li><a href='{SITE}/{p}'>{html.escape(t)}</a></li>" for p, t, _ in guides.GUIDES)
@@ -749,7 +758,7 @@ It is written for investors, analysts and journalists outside Japan who follow o
 <li><b>Amendments</b> (訂正報告書): corrections to earlier filings, marked “Amended”.</li>
 <li><b>Tender offers</b> (公開買付届出書・撤回届出書・公開買付報告書): launches, amendments, withdrawals and result reports, listed by target and bidder from the EDINET filing index.</li>
 </ul>
-<p>The weekly email covers every report filed in the previous seven days. This website keeps a page for each company, with a chart of reported stakes over time, a page for each filer with an English name, and weekly and monthly archives. The archive is being extended back about two years from the official EDINET API. The website is updated every business-day morning (Tokyo time) with the previous day's filings; the email goes out on Saturdays.</p>
+<p>The weekly email covers every report filed in the previous seven days. This website keeps a page for each company, with a chart of reported stakes over time, a page for each filer with an English name, and weekly and monthly archives. The records go back to December 2024. The website is updated every business-day morning (Tokyo time) with the previous day's filings; the email goes out on Saturdays.</p>
 <p>The <a href='activists/'>activist tracker</a> groups the filings of well-known activist investors by fund, with related filers (for example the Murakami-related funds) combined. <a href='search.html'>Search</a> finds any company by English name, Japanese name or securities code.</p>
 
 <h2 id='method'>Methodology</h2>
@@ -758,7 +767,7 @@ It is written for investors, analysts and journalists outside Japan who follow o
 (<a href='""" + SITE + """/guide/edinet-api-large-shareholding-reports.html'>the method, step by step</a>). The code is <a href='""" + REPO_URL + """' rel='noopener'>open source on GitHub</a>.</li>
 <li><b>Extraction.</b> We read the structured XBRL data attached to each filing: issuer, securities code, filer, holding ratio, the ratio in the previous report, stated purpose of holding and the “important proposals” field. Where holders file jointly, we use the joint total. When most of an increase comes from a holder who has just joined the group, the weekly email says “joint holder added” instead of describing it as a purchase.</li>
 <li><b>Change.</b> “Change” is the difference, in percentage points, between the current holding ratio and the ratio stated in the filer's previous report. “New 5%+” means there was no previous report.</li>
-<li><b>English names.</b> Company names use, in order: the official English name registered on EDINET; the English name the company gives on the cover of its own annual or semi-annual report, or its listing registration statement, on EDINET; or the Latin-script part of the Japanese name (for example 株式会社GA technologies → GA technologies). If none exists, the name is shown as filed, in Japanese, with the securities code. Filer names use the English name given in the filing.</li>
+<li><b>English names.</b> Company names use, in order: the official English name registered on EDINET; the English name the company gives on the cover of its own annual or semi-annual report, or its listing registration statement, on EDINET; or the Latin-script part of the Japanese name (for example 株式会社GA technologies → GA technologies). If none exists, the name is shown as filed, in Japanese, with the securities code. Filer names use the English name given in the filing. Filers often spell their own name in more than one way, so filings under the same EDINET code are shown under one name: the English name used most often under the filer's current Japanese name. If the filer has since been renamed, the name at the time is shown beside the filing.</li>
 <li><b>Purpose.</b> The stated purpose of holding is mapped to a short English category (for example “Pure investment” or “Strategic / business-relationship holding”) by fixed rules, not by a language model. The category is taken from the main sentence of the stated purpose; supplementary notes (for example about collateral agreements) are ignored. Anything that does not match a rule is labelled “Other (see original filing)”.</li>
 <li><b>† Proposals.</b> A filing is flagged when the stated purpose says the filer makes, plans or may make important proposals (重要提案行為), or the dedicated field is filled in. Statements that no such proposals are intended are not flagged. This category includes activist investors, but also parent companies and tender offer bidders. It describes what the filer disclosed and is not a judgement about the filer.</li>
 <li><b>Quality checks.</b> Each filing is checked automatically before publishing. Filings whose values look inconsistent (for example, a stake outside 0–100%, or both the current and previous stake below 5%) are held back until verified. Filings whose stated previous stake does not match the last report we recorded from the same filer are shown with a “Check filing” note. If the API returns no filings, fewer than 70% of filings pass the checks, or more than 25% are held back, the weekly email is not sent.</li>

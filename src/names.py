@@ -58,6 +58,11 @@ def is_english(name: str | None) -> bool:
     return bool(name) and name.isascii() and bool(re.search(r"[A-Za-z]", name))
 
 
+def _looks_mistyped(a: str, b: str) -> bool:
+    """証券コード a は b の打ち間違いに見えるか（文字の順番違い、または1文字だけ違う）。同じ名前の別会社を混ぜないための条件。"""
+    return len(a) == len(b) and (sorted(a) == sorted(b) or sum(x != y for x, y in zip(a, b)) == 1)
+
+
 class Names:
     def __init__(self, codelist: str = "codelist/EdinetcodeDlInfo.csv", cache: str = CACHE, override: str = OVERRIDE,
                  extra_caches: tuple = ()):
@@ -66,6 +71,7 @@ class Names:
         self._by_ja: dict = {}      # 照合キー → EDINETコードの集合（上場廃止の会社や投資法人は、コードリストに証券コードが無い）
         self.ja_hint: dict = {}     # 証券コード → 日本語社名（大量保有報告書に書かれた発行者名。learn() で入れる）
         self.code_hint: dict = {}   # 照合キー → 証券コード（同上）
+        self.typo: dict = {}        # (照合キー, 打ち間違いの証券コード) → 正しい証券コード（learn() で入れる）
         self.ed_hint: dict = {}     # 証券コード → EDINETコード（書類一覧の issuerEdinetCode）
         self.cache_path = cache
         self.cache: dict = json.load(open(cache)) if os.path.exists(cache) else {}
@@ -104,6 +110,15 @@ class Names:
     def learn(self, items) -> None:
         """大量保有報告書の「発行者名と証券コード」の組を覚える。同じ名前に複数のコードがあるものは使わない。"""
         by: dict = {}
+        items = list(items)
+        n: dict = {}
+        for i in items:
+            ja, code = nfkc(i.get("issuer_ja") or i.get("issuer") or ""), i.get("code")
+            if ja and code:
+                n.setdefault(ja_key(ja), {}).setdefault(self.fix_code(code, ja), []).append(1)
+        for k, codes in n.items():  # コードリストに無い会社（上場廃止など）の打ち間違い: A176→176A、3037→3073
+            top = max(codes, key=lambda c: (len(codes[c]), c))
+            self.typo.update({(k, c): top for c in codes if c != top and len(codes[top]) >= 2 * len(codes[c]) and _looks_mistyped(c, top)})
         for i in items:
             ja, code = nfkc(i.get("issuer_ja") or ""), i.get("code")
             if ja and code:
@@ -142,8 +157,10 @@ class Names:
     def fix_code(self, code: str, issuer_ja: str) -> str:
         """証券コードが日本語の発行者名と食い違う場合、名前からコードを引き直す（提出者の打ち間違い 3133→3313 など。
         2026-12-19以前のデータの修復も兼ねる）。"""
-        if not issuer_ja or not self.code_by_ja:
+        if not issuer_ja:
             return code
+        if (ja_key(issuer_ja), code) in self.typo:
+            return self.typo[(ja_key(issuer_ja), code)]
         if code in self.ja_by_code and ja_key(self.ja_by_code[code]) == ja_key(issuer_ja):
             return code
         return self.code_by_ja.get(ja_key(issuer_ja), code)

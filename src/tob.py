@@ -121,25 +121,53 @@ def load(d: str = DIR) -> list[dict]:
     return out
 
 
+def _attach_stray_launches(items: list[dict]) -> list[dict]:
+    """対象会社のEDINETコードを書き間違えた公開買付届出書を、同じ買付者の案件に戻す（例: 2026-07-30 フューチャーへの買付）。
+    対象の社名が分からない届出で、同じ買付者が60日以内に、届出書の記録が無い別の案件の続きを出しているときだけ直す。"""
+    out = []
+    for i in items:
+        if i["kind"] == "launched" and i["target"] == UNKNOWN and i.get("bidder_edinet"):
+            day = dt.date.fromisoformat(i["submitted"][:10])
+            rest = [x for x in items if x.get("bidder_edinet") == i["bidder_edinet"] and x["target"] != UNKNOWN]
+            launched = {x["target_edinet"] for x in rest if x["kind"] == "launched"}
+            follow = {x["target_edinet"]: x for x in rest if x["target_edinet"] not in launched
+                      and 0 <= (dt.date.fromisoformat(x["submitted"][:10]) - day).days <= 60}
+            if len(follow) == 1:
+                x = next(iter(follow.values()))
+                i = {**i, **{k: x.get(k, "") for k in ("target", "target_ja", "target_edinet", "code")}}
+        out.append(i)
+    return out
+
+
 def deals(items: list[dict]) -> list[dict]:
-    """同じ買付者×対象会社の届出をひとつの案件にまとめる（最新の状態と、開始日）。新しい順。"""
-    by: dict = {}
-    for i in sorted(items, key=lambda i: i["submitted"]):
+    """同じ買付者×対象会社の届出をひとつの案件にまとめる（最新の状態と、開始日）。新しい順。
+    結果報告や撤回のあとに出た新しい届出書は、別の案件として数える（毎年の自社株TOBなど）。"""
+    cur: dict = {}
+    out: list[dict] = []
+    for i in sorted(_attach_stray_launches(items), key=lambda i: i["submitted"]):
         k = (i.get("bidder_edinet") or i["bidder"], i.get("target_edinet") or i["target"])
-        d = by.setdefault(k, {**i, "launched": None, "docs": []})
+        d = cur.get(k)
+        if d is None or (i["kind"] == "launched" and d["kind"] in ("result", "result (amended)", "withdrawn")):
+            d = cur[k] = {**i, "launched": None, "docs": []}
+            out.append(d)
         d.update({x: i[x] for x in ("kind", "submitted", "url", "bidder", "target", "code")})
         if i["kind"] == "launched" and not d["launched"]:
             d["launched"] = i["submitted"][:10]
         d["docs"].append(i)
-    return sorted(by.values(), key=lambda d: d["submitted"], reverse=True)
+    return sorted(out, key=lambda d: d["submitted"], reverse=True)
 
 
-def status(d: dict) -> str:
+STALE_DAYS = 100  # 買付期間は最長60営業日（延長すると訂正届出書が出る）。これより長く届出が無ければ、続いているとは言えない
+
+
+def status(d: dict, today: str | None = None) -> str:
     k = d["kind"]
     if k in ("result", "result (amended)"):
-        return "Completed (result reported)"
+        return "Ended (result reported)"  # 公開買付報告書は、買付が成立しなかったときも提出される
     if k == "withdrawn":
         return "Withdrawn"
+    if today and (dt.date.fromisoformat(today) - dt.date.fromisoformat(d["submitted"][:10])).days > STALE_DAYS:
+        return "No result on record"
     return "Open (as of last filing)"
 
 

@@ -134,7 +134,6 @@ footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:
 }
 @media(max-width:700px){
  body{font-size:16.5px}.wrap{padding:0 18px}
- .topline .wrap>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
  header.site .mast{padding-top:16px;padding-bottom:10px;gap:12px}.brand .name{font-size:25px}.brand .tag{font-size:13px}
  nav.main{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-top:4px}nav.main a{white-space:nowrap}
  .lead{font-size:18px}h2{font-size:22px}
@@ -144,11 +143,14 @@ footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:
  table.data thead{display:none}
  table.data,table.data tbody,table.data tr,table.data td{display:block;width:100%}
  table.data tr{border-bottom:1px solid var(--rule2);padding:10px 0}
- table.data td{border:0;padding:2px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
- table.data td::before{content:attr(data-label);color:var(--muted);font:600 10.5px/1.8 var(--sans);text-transform:uppercase;letter-spacing:.08em;text-align:left;flex:0 0 auto}
- table.data td.lead-cell{display:block;text-align:left;font-size:16px;padding-bottom:4px}
+ table.data td{border:0;padding:2px 0;text-align:right;overflow:hidden}
+ table.data td::before{content:attr(data-label);color:var(--muted);font:600 10.5px/1.8 var(--sans);text-transform:uppercase;letter-spacing:.08em;text-align:left;float:left;margin-right:14px}
+ table.data td.lead-cell{text-align:left;font-size:16px;padding-bottom:4px}
  table.data td.lead-cell::before{content:none}
  td.num{white-space:normal}
+ code{overflow-wrap:anywhere}
+ .topline .wide{display:none}
+ figure.chart svg{font-size:19px;overflow:visible}
  ol.brief li{font-size:16.5px;grid-template-columns:28px 1fr}
  form.sub button{flex:1 1 100%}
 }
@@ -215,7 +217,7 @@ ol.rungs{padding-left:20px;max-width:820px}ol.rungs li{margin:8px 0;font-size:16
 
 .top-slot{display:none}@media(max-width:860px){.top-slot{display:block;margin-top:14px}.side .mine,.side .since{display:none}.story-grid{grid-template-columns:1fr}.story{border-right:0;margin-right:0}
  .anatomy{grid-template-columns:1fr 1fr}.anatomy div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
-@media(max-width:700px){.askrow button{flex:1 1 100%}.tip:hover::after,.tip:focus::after{width:220px}.titlebar .follow{margin-bottom:6px}}
+@media(max-width:700px){.askrow button{flex:1 1 100%}figure.ladder svg{overflow:visible}figure.ladder .lm{font-size:19px}figure.ladder .ln{font-size:19px}figure.ladder .ls,figure.ladder .x{display:none}.tip:hover::after,.tip:focus::after{width:220px}.titlebar .follow{margin-bottom:6px}}
 """
 
 # フォロー（ブラウザ内保存のみ・登録不要）と「前回の訪問以降」の印。外部送信は一切しない。
@@ -274,7 +276,7 @@ def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | N
     """Buttondownの埋め込みフォーム（無料プランで利用可）。ページ内で直接登録できるようにして離脱を減らす。"""
     t = title or "The Saturday edition"
     x = text or ("Every 5% filing from the past week, set out in English: new positions, the largest increases and exits, "
-                 "and the filers that reserve the right to make proposals to management. Sent at 7am Tokyo time. Free.")
+                 "and the filers that reserve the right to make proposals to management. Sent every Saturday, Tokyo time. Free.")
     hidden = f"<input type='hidden' name='tag' value='{html.escape(tag)}'>" if tag else ""
     return (f"<div class='subscribe'><h3>{t}</h3><p>{x}</p>"
             f"<form class='sub' action='https://buttondown.com/api/emails/embed-subscribe/{BD_USER}' method='post'>"
@@ -284,6 +286,19 @@ def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | N
             "<p class='fine'>" + (f"<a href='{html.escape(SAMPLE_URL)}'>See what last week's edition covered</a> · " if SAMPLE_URL else "")
             + "One email a week. Unsubscribe at any time. Factual summaries of public filings, not investment advice. "
             f"<a href='{site}/terms.html'>Terms</a> · <a href='{site}/privacy.html'>Privacy</a></p></div>")
+
+
+def topline(data: str, often: str, place: str) -> str:
+    """最上部の1行。スマホでは幅が足りず途中で切れるので、短い方（データの日付。無ければ更新の頻度）だけを出す。"""
+    return f"<span class='wide'>{often} · {place} · </span>{data}" if data else f"{often}<span class='wide'> · {place}</span>"
+
+
+def redirect(url: str, name: str) -> str:
+    """名前をまとめたために無くなったページから、移動先へ送るだけのページ。検索結果には移動先だけを出す。"""
+    u, n = html.escape(url), html.escape(name)
+    return ("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<title>{n} | Japan Ownership Ledger</title><meta name='robots' content='noindex,follow'><link rel='canonical' href='{u}'>"
+            f"<meta http-equiv='refresh' content='0;url={u}'></head><body><h1>{n}</h1><p>This page has moved to <a href='{u}'>{n}</a>.</p></body></html>")
 
 
 def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]] | None = None,
@@ -327,7 +342,7 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         "<meta name='twitter:card' content='summary_large_image'><meta name='theme-color' content='#faf7f0'>"
         f"<style>{CSS}</style>{ld_html}{analytics_tag()}</head><body data-newest='{html.escape(updated)}' data-site='{html.escape(site)}'"
         + (f" data-k='{html.escape(key)}'" if key else "") + ">"
-        + f"<div class='topline'><div class='wrap'><span>Updated every business day · Tokyo{(' · ' + html.escape(edition)) if edition else ''}</span>"
+        + f"<div class='topline'><div class='wrap'><span>{topline(html.escape(edition), 'Updated every business day', 'Tokyo')}</span>"
         + lang_switch(site, "en", path, ALT_JA.get(path, "ja/")) + "</div></div>"
         + f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/'>{LOGO_SVG}<span><span class='name'>Japan Ownership Ledger</span>"
         "<span class='tag'>Japan's 5% shareholding filings, read in English</span></span></a>"
@@ -383,7 +398,7 @@ def page_ja(site: str, path: str, title: str, desc: str, body: str, hero: str = 
         f"<meta property='og:title' content='{t}'><meta property='og:description' content='{html.escape(desc)}'><meta property='og:url' content='{html.escape(url)}'>"
         f"<meta property='og:image' content='{site}/og.png'><meta name='twitter:card' content='summary_large_image'><meta name='theme-color' content='#faf7f0'>"
         f"<style>{CSS}{CSS_JA}</style>{analytics_tag()}</head><body class='ja' data-newest='{html.escape(updated)}' data-site='{html.escape(site)}'>"
-        f"<div class='topline'><div class='wrap'><span>毎営業日更新 · 東京{(' · ' + html.escape(updated) + ' までのデータ') if updated else ''}</span>"
+        f"<div class='topline'><div class='wrap'><span>{topline(html.escape(updated) + ' までのデータ' if updated else '', '毎営業日更新', '東京')}</span>"
         + lang_switch(site, "ja", en, path) + "</div></div>"
         f"<header class='site'><div class='wrap mast'><a class='brand' href='{site}/ja/'>{LOGO_SVG}<span><span class='name'>Japan Ownership Ledger</span>"
         "<span class='tag'>日本の大株主の届け出を、毎日読み解く台帳</span></span></a>"

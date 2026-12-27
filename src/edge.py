@@ -155,7 +155,7 @@ def activists(site, out, items, write, rows, filer_link, newest) -> list:
 
 
 # --- 1. 公開買付 -----------------------------------------------------------------
-def _tob_table(site, nm, codes_with_page):
+def _tob_table(site, nm, codes_with_page, newest=None):
     """公開買付の表を作る関数（一覧ページ・会社ページ・解説ページで共通）。"""
     def tname(d):
         if d.get("code") and nm is not None:
@@ -174,7 +174,7 @@ def _tob_table(site, nm, codes_with_page):
         who = "<i>Self-tender (company buying back its own shares)</i>" if d.get("self_tender") else html.escape(d["bidder"])
         ja = f"<span class='ja' lang='ja'>{html.escape(d['bidder_ja'])}</span>" if (not d.get("self_tender") and d.get("bidder_ja") and d["bidder_ja"] != d["bidder"]) else ""
         return ("<tr>" + (f"<td class='lead-cell' data-label='Target'>{co(d)}</td>" if with_co else "")
-                + f"<td data-label='Bidder'>{who}{ja}</td><td data-label='Status'>{html.escape(tob_mod.status(d))}</td>"
+                + f"<td data-label='Bidder'>{who}{ja}</td><td data-label='Status'>{html.escape(tob_mod.status(d, newest))}</td>"
                 f"<td class='date' data-label='Launched'>{d.get('launched') or '·'}</td><td class='date' data-label='Last filing'>{d['submitted'][:10]}</td>"
                 f"<td class='src' data-label='Source'><a href='{html.escape(d['url'])}' rel='nofollow noopener'>EDINET ↗</a></td></tr>")
 
@@ -193,7 +193,7 @@ def tob_recent(site, tob_items, nm, codes_with_page, n: int = 12) -> dict:
     newest = max(i["submitted"][:10] for i in tob_items)
     since = min(i["submitted"][:10] for i in tob_items)
     others = [d for d in ds if not d.get("self_tender")]
-    return {"table": _tob_table(site, nm, codes_with_page)(others[:n]) if others else "", "n": len(ds),
+    return {"table": _tob_table(site, nm, codes_with_page, newest)(others[:n]) if others else "", "n": len(ds),
             "n_self": sum(1 for d in ds if d.get("self_tender")), "since": since, "newest": newest,
             "n_withdrawn": sum(1 for d in ds if d["kind"] == "withdrawn")}
 
@@ -209,14 +209,14 @@ def tender_offers(site, out, tob_items, write, nm, codes_with_page, newest) -> t
               + guide + layout.subscribe_box(site, "tob"), crumbs=[(None, "Tender offers")])
         return [(f"{site}/tender-offers.html", newest)], {}
 
-    table = _tob_table(site, nm, codes_with_page)
+    table = _tob_table(site, nm, codes_with_page, newest or None)
     ds = tob_mod.deals(tob_items)
     since = min(i["submitted"][:10] for i in tob_items)
     last = max(i["submitted"][:10] for i in tob_items)
     n_self = sum(1 for d in ds if d.get("self_tender"))
     body = (f"<p class='lead'>Tender offers (TOBs) for Japanese listed companies filed on EDINET since {since}: {len(ds)} offers, "
             f"of which {n_self} are self-tenders (companies buying back their own shares). Updated every business-day morning, Tokyo time.</p>"
-            "<p class='small muted'>Status is based on the latest filing type we have recorded (launch, amendment, withdrawal or result report). "
+            "<p class='small muted'>Status is based on the latest filing type we have recorded (launch, amendment, withdrawal or result report). A result report is filed whether or not the offer succeeded. "
             "Offer prices, periods and the target's board opinion are in the original filings.</p>" + guide
             + table(ds[:300]) + (f"<p class='small muted'>Showing the latest 300 of {len(ds)}.</p>" if len(ds) > 300 else "")
             + layout.subscribe_box(site, "tob", text="The Saturday edition now lists the week's tender offer filings alongside every 5% filing. Free."))
