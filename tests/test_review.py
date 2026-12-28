@@ -61,12 +61,14 @@ def test_pages_and_csv(tmp_path):
     out, pages = str(tmp_path), {}
     tob = [{"doc_id": "T1", "submitted": "2026-04-20 09:00", "kind": "launched", "self_tender": False, "bidder": "Bidder <A>", "bidder_ja": "", "bidder_edinet": "E1",
             "target": "Issuer 1003", "target_ja": "", "target_edinet": "E2", "code": "1003", "url": "https://example.invalid/t"}]
+    tob.append({**tob[0], "doc_id": "T2", "bidder": "株式会社シティインデックスフィフス", "bidder_edinet": "E3", "target_edinet": "E4", "code": "1004"})
     urls = review.build("https://x.test", out, ITEMS, tob, lambda path, t, d, body, **kw: pages.update({path: (t, d, body)}), "2026-12-25")
     assert [u for u, _ in urls] == ["https://x.test/activists/2026.html", "https://x.test/activists/2025.html"]
     body = pages["activists/2026.html"][2]
     assert "By 25 December 2026, 3 activist investors had filed 9 reports on 4 Japanese companies" in body
     assert "By the same date in 2025 they had filed 2 reports on 1 company, with 1 new position." in body
     assert "Bidder &lt;A&gt;" in body and "Issuer 1001 &amp; Co." in body and "None" not in body
+    assert "Bidder &lt;A&gt; (its own bid)" not in body and "City Index Fifth Co., Ltd. (its own bid)" in body
     past = pages["activists/2025.html"][2]
     assert "In 2025, 1 activist investor filed 3 reports on 2 Japanese companies" in past and "as the numbers still move" not in past
     rows = list(csv.DictReader(open(os.path.join(out, "downloads", "japan-activist-positions-2026.csv"), encoding="utf-8")))
