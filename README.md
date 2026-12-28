@@ -7,6 +7,7 @@ Japan's large shareholding reports (the "5% rule" filings) in plain English.
 
 ## On the site
 - [Activist investor tracker](https://tera8643.github.io/japan-stake-watch/activists/) — holdings of Oasis, Effissimo, Elliott, the Murakami-related funds, Dalton, 3D and others, from their 5% filings
+- [Activist investors in Japan in 2026: the year in 5% filings](https://tera8643.github.io/japan-stake-watch/activists/2026.html) — new positions, the largest stakes built and exits, with a CSV you can quote
 - [Tender offers in Japan](https://tera8643.github.io/japan-stake-watch/tender-offers.html) — every TOB filed on EDINET, with target, bidder and status
 - [Japan's 5% rule explained](https://tera8643.github.io/japan-stake-watch/guide/japan-5-percent-rule.html) · [Japan's tender offer rules and the 30% threshold](https://tera8643.github.io/japan-stake-watch/guide/japan-tender-offer-rules.html) · [How to read a large shareholding report](https://tera8643.github.io/japan-stake-watch/guide/how-to-read-a-large-shareholding-report.html)
 - [EDINET API: download large shareholding reports (Python)](https://tera8643.github.io/japan-stake-watch/guide/edinet-api-large-shareholding-reports.html) — the method this repository uses, with the element IDs and the mistakes to avoid

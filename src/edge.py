@@ -99,7 +99,7 @@ def _pos_table(site, latest, first, filer_link):
             + "".join(rows) + "</tbody></table></div>")
 
 
-def activists(site, out, items, write, rows, filer_link, newest) -> list:
+def activists(site, out, items, write, rows, filer_link, newest, reviews=()) -> list:
     os.makedirs(f"{out}/activists", exist_ok=True)
     by = defaultdict(list)
     for i in items:
@@ -125,7 +125,8 @@ def activists(site, out, items, write, rows, filer_link, newest) -> list:
                 + (f"<h2>Current positions (5% or more)</h2>{_pos_table(site, above, first, filer_link)}" if above else "")
                 + (f"<h2>Fell below 5% or exited</h2>{_pos_table(site, below, first, filer_link)}" if below else "")
                 + layout.subscribe_box(site, "activists", title=f"Get {name}'s next filing in your inbox",
-                                       text="The Saturday edition lists every activist filing from the past week, with the stake, the change and the stated purpose. Free.")
+                                       text="The Saturday edition covers the week's largest moves and every filer that may make proposals to management, "
+                                            "with a link to the full list, where any new filing by this investor appears. Free.")
                 + "<h2>All filings</h2>" + rows(sorted(fam, key=lambda i: i["submitted"], reverse=True)[:200], with_company=True))
         # 検索語は「<ファンド名> Japan holdings」が多い（stocks/stakes より holdings）。年は最新の報告の年
         write(f"activists/{k}.html", f"{name} Japan holdings: stakes from 5% filings ({last[:4]})",
@@ -141,6 +142,8 @@ def activists(site, out, items, write, rows, filer_link, newest) -> list:
     body = ("<p class='lead'>Every 5% filing by well-known activist investors in Japan, grouped by investor, with the latest stake in each company "
             "and how it has moved. Related filers (for example the Murakami-related funds) are grouped together. "
             f"Updated every business-day morning, Tokyo time, from EDINET. Data since {since}.</p>"
+            + (f"<p><b>The year in review:</b> " + " · ".join(f"<a href='{site}/activists/{y}.html'>{y}</a>" for y in reviews)
+               + ": new positions, the largest stakes built, exits, and tender offers.</p>" if reviews else "") +
             "<div class='tbl'><table class='data'><thead><tr><th>Investor</th><th class='num'>Companies at 5%+</th><th class='num'>Filings</th>"
             f"<th>Latest filing</th></tr></thead><tbody>{tbl}</tbody></table></div>"
             f"<p class='legend'>The list covers investors commonly described as activists in the press. Other filers that state they may make proposals to management "
