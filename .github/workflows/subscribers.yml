@@ -1,0 +1,17 @@
+name: subscribers
+# 登録者の人数の確認（手動で起動）。人数・登録日・入口だけを実行結果に出す。メールの送信も記録の保存もしない。
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python src/subscribers.py
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
