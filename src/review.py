@@ -125,9 +125,12 @@ def page_body(site: str, y: str, cur: dict, prev: dict | None, both: list, tobs:
     src = lambda i: f"<a href='{e(i['url'])}' rel='nofollow noopener'>EDINET ↗</a>"
     pct = lambda r: "%.2f%%" % r
 
-    def offer(code):
-        d = tobs.get(code)
-        return f"{e(d['bidder'])}" + (f" <span class='muted small'>{d['launched']}</span>" if d.get("launched") else "") if d else "·"
+    def offer(q):
+        d = tobs.get(q["code"])
+        if not d:
+            return "·"
+        own = edge.family_of({"filer": d["bidder"], "filer_ja": d.get("bidder_ja")}) == q["k"]  # 投資家自身（または同じグループ）による買付
+        return e(edge.bidder_en(d)) + (" (its own bid)" if own else "") + (f" <span class='muted small'>{d['launched']}</span>" if d.get("launched") else "")
 
     fams = sorted(cur["fam"].items(), key=lambda kv: (-kv[1]["n"], META[kv[0]]))
     had = "had " if partial else ""
@@ -166,7 +169,7 @@ def page_body(site: str, y: str, cur: dict, prev: dict | None, both: list, tobs:
                  + "".join(f"<tr><td class='lead-cell' data-label='Company'>{co(q['last'])}</td><td data-label='Investor'>{inv(q['k'])}</td>"
                            f"<td class='num' data-label='Start of year'>{pct(q['start']) if q['start'] is not None else 'under 5%'}</td><td class='num' data-label='Latest'>{pct(q['last']['ratio'])}</td>"
                            f"<td class='num' data-label='Points added'>{'%.2f' % q['change'] if q['start'] is not None else 'new'}</td>"
-                           f"<td data-label='Tender offer'>{offer(q['code'])}</td><td class='date' data-label='Last filing'>{q['last']['submitted'][:10]}</td>"
+                           f"<td data-label='Tender offer'>{offer(q)}</td><td class='date' data-label='Last filing'>{q['last']['submitted'][:10]}</td>"
                            f"<td class='src' data-label='Source'>{src(q['last'])}</td></tr>" for q in built) + "</tbody></table></div>")
     left = sorted(cur["left"], key=lambda q: -q["peak"])[:TOP]
     if left:
@@ -177,7 +180,7 @@ def page_body(site: str, y: str, cur: dict, prev: dict | None, both: list, tobs:
                  "<th>Tender offer on record</th><th>Last filing</th><th>Source</th></tr></thead><tbody>"
                  + "".join(f"<tr><td class='lead-cell' data-label='Company'>{co(q['last'])}</td><td data-label='Investor'>{inv(q['k'])}</td>"
                            f"<td class='num' data-label='Highest in the year'>{pct(q['peak'])}</td><td class='num' data-label='Last report'>{pct(q['last']['ratio'])}</td>"
-                           f"<td data-label='Tender offer'>{offer(q['code'])}</td><td class='date' data-label='Last filing'>{q['last']['submitted'][:10]}</td>"
+                           f"<td data-label='Tender offer'>{offer(q)}</td><td class='date' data-label='Last filing'>{q['last']['submitted'][:10]}</td>"
                            f"<td class='src' data-label='Source'>{src(q['last'])}</td></tr>" for q in left) + "</tbody></table></div>")
     if both:
         p.append(f"<h2>Companies with more than one of them on the register</h2><p>{'As of the latest filings' if partial else f'At the end of {y}'}, "
@@ -187,7 +190,8 @@ def page_body(site: str, y: str, cur: dict, prev: dict | None, both: list, tobs:
              f"<a href='{site}/activists/'>{len(META)} groups we track</a>: funds commonly described as activists in the press, with related filers put together. "
              "Inclusion is not a judgement about any of them. A <b>report</b> is a large shareholding report or change report on EDINET; corrections are left out. "
              "A <b>new position</b> is a first report at 5% or more by a group that was not already at 5% in that company. Stakes are as reported and include the joint holders named in each filing. "
-             "<b>Tender offer on record</b> shows a third-party offer for the company with a filing in the same year; it does not mean the investor sold into it.</p></div>")
+             "<b>Tender offer on record</b> shows the latest offer for the company with a filing in the same year, other than a buyback of its own shares. The bidder can be the investor "
+             "itself or a company connected to it, and an offer on record does not mean the investor sold into it.</p></div>")
     p.append("<h2 id='cite'>Quote or download the figures</h2><div class='prose'><p>You are welcome to quote these figures, with a link to this page. Please credit "
              "<b>Japan Ownership Ledger, based on EDINET filings</b>"
              + (f", and give the date ({_day(asof)}), as the numbers still move." if partial else ".")
@@ -203,7 +207,7 @@ def write_csv(out: str, y: str, cur: dict, tobs: dict) -> None:
     for q in sorted(cur["pos"], key=lambda q: (META[q["k"]], -q["last"]["ratio"])):
         d = tobs.get(q["code"]) or {}
         w.writerow([META[q["k"]], q["code"], q["last"]["issuer"], "" if q["start"] is None else q["start"], q["last"]["ratio"], q["peak"],
-                    q["new"]["submitted"][:10] if q["new"] else "", q["n"], q["last"]["submitted"][:10], d.get("bidder", ""), d.get("launched") or "", q["last"]["url"]])
+                    q["new"]["submitted"][:10] if q["new"] else "", q["n"], q["last"]["submitted"][:10], edge.bidder_en(d) if d else "", d.get("launched") or "", q["last"]["url"]])
     os.makedirs(f"{out}/downloads", exist_ok=True)
     open(f"{out}/downloads/japan-activist-positions-{y}.csv", "w", encoding="utf-8").write(buf.getvalue())
 

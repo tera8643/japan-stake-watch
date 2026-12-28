@@ -41,6 +41,7 @@ FAMILIES = [
 # 英語名がEDINETに無い、よく知られた提出者の英語表記（照合は names.ja_key: 会社の種類・空白を無視）
 FILER_EN = {names_mod.ja_key(k): v for k, v in [
     ("シティインデックスイレブンス", "City Index Eleventh Co., Ltd."),
+    ("シティインデックスフィフス", "City Index Fifth Co., Ltd."),
     ("南青山不動産", "Minami Aoyama Fudosan Co., Ltd."),
     ("エスグラントコーポレーション", "S-Grant Corporation"),
     ("レノ", "Reno, Inc."),
@@ -50,6 +51,11 @@ FILER_EN = {names_mod.ja_key(k): v for k, v in [
     ("野村絢", "Aya Nomura"),
 ]}
 _RX = [(k, n, d, [re.compile(p, re.I) for p in pats]) for k, n, d, pats in FAMILIES]
+
+
+def bidder_en(d: dict) -> str:
+    """公開買付の買付者名。EDINETに英語名が無くても、上の表にある提出者は英語で出す。"""
+    return FILER_EN.get(names_mod.ja_key(d["bidder"]), d["bidder"])
 
 
 def family_of(i: dict) -> str | None:
@@ -174,8 +180,8 @@ def _tob_table(site, nm, codes_with_page, newest=None):
         return n + (f" <span class='muted'>{d['code']}</span>" if d.get("code") else "")
 
     def row(d, with_co=True):
-        who = "<i>Self-tender (company buying back its own shares)</i>" if d.get("self_tender") else html.escape(d["bidder"])
-        ja = f"<span class='ja' lang='ja'>{html.escape(d['bidder_ja'])}</span>" if (not d.get("self_tender") and d.get("bidder_ja") and d["bidder_ja"] != d["bidder"]) else ""
+        who = "<i>Self-tender (company buying back its own shares)</i>" if d.get("self_tender") else html.escape(bidder_en(d))
+        ja = f"<span class='ja' lang='ja'>{html.escape(d['bidder_ja'])}</span>" if (not d.get("self_tender") and d.get("bidder_ja") and d["bidder_ja"] != bidder_en(d)) else ""
         return ("<tr>" + (f"<td class='lead-cell' data-label='Target'>{co(d)}</td>" if with_co else "")
                 + f"<td data-label='Bidder'>{who}{ja}</td><td data-label='Status'>{html.escape(tob_mod.status(d, newest))}</td>"
                 f"<td class='date' data-label='Launched'>{d.get('launched') or '·'}</td><td class='date' data-label='Last filing'>{d['submitted'][:10]}</td>"
