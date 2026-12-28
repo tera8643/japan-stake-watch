@@ -404,3 +404,31 @@ def test_signup_links_use_the_current_buttondown_name(tmp_path):
     names = set(re.findall(r"buttondown\.com/api/emails/embed-subscribe/([^'\"]+)", pages))
     assert names == {layout.BD_USER}
     assert stakewatch.SIGNUP.endswith("/" + layout.BD_USER) and sitegen.SIGNUP == stakewatch.SIGNUP
+
+
+def test_sitemap_index_and_old_url_redirects(tmp_path):
+    """種類別サイトマップと索引、以前に公開した会社URL（コードの取り違え）からの転送。"""
+    import json, xml.etree.ElementTree as ET
+    import sitegen
+    items = [_item("S1", "Sample Capital Co., Ltd.", "サンプルキャピタル株式会社", "3561", "Chikaranomoto Holdings Co.,Ltd."),
+             _item("S2", "Sample Capital Co., Ltd.", "サンプルキャピタル株式会社", "2222", "Beta Corporation", when="2026-12-18 15:00")]
+    root = tmp_path / "data"; d = root / "filings"; d.mkdir(parents=True)
+    (d / "a.json").write_text(json.dumps(items, ensure_ascii=False))
+    (root / "redirects.csv").write_text("old,new\ncompany/0356.html,company/3561.html\ncompany/1111.html,company/9999.html\n")
+    out = tmp_path / "docs"
+    sitegen.build(str(d), str(out))
+    stub = (out / "company" / "0356.html").read_text()
+    assert "http-equiv='refresh'" in stub and "/company/3561.html" in stub and "noindex" in stub and "Chikaranomoto" in stub
+    assert not (out / "company" / "1111.html").exists()  # 転送先が無いものは作らない
+    full = (out / "sitemap.xml").read_text()
+    assert "company/0356.html" not in full and "company/3561.html" in full
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    idx = ET.fromstring((out / "sitemap-index.xml").read_text())
+    parts = [e.find("s:loc", ns).text.rsplit("/", 1)[-1] for e in idx.findall("s:sitemap", ns)]
+    assert "sitemap-companies.xml" in parts and "sitemap-pages.xml" in parts
+    locs = set()
+    for p in parts:
+        locs |= {e.find("s:loc", ns).text for e in ET.fromstring((out / p).read_text()).findall("s:url", ns)}
+    assert locs == {e.find("s:loc", ns).text for e in ET.fromstring(full).findall("s:url", ns)}  # 索引の中身＝全件
+    assert all("/company/" in u for u in {e.find("s:loc", ns).text for e in ET.fromstring((out / "sitemap-companies.xml").read_text()).findall("s:url", ns)})
+    assert "sitemap-index.xml" in (out / "robots.txt").read_text()
