@@ -372,10 +372,14 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
             seen.add(i["doc_id"])
             pool.append(i)
     fill_previous(pool, [])  # 「直前の割合」が空の変更報告書は、記録済みの前回の報告で補う
+    code_moves = defaultdict(lambda: defaultdict(int))  # 古いデータの証券コード → 直したコード（古いURLから転送するため）
     for i in pool:
         if check_item(i):  # 配信と同じ基準: 検証を通らない報告は載せない
             continue
+        raw_code = i.get("code", "")
         i = _localise(i, nm)
+        if raw_code and raw_code != i["code"]:
+            code_moves[raw_code][i["code"]] += 1
         all_raw.append(i)
         by_co[i["code"]].append(i)
         weeks.setdefault(week_of(i["submitted"][:10]), []).append(i)
@@ -468,6 +472,19 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
               crumbs=[("filers.html", "Investors"), (None, name)], h1="", key=f"f:{sl}", robots="noindex,follow" if quiet else "")
         if not quiet:
             urls.append((f"{SITE}/filer/{sl}.html", items[0]["submitted"][:10]))
+
+    # 以前に公開したが今は無いURL（コードの取り違えを直した会社ページなど）は、正しいページへ転送する。
+    # 過去の週報メールとそのWeb版アーカイブに古いURLが残っており、Googleがたどると404になるため。
+    redirects = load_redirects(os.path.join(root, "redirects.csv"))
+    for old, targets in code_moves.items():
+        new = max(targets, key=targets.get)
+        redirects.setdefault(f"company/{old}.html", f"company/{new}.html")
+    for old, new in redirects.items():
+        if not os.path.exists(f"{out}/{old}") and os.path.exists(f"{out}/{new}"):
+            code = new.rsplit("/", 1)[-1][:-5]
+            label = f"{by_co[code][0]['issuer']} ({code})" if new.startswith("company/") and code in by_co else new
+            os.makedirs(os.path.dirname(f"{out}/{old}") or out, exist_ok=True)
+            open(f"{out}/{old}", "w").write(layout.redirect(f"{SITE}/{new}", label))
 
     for old, new in moved.items():  # 名寄せで無くなったページは、まとめた先へ転送する（検索結果や外部のリンクを切らさない）
         if old not in by_filer and new in by_filer:
@@ -709,19 +726,55 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     urls.extend(edge.search(SITE, out, write, by_co, by_filer, act_urls,
                             [("activists/", "Activist investor tracker"), ("tender-offers.html", "Tender offers (TOB tracker)")]
                             + [(p, t) for p, t, _ in guides.GUIDES]))
-    open(f"{out}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls) + "</urlset>")
+    write_sitemaps(out, urls)
     import shutil  # SNSで共有されたときの画像など（static/ の中身をそのまま公開）
     sdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
     if os.path.isdir(sdir):
         for fn in os.listdir(sdir):
             shutil.copy(os.path.join(sdir, fn), os.path.join(out, fn))
-    open(f"{out}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    open(f"{out}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/sitemap-index.xml\n")
     write_feed(out, weeks)
     open(f"{out}/{indexnow_key()}.txt", "w").write(indexnow_key())  # IndexNow（Bing等への更新通知）の所有確認ファイル
     open(f"{out}/404.html", "w").write(layout.page(SITE, "404.html", "Page not found", "This page does not exist.",
         f"<p>This page does not exist. Try <a href='{SITE}/companies.html'>all companies</a> or <a href='{SITE}/'>the latest filings</a>.</p>"))
     return len(by_co)
+
+
+def load_redirects(path: str) -> dict:
+    """data/redirects.csv（old,new ＝ サイト内のパス）。以前に公開したURLを残すための転送表。"""
+    out = {}
+    if os.path.exists(path):
+        import csv
+        for r in csv.DictReader(open(path, encoding="utf-8")):
+            if r.get("old") and r.get("new"):
+                out[r["old"].strip().lstrip("/")] = r["new"].strip().lstrip("/")
+    return out
+
+
+SITEMAP_PARTS = [("companies", ("company/",)), ("investors", ("filer/", "activists/")), ("archive", ("week/", "month/")), ("pages", ())]
+
+
+def write_sitemaps(out: str, urls: list) -> None:
+    """sitemap.xml（全件、IndexNow もこれを読む）に加え、種類別の小さなサイトマップと、それを束ねる sitemap-index.xml を出す。
+    Search Console で種類ごとの登録数が見られ、取得に失敗し続けるときに別のURLで送り直せる。"""
+    def urlset(us):
+        return ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                + "".join(f"<url><loc>{html.escape(u)}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in us) + "</urlset>")
+    open(f"{out}/sitemap.xml", "w").write(urlset(urls))
+    parts = {name: [] for name, _ in SITEMAP_PARTS}
+    for u, m in urls:
+        rel = u[len(SITE) + 1:] if u.startswith(SITE + "/") else u
+        name = next((n for n, pre in SITEMAP_PARTS if pre and rel.startswith(pre)), "pages")
+        parts[name].append((u, m))
+    idx = []
+    for name, us in parts.items():
+        if not us:
+            continue
+        open(f"{out}/sitemap-{name}.xml", "w").write(urlset(us))
+        last = max((m for _, m in us if m), default=None)
+        idx.append(f"<sitemap><loc>{SITE}/sitemap-{name}.xml</loc>" + (f"<lastmod>{last}</lastmod>" if last else "") + "</sitemap>")
+    open(f"{out}/sitemap-index.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                                + "".join(idx) + "</sitemapindex>")
 
 
 def indexnow_key() -> str:
