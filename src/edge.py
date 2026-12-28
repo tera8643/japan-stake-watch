@@ -219,7 +219,7 @@ def tender_offers(site, out, tob_items, write, nm, codes_with_page, newest) -> t
             "<p class='small muted'>Status is based on the latest filing type we have recorded (launch, amendment, withdrawal or result report). A result report is filed whether or not the offer succeeded. "
             "Offer prices, periods and the target's board opinion are in the original filings.</p>" + guide
             + table(ds[:300]) + (f"<p class='small muted'>Showing the latest 300 of {len(ds)}.</p>" if len(ds) > 300 else "")
-            + layout.subscribe_box(site, "tob", text="The Saturday edition now lists the week's tender offer filings alongside every 5% filing. Free."))
+            + layout.subscribe_box(site, "tob", text="The Saturday edition now lists the week's tender offer filings alongside the largest 5% filings. Free."))
     # 「japan tender offers 2026」のような年付きの検索に合わせ、タイトルに最新の届出の年を入れる
     write("tender-offers.html", f"Tender offers in Japan {last[:4]}: TOB tracker in English",
           f"Every tender offer (TOB) for a Japanese listed company filed on EDINET since {since}: target, bidder, status and links to the filings, updated daily.",

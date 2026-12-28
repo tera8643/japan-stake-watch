@@ -100,9 +100,10 @@ def brief_line(site: str, i) -> str:
     return f"{f}が{c}の保有を{i['ratio_prev']:.2f}%から<b>{i['ratio']:.2f}%</b>に{verb}{dag}"
 
 
-def brief_ol(site: str, items, highlights, title: str, limit: int = 6) -> str:
+def brief_ol(site: str, items, highlights, title: str, limit: int = 6, skip=()) -> str:
     picked: list = []
     highlights(items, site=site, limit=limit, picked=picked)
+    picked = [i for i in picked if i["doc_id"] not in skip]  # 同じページの上で見せた報告は繰り返さない
     if not picked:
         return ""
     li = "".join(f"<li><span>{brief_line(site, i)}" + (f"<span class='why'>{html.escape(m)}</span>" if (m := meaning(i)) else "") + "</span></li>"
@@ -172,8 +173,8 @@ def stories(site: str, ds, more: bool = True) -> str:
 
 
 def subscribe_box(site: str, medium: str) -> str:
-    return ("<div class='subscribe'><h3>土曜版（英語のメール・無料）</h3><p>毎週土曜に、その週のすべての届け出を英語でまとめてお届けします。"
-            "新規の大量保有、大きな買い増しと売却、提案の可能性を記載した提出者まで。</p>"
+    return ("<div class='subscribe'><h3>土曜版（英語のメール・無料）</h3><p>毎週土曜に、その週の主な届け出を英語でまとめてお届けします。"
+            "新規の大量保有、大きな買い増しと売却、公開買付、提案の可能性を記載した提出者の一覧。全件の一覧へのリンク付き。</p>"
             f"<form class='sub' action='https://buttondown.com/api/emails/embed-subscribe/{layout.BD_USER}' method='post'>"
             "<input type='email' name='email' placeholder='メールアドレス' required aria-label='メールアドレス'>"
             f"<input type='hidden' name='tag' value='lang-ja'><input type='hidden' name='utm_source' value='site'><input type='hidden' name='utm_medium' value='{html.escape(medium)}'>"
@@ -196,29 +197,34 @@ def ask_box(site: str, page: str) -> str:
             "お答えするのは届け出の内容とルールの説明までで、売買の判断についてはお答えできません。</p></div>")
 
 
-def top(site: str, latest_wk, wk_items, stats_cells, stories_list, latest, n_filings, n_cos, since, newest, highlights) -> tuple[str, str]:
-    side = ""
-    if latest_wk:
-        n_up = sum(1 for i in wk_items if (i["change"] or 0) > 0)
-        n_down = sum(1 for i in wk_items if (i["change"] or 0) < 0)
-        n_new = sum(1 for i in wk_items if i["change"] is None)
-        n_flag = sum(1 for i in wk_items if i["activist_flag"])
-        cells = [(len(wk_items), "件の届け出"), (n_new, "新規の5%超"), (n_up, "買い増し"), (n_down, "売り"), (n_flag, "提案の可能性 †")]
-        side = ("<aside class='side'><div class='since'></div><div class='mine'></div>"
-                f"<p class='edition'>{latest_wk} までの1週間</p><div class='stats'>"
-                + "".join(f"<div class='stat'><b>{v}</b><span>{l}</span></div>" for v, l in cells) + "</div>"
-                f"<p class='small muted'><a href='{site}/week/{latest_wk}.html'>この週の全件（英語）</a></p>"
-                "<p class='small muted' id='followhint'>気になる会社の「フォローする」を押しておくと、次に来たときここに並び、新しい届け出に印が付きます。"
-                "この端末のブラウザにだけ保存され、登録は要りません。</p></aside>")
-    hero = ("<section class='hero'><div class='wrap'><div><div class='top-slot'><div class='since'></div><div class='mine'></div></div>"
+def _stats(items) -> str:
+    cells = [(len(items), "件の届け出"), (sum(1 for i in items if i["change"] is None), "新規の5%超"),
+             (sum(1 for i in items if (i["change"] or 0) > 0), "買い増し"), (sum(1 for i in items if (i["change"] or 0) < 0), "売り"),
+             (sum(1 for i in items if i["activist_flag"]), "提案の可能性 †")]
+    return "<div class='stats'>" + "".join(f"<div class='stat'><b>{v:,}</b><span>{l}</span></div>" for v, l in cells) + "</div>"
+
+
+def top(site: str, latest_wk, wk_items, ed, stories_list, latest, n_filings, n_cos, since, newest, highlights) -> tuple[str, str]:
+    import front
+    hero = ("<section class='hero front'><div class='wrap'><div id='subscribe'>"
+            "<div class='top-slot'><div class='since'></div><div class='mine'></div></div>"
             "<p class='kicker'>日本企業の「持ち主」の公開記録</p>"
-            "<h1>誰が日本企業の株を買い集め、誰が手放しているのか。</h1>"
-            "<p class='lead'>上場企業の株を5%を超えて持った者は、5営業日以内にそれを公に届け出なければならない。そして1%動くたびに、また届け出る。"
-            "私たちはその届け出を毎営業日の朝にすべて読み、会社ごとに記録している。</p>"
-            f"<p class='newhere'><a class='btn' href='{site}/ja/start/'>はじめての方へ：3分でわかる読み方 →</a></p>"
-            f"<form class='hs' action='{site}/search.html' method='get' role='search'><input type='search' name='q' "
-            "placeholder='会社名・証券コード・投資家名' aria-label='会社・投資家を探す'><button type='submit'>探す</button></form>"
-            "<div id='subscribe'>" + subscribe_box(site, "ja-home") + "</div></div>" + side + "</div></section>")
+            "<h1><span>誰が日本企業の</span><span>株を</span><span>買い集め、</span><span>誰が</span><span>手放しているのか。</span></h1>"
+            "<p class='lead'>上場企業の株を5%を超えて持った者は、それを公に届け出なければならない。持ち分が動けば、また届け出る。"
+            "その1週間分を毎週土曜、1通の英語メールにまとめて無料で届けている。</p>"
+            + front.form(site, ed, "ja-home", "ja")
+            + f"<p class='newhere'><a class='btn line' href='{site}/ja/start/'>はじめての方へ：3分でわかる読み方 →</a></p></div>"
+            "<aside class='side'><div class='since'></div><div class='mine'></div>" + (front.peek(site, ed, "ja") if ed and ed["picks"] else "")
+            + "</aside></div></section>")
+    find = (f"<div class='find'><form class='hs' action='{site}/search.html' method='get' role='search'><input type='search' name='q' "
+            "placeholder='会社名・証券コード・投資家名' aria-label='会社・投資家を探す'><button type='submit'>探す</button></form></div>")
+    shown = {i["doc_id"] for i in ed["picks"]} if ed else set()
+    same = bool(ed) and ed["wk"] == latest_wk
+    wk_block = ""
+    if latest_wk:
+        h = f"{latest_wk} までの1週間から" if same else f"今週ここまで（{latest_wk} まで）"
+        ol = brief_ol(site, wk_items, highlights, h, limit=8 if same else 6, skip=shown if same else ())
+        wk_block = (ol or f"<h2>{h}</h2>").replace("</h2>", "</h2>" + _stats(wk_items), 1)
     trust = (f"<p class='trust'>記録済み <b>{n_filings:,}</b> 件 · <b>{n_cos:,}</b> 社 · {since}〜{newest} · 出典：金融庁 EDINET · "
              f"すべての行が届け出の原本にリンク · <a href='{site}/about.html'>集計方法（英語）</a></p>")
     faq = [("大量保有報告書とは？", "上場企業の株式等を5%を超えて保有した者が、5営業日以内に提出する届け出です（金融商品取引法）。その後、保有割合が1%以上動くたびに変更報告書を出します。"
@@ -229,8 +235,10 @@ def top(site: str, latest_wk, wk_items, stats_cells, stories_list, latest, n_fil
            ("お金はかかる？", "サイトも土曜版のメールも無料です。"),
            ("投資助言？", "いいえ。公開された届け出の事実をまとめたもので、特定の銘柄の売買を勧めたり評価したりはしません。")]
     faq_html = "<h2>よくある質問</h2>" + "".join(f"<details class='faq'><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)
-    body = (trust + stories(site, stories_list[:6])
-            + (brief_ol(site, wk_items, highlights, "今週の要点") if latest_wk else "")
+    body = (trust + find + stories(site, stories_list[:6]).replace(
+                "<div class='story-grid'>", "<p class='small muted' id='followhint'>気になる会社の「フォローする」を押しておくと、次に来たときこのページの上に並び、"
+                "新しい届け出に印が付きます。この端末のブラウザにだけ保存されます。</p><div class='story-grid'>", 1)
+            + wk_block + front.contents(site, ed, "ja-home-mid", "ja")
             + "<h2 id='latest'>最新の届け出</h2>" + rows(site, latest)
             + f"<p><a href='{site}/weeks.html'>週ごとの記録（英語）→</a> &nbsp; <a href='{site}/companies.html'>{n_cos:,}社の一覧（英語）→</a></p>"
             + faq_html + ask_box(site, "ja/") + subscribe_box(site, "ja-home-bottom"))
