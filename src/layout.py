@@ -116,6 +116,10 @@ ol.brief a{text-decoration-color:var(--rule2)}
 .pillars.two{grid-template-columns:1fr 1fr}.pillars h3{margin:0 0 6px;font:400 19px/1.3 var(--serif)}.pillars p{margin:0;font-size:15.5px;color:var(--ink2)}
 figure.chart{margin:12px 0 8px;max-width:860px}figure.chart svg{width:100%;height:auto;font:11px var(--sans);fill:var(--muted)}
 figure.chart figcaption{font:12.5px/1.5 var(--sans);color:var(--muted);margin-top:6px}
+figure.bars>div{display:grid;grid-template-columns:minmax(150px,300px) 1fr;gap:0 14px;align-items:center;padding:4px 0}figure.bars .bl{text-align:right;font-size:15.5px;line-height:1.25}
+figure.bars .bt{border-left:1px solid var(--ink);padding:1px 0}figure.bars .bt span{display:flex;align-items:center;gap:7px;font:11px/12px var(--sans);color:var(--muted)}
+figure.bars .bt .now{font:600 13px/16px var(--sans);color:var(--ink)}figure.bars .bt i{display:block;height:10px;background:var(--rule2)}figure.bars .bt .now i{height:14px;background:var(--red)}
+figure.bars .bt span+span{margin-top:2px}figure.bars ul.key{margin:0 0 10px}figure.bars ul.key span{height:10px;vertical-align:-1px;background:var(--red)}figure.bars ul.key .was{background:var(--rule2)}
 ul.key{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font:13.5px/1.4 var(--sans)}
 ul.key span{display:inline-block;width:14px;height:3px;margin-right:7px;vertical-align:4px}
 .pro-teaser{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin:26px 0 0;font-size:16px}
@@ -242,7 +246,7 @@ ol.peek .tx{font-size:16.5px;line-height:1.38;overflow-wrap:anywhere}ol.peek .tx
 
 .top-slot{display:none}@media(max-width:860px){.top-slot{display:block}.side .mine,.side .since{display:none}.story-grid{grid-template-columns:1fr}.story{border-right:0;margin-right:0}
  .anatomy{grid-template-columns:1fr 1fr}.anatomy div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
-@media(max-width:700px){.askrow button{flex:1 1 100%}figure.ladder svg{overflow:visible}figure.ladder .lm{font-size:19px}figure.ladder .ln{font-size:19px}figure.ladder .ls,figure.ladder .x{display:none}.tip:hover::after,.tip:focus::after{width:220px}.titlebar .follow{margin-bottom:6px}}
+@media(max-width:700px){figure.bars>div{grid-template-columns:1fr}figure.bars .bl{text-align:left}table.data td.list{display:block;text-align:left}table.data td.list::before{display:block;margin-bottom:3px}.askrow button{flex:1 1 100%}figure.ladder svg{overflow:visible}figure.ladder .lm{font-size:19px}figure.ladder .ln{font-size:19px}figure.ladder .ls,figure.ladder .x{display:none}.tip:hover::after,.tip:focus::after{width:220px}.titlebar .follow{margin-bottom:6px}}
 """
 
 # フォロー（ブラウザ内保存のみ・登録不要）と「前回の訪問以降」の印。外部送信は一切しない。

@@ -12,6 +12,7 @@ import checkpage  # 需要テスト: 英語チェックレポート
 import propage  # 需要テスト: 有料版Proの事前登録
 import guides  # 検索流入用の解説・ランキング・CSV
 import edge  # 公開買付・アクティビスト追跡・サイト内検索
+import review  # アクティビストの1年のまとめ
 import tob as tob_mod
 import questions as qa_mod  # 読者の質問コーナー
 import ja as ja_mod  # 日本語版（主要ページ）
@@ -490,8 +491,9 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         if old not in by_filer and new in by_filer:
             open(f"{out}/filer/{old}.html", "w").write(layout.redirect(f"{SITE}/filer/{new}.html", by_filer[new][0]["filer"]))
 
-    act_urls = edge.activists(SITE, out, all_items, write, rows, filer_link, newest)
-    urls += act_urls
+    review_urls = review.build(SITE, out, all_items, tob_items, write, newest)  # アクティビストの1年のまとめ（activists/YYYY.html）
+    act_urls = edge.activists(SITE, out, all_items, write, rows, filer_link, newest, reviews=review.years(all_items))
+    urls += act_urls + review_urls
 
     fl_sorted = sorted(by_filer.items(), key=lambda kv: kv[1][0]["filer"].lower())
     fl_list = "".join(f"<li><a href='{SITE}/filer/{sl}.html'>{html.escape(v[0]['filer'])}</a> <span class='muted'>· {len({i['code'] for i in v})}</span></li>"
@@ -609,9 +611,11 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
             + f"<p class='newhere'><a class='btn line' href='{SITE}/start/'>New here? Read the ledger in three minutes →</a></p></div>"
             "<aside class='side'><div class='since'></div><div class='mine'></div>" + (front.peek(SITE, ed) if ed and ed["picks"] else "")
             + "</aside></div></section>")
+    review_years = review.years(all_items)
     find = (f"<div class='find'><form class='hs' action='{SITE}/search.html' method='get' role='search'><input type='search' name='q' "
             "placeholder='Look up a company, code (e.g. 7203) or investor' aria-label='Search companies and investors'><button type='submit'>Search</button></form>"
-            f"<div class='quick'><a href='{SITE}/activists/'>Activist tracker</a><a href='{SITE}/tender-offers.html'>Tender offers</a>"
+            f"<div class='quick'><a href='{SITE}/activists/'>Activist tracker</a>"
+            + (f"<a href='{SITE}/activists/{review_years[0]}.html'>Activists in {review_years[0]}: the year in review</a>" if review_years else "") + f"<a href='{SITE}/tender-offers.html'>Tender offers</a>"
             f"<a href='{SITE}/companies.html'>All companies</a><a href='{SITE}/downloads.html'>Download CSV</a></div></div>")
     # 最初の画面で見せた報告は繰り返さない。週の途中は「今週ここまで」、週末から月曜までは同じ号の残りを出す
     shown = {i["doc_id"] for i in ed["picks"]} if ed else set()
