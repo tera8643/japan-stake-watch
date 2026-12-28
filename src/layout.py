@@ -215,7 +215,32 @@ ol.rungs{padding-left:20px;max-width:820px}ol.rungs li{margin:8px 0;font-size:16
 .mine li a{font-weight:600;text-decoration:none}.mine li small{display:block;color:var(--muted)}.mine li.new small{color:var(--red)}
 .since:empty{display:none}.since{font:14px/1.5 var(--sans);border-left:3px solid var(--red);padding-left:12px;margin:4px 0 16px}
 
-.top-slot{display:none}@media(max-width:860px){.top-slot{display:block;margin-top:14px}.side .mine,.side .since{display:none}.story-grid{grid-template-columns:1fr}.story{border-right:0;margin-right:0}
+/* ---- トップの最初の画面: 左に登録欄、右に直近の号の中身 ---- */
+.hero.front .wrap{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:44px;padding-top:28px;padding-bottom:34px}
+.hero.front h1{font-size:clamp(33px,4.3vw,50px);margin:12px 0 14px;text-wrap:balance}.hero.front .kicker{margin:0}.hero.front .lead{margin:0 0 20px;max-width:600px}
+form.lead-form{max-width:600px}form.lead-form button{background:var(--red)}form.lead-form button:hover{background:var(--ink)}
+.fine{font:12.5px/1.55 var(--sans);color:var(--muted);margin:10px 0 0}.fine a{color:var(--muted)}.fine .nw{white-space:nowrap}
+a.btn.line,.newhere a.btn.line{background:none;color:var(--ink);border:1px solid var(--ink)}a.btn.line:hover,.newhere a.btn.line:hover{background:var(--ink);color:var(--paper)}
+.hero.front .newhere{margin:18px 0 0}.hero.front .edition{line-height:1.4;margin:2px 0 10px;color:var(--ink)}
+ol.peek{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+ol.peek li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px 0 13px;border-bottom:1px solid var(--rule)}
+ol.peek .fig b{display:block;font:400 28px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+ol.peek small{display:block;font:12.5px/1.4 var(--sans);color:var(--muted);margin-top:4px}
+ol.peek .k{display:block;font:600 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+ol.peek .tx{font-size:16.5px;line-height:1.38;overflow-wrap:anywhere}ol.peek .tx b{font-weight:600}
+.also{font-size:15px;line-height:1.45;margin:12px 0 0;color:var(--ink2)}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:18px 0 0}.find form.hs{flex:1 1 380px;min-width:0;max-width:520px;margin:0}.find .quick{margin:0}
+.toc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin:48px 0 0;padding:20px 0 26px}
+.toc h2{border:0;margin:0 0 8px;padding:0}.toc dl{margin:0}.toc dl div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;padding:9px 0;border-top:1px solid var(--rule)}
+.toc dt{font:600 16px/1.4 var(--serif)}.toc dd{margin:0;font-size:16px;line-height:1.45;color:var(--ink2)}
+.toc-form{border-left:1px solid var(--rule);padding-left:32px}.toc-form h3{font:400 22px/1.25 var(--serif);margin:4px 0 6px}.toc-form p{font-size:15.5px;line-height:1.5;margin:0 0 14px;color:var(--ink2)}
+.toc-form p.fine{font:12.5px/1.55 var(--sans);color:var(--muted);margin:10px 0 0}.toc-form form.sub button{flex:1 1 100%}
+@media(max-width:860px){.hero.front .wrap{grid-template-columns:1fr;gap:26px;padding-top:20px}.hero.front .side{padding-top:20px}
+ .toc{grid-template-columns:1fr;gap:20px}.toc-form{border-left:0;padding-left:0}}
+@media(max-width:700px){.hero.front .lead{font-size:17.5px;line-height:1.45;margin-bottom:16px}.hero.front h1{margin:9px 0 11px;line-height:1.1}
+ .toc dl div{grid-template-columns:1fr;gap:2px}ol.peek li{grid-template-columns:96px minmax(0,1fr);gap:12px}.find .quick{gap:8px}}
+
+.top-slot{display:none}@media(max-width:860px){.top-slot{display:block}.side .mine,.side .since{display:none}.story-grid{grid-template-columns:1fr}.story{border-right:0;margin-right:0}
  .anatomy{grid-template-columns:1fr 1fr}.anatomy div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
 @media(max-width:700px){.askrow button{flex:1 1 100%}figure.ladder svg{overflow:visible}figure.ladder .lm{font-size:19px}figure.ladder .ln{font-size:19px}figure.ladder .ls,figure.ladder .x{display:none}.tip:hover::after,.tip:focus::after{width:220px}.titlebar .follow{margin-bottom:6px}}
 """
@@ -275,14 +300,14 @@ SAMPLE_URL = ""  # 最新の完了した週のページ（sitegen が設定）�
 def subscribe_box(site: str, medium: str, tag: str | None = None, title: str | None = None, text: str | None = None) -> str:
     """Buttondownの埋め込みフォーム（無料プランで利用可）。ページ内で直接登録できるようにして離脱を減らす。"""
     t = title or "The Saturday edition"
-    x = text or ("Every 5% filing from the past week, set out in English: new positions, the largest increases and exits, "
-                 "and the filers that reserve the right to make proposals to management. Sent every Saturday, Tokyo time. Free.")
+    x = text or ("The week's 5% filings in English: the largest new positions, increases and exits, tender offers, "
+                 "and every filer that reserves the right to make proposals to management, with a link to the full list. Sent every Saturday, Tokyo time. Free.")
     hidden = f"<input type='hidden' name='tag' value='{html.escape(tag)}'>" if tag else ""
     return (f"<div class='subscribe'><h3>{t}</h3><p>{x}</p>"
             f"<form class='sub' action='https://buttondown.com/api/emails/embed-subscribe/{BD_USER}' method='post'>"
-            "<input type='email' name='email' placeholder='Your work email' required aria-label='Email address'>"
+            "<input type='email' name='email' placeholder='Your email address' required autocomplete='email' aria-label='Your email address'>"
             f"{hidden}<input type='hidden' name='utm_source' value='site'><input type='hidden' name='utm_medium' value='{html.escape(medium)}'>"
-            "<button type='submit'>Subscribe</button></form>"
+            "<button type='submit'>Subscribe free</button></form>"
             "<p class='fine'>" + (f"<a href='{html.escape(SAMPLE_URL)}'>See what last week's edition covered</a> · " if SAMPLE_URL else "")
             + "One email a week. Unsubscribe at any time. Factual summaries of public filings, not investment advice. "
             f"<a href='{site}/terms.html'>Terms</a> · <a href='{site}/privacy.html'>Privacy</a></p></div>")
@@ -428,6 +453,6 @@ body.ja{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino K
 body.ja h1,body.ja h2,body.ja h3,body.ja .story h3,body.ja .subscribe h3,body.ja .ask h3,body.ja ol.brief li::before,body.ja .stat b{
  font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",var(--serif);font-weight:600}
 body.ja h1{font-weight:700}body.ja .lead{font-size:18px}body.ja ol.brief li{font-size:16.5px}body.ja ol.brief .why{font-style:normal}
-body.ja .lead{line-height:1.75}body.ja p,body.ja li{line-height:1.85}body.ja h1{line-height:1.3;letter-spacing:.01em}
+body.ja .hero.front h1 span{display:inline-block}body.ja .lead{line-height:1.75}body.ja p,body.ja li{line-height:1.85}body.ja h1{line-height:1.3;letter-spacing:.01em}
 body.ja .kicker,body.ja nav.main{letter-spacing:.06em}body.ja ol.brief li{line-height:1.7}
 """
