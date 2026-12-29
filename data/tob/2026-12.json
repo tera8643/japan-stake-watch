@@ -194,5 +194,47 @@
 "target_edinet": "E31754",
 "code": "3920",
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZQS2"
+},
+{
+"doc_id": "S100ZR0B",
+"submitted": "2026-12-28 13:16",
+"kind": "launched",
+"self_tender": false,
+"bidder": "KAJIMA CORPORATION",
+"bidder_ja": "鹿島建設株式会社",
+"bidder_edinet": "E00058",
+"target": "Fudo Tetra Corporation",
+"target_ja": "株式会社不動テトラ",
+"target_edinet": "E00097",
+"code": "1813",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZR0B"
+},
+{
+"doc_id": "S100ZR3U",
+"submitted": "2026-12-28 16:15",
+"kind": "amended",
+"self_tender": false,
+"bidder": "TISI Inc.",
+"bidder_ja": "TISI株式会社",
+"bidder_edinet": "E05739",
+"target": "INTELLIGENT WAVE INC.",
+"target_ja": "株式会社インテリジェント ウェイブ",
+"target_edinet": "E05191",
+"code": "4847",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZR3U"
+},
+{
+"doc_id": "S100ZR46",
+"submitted": "2026-12-28 16:30",
+"kind": "amended",
+"self_tender": false,
+"bidder": "Kamgras1",
+"bidder_ja": "Kamgras1株式会社",
+"bidder_edinet": "E41747",
+"target": "Kakaku.com,Inc.",
+"target_ja": "株式会社カカクコム",
+"target_edinet": "E05350",
+"code": "2371",
+"url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZR46"
 }
 ]
