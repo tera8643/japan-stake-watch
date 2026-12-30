@@ -7,6 +7,7 @@ import html
 import explain
 import layout
 import questions as qa_mod
+import timeline
 
 PURPOSE_JA = {
     "Pure investment": "純投資",
@@ -114,7 +115,7 @@ def brief_ol(site: str, items, highlights, title: str, limit: int = 6, skip=()) 
 def _chg(i) -> str:
     c = i["change"]
     if c is None:
-        return "<span class='badge b-new'>新規5%超</span>"
+        return "<span class='flat'>初回の届け出</span>" if i.get("is_amendment") else "<span class='badge b-new'>新規5%超</span>"
     s = "<span class='flat'>0.00pt</span>" if abs(c) < 0.005 else f"<span class='{'up' if c > 0 else 'down'}'>{'▲' if c > 0 else '▼'} {abs(c):.2f}pt</span>"
     if i["ratio"] == 0:
         s += " <span class='badge b-exit'>全売却</span>"
@@ -129,7 +130,8 @@ def rows(site: str, items) -> str:
         flag = " <span class='badge b-flag'>† 提案</span>" if i["activist_flag"] else ""
         amd = " <span class='badge b-amd'>訂正</span>" if i.get("is_amendment") else ""
         r = "—" if i["ratio"] is None else f"{i['ratio']:.2f}%"
-        out.append(f"<tr data-d='{html.escape(i['submitted'][:10])}'><td class='date' data-label='提出日'>{html.escape(i['submitted'][:10])}</td>"
+        out.append(f"<tr data-d='{html.escape(i['submitted'][:10])}'><td class='date' data-label='提出日'><span>{html.escape(i['submitted'][:10])}"
+                   + (f"<span class='ja'>{timeline.note_ja(i)}</span>" if timeline.note_ja(i) else "") + "</span></td>"
                    f"<td class='lead-cell' data-label='会社'><a href='{site}/company/{i['code']}.html'>{html.escape(co(i))}</a> <span class='muted'>{i['code']}</span></td>"
                    f"<td data-label='提出者'>{html.escape(filer(i))}{amd}</td><td class='num' data-label='保有割合'>{r}</td>"
                    f"<td class='num' data-label='増減'>{_chg(i)}</td><td data-label='保有目的'>{html.escape(purpose(i))}{flag}</td>"
@@ -198,8 +200,8 @@ def ask_box(site: str, page: str) -> str:
 
 
 def _stats(items) -> str:
-    cells = [(len(items), "件の届け出"), (sum(1 for i in items if i["change"] is None), "新規の5%超"),
-             (sum(1 for i in items if (i["change"] or 0) > 0), "買い増し"), (sum(1 for i in items if (i["change"] or 0) < 0), "売り"),
+    n_new, n_up, n_down, _ = timeline.moves(items)
+    cells = [(len(items), "件の届け出"), (n_new, "新規の5%超"), (n_up, "買い増し"), (n_down, "売り"),
              (sum(1 for i in items if i["activist_flag"]), "提案の可能性 †")]
     return "<div class='stats'>" + "".join(f"<div class='stat'><b>{v:,}</b><span>{l}</span></div>" for v, l in cells) + "</div>"
 

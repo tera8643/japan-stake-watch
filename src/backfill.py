@@ -24,26 +24,21 @@ def load(path: str) -> list:
     return json.load(open(path)) if os.path.exists(path) else []
 
 
-def needs_recheck(cur: dict, meta: dict, path: str) -> bool:
-    """2026-12-23 以前の抽出で取り違えた可能性がある報告か。初めての報告なのに前回割合がある（共同保有者の値を拾った）、
-    または変更報告書なのに前回割合が無い（「新規5%超」と誤表示される）もの。週報・日次で配信した分は件数が少ないので全件を見直す。
-    取り直した報告には kind が付くので二度は取らない。"""
-    if "kind" in cur:
-        return False
-    if not path.endswith("-backfill.json"):
-        return True
-    desc = meta.get("docDescription") or ""
-    return (desc.startswith("大量保有報告書") and cur.get("ratio_prev") is not None) or (desc.startswith("変更報告書") and cur.get("ratio_prev") is None)
+def needs_recheck(cur: dict) -> bool:
+    """古い版の規則で抽出した報告か（stakewatch.EXTRACT_V を上げたら、過去の報告も同じ規則で取り直す）。
+    取り直した報告には今の版が付くので、二度は取らない。"""
+    return cur.get("v", 0) < sw.EXTRACT_V
 
 
 def run(key: str, today: dt.date, budget_min: float, target_days: int) -> dict:
     os.makedirs("data/filings", exist_ok=True)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     floor = today - dt.timedelta(days=target_days)
+    known = [i["submitted"][:10] for f in os.listdir("data/filings") if f.endswith(".json")
+             for i in load(f"data/filings/{f}") if i.get("submitted")]
+    floor = min([floor] + [dt.date.fromisoformat(d) for d in known])  # 取り直しでは、収録済みのいちばん古い日まで見る
     if not state.get("next"):
         # 既存データ（毎日の自動取得）の最初の日から始める（その日は一部しか取れていないことがある。取得済みの報告は飛ばす）
-        known = [i["submitted"][:10] for f in os.listdir("data/filings") if f.endswith(".json")
-                 for i in load(f"data/filings/{f}") if i.get("submitted")]
         start = dt.date.fromisoformat(min(known)) if known else today - dt.timedelta(days=1)
         state = {"next": start.isoformat(), "days": 0, "filings": 0, "no_csv_days": 0}
     day = dt.date.fromisoformat(state["next"])
@@ -67,9 +62,15 @@ def run(key: str, today: dt.date, budget_min: float, target_days: int) -> dict:
             print(f"list failed {day}: {e}", file=sys.stderr)
             break
         n_new = 0
+        for d in sw.withdrawn(day.isoformat(), key):  # 収録した後に取り下げられた報告は、載せるのをやめる
+            for p, n in where.get(d, []):
+                if not store[p][n].get("withdrawn"):
+                    store[p][n]["withdrawn"] = True
+                    state["withdrawn"] = state.get("withdrawn", 0) + 1
+                    changed.add(p)
         for meta in metas:
             old = where.get(meta["docID"], [])
-            if old and not any(needs_recheck(store[p][n], meta, p) for p, n in old):
+            if old and not any(needs_recheck(store[p][n]) for p, n in old):
                 continue
             try:
                 it = sw.summarize(meta, sw.extract(sw.fetch_csv_rows(meta["docID"], key)))

@@ -13,6 +13,7 @@ import propage  # 需要テスト: 有料版Proの事前登録
 import guides  # 検索流入用の解説・ランキング・CSV
 import edge  # 公開買付・アクティビスト追跡・サイト内検索
 import review  # アクティビストの1年のまとめ
+import timeline
 import tob as tob_mod
 import questions as qa_mod  # 読者の質問コーナー
 import ja as ja_mod  # 日本語版（主要ページ）
@@ -40,7 +41,7 @@ def _stake(i) -> str:
 def _chg(i) -> str:
     c = i["change"]
     if c is None:
-        return "<span class='badge b-new'>New 5%+</span>"
+        return "<span class='flat'>first report</span>" if i.get("is_amendment") else "<span class='badge b-new'>New 5%+</span>"
     if abs(c) < 0.005:
         s = "<span class='flat'>0.00pt</span>"
     else:
@@ -81,7 +82,8 @@ def rows(items, with_company=False, with_filer=True):
         co = (f"<td class='lead-cell' data-label='Company'><a href='{SITE}/company/{i['code']}.html'>{_name(i['issuer'])}</a> "
               f"<span class='muted'>{html.escape(i['code'])}</span></td>") if with_company else ""
         fl = f"<td{'' if with_company else ' class=lead-cell'} data-label='Filer'>{filer_link(i)}{amd}{then}</td>" if with_filer else ""
-        out.append(f"<tr data-d='{html.escape(i['submitted'][:10])}'><td class='date' data-label='Filed'>{html.escape(i['submitted'][:10])}</td>{co}{fl}"
+        about = f"<span class='ja'>{timeline.note(i)}</span>" if timeline.note(i) else ""  # 訂正・遅れて出た報告は、いつの話かを添える
+        out.append(f"<tr data-d='{html.escape(i['submitted'][:10])}'><td class='date' data-label='Filed'><span>{html.escape(i['submitted'][:10])}{about}</span></td>{co}{fl}"
                    f"<td class='num' data-label='Stake'>{_stake(i)}</td><td class='num' data-label='Change'>{_chg(i)}{note}</td>"
                    f"<td data-label='Purpose'>{html.escape(_purpose(i))}{flag}</td>"
                    f"<td class='src' data-label='Source'><a href='{html.escape(i['url'])}' rel='nofollow noopener'>EDINET ↗</a></td></tr>")
@@ -133,9 +135,7 @@ def pct(x):
 
 
 def stats(items) -> str:
-    n_up = sum(1 for i in items if (i["change"] or 0) > 0)
-    n_down = sum(1 for i in items if (i["change"] or 0) < 0)
-    n_new = sum(1 for i in items if i["change"] is None)
+    n_new, n_up, n_down, _ = timeline.moves(items)
     n_flag = sum(1 for i in items if i["activist_flag"])
     cells = [(len(items), "filings"), (n_new, "new 5%+ positions"), (n_up, "increases"), (n_down, "decreases"), (n_flag, "may make proposals †")]
     return "<div class='stats'>" + "".join(f"<div class='stat'><b>{v:,}</b><span>{l}</span></div>" for v, l in cells) + "</div>"
@@ -143,8 +143,8 @@ def stats(items) -> str:
 
 def latest_by_filer(items):
     holders = {}
-    for i in sorted(items, key=lambda i: i["submitted"]):
-        holders[i["filer"]] = i  # 提出者ごとの最新
+    for i in sorted(items, key=timeline.seq):  # 提出順ではなく、いつの時点の保有かで並べる（古い報告の訂正を最新としない）
+        holders[i["filer"]] = i
     return holders
 
 
@@ -160,7 +160,7 @@ def faq_block(qas) -> tuple[str, dict]:
 def proposals_board(flagged) -> str:
     """提案の可能性を示した提出者ごとの一覧（対象会社と最新の保有比率）。"""
     by = defaultdict(dict)
-    for i in sorted(flagged, key=lambda i: i["submitted"]):
+    for i in sorted(flagged, key=timeline.seq):
         by[i["filer"]][i["code"]] = i
     if not by:
         return ""
@@ -186,9 +186,9 @@ CHART_COLORS = ["#151515", "#a8261b", "#1f5f3f", "#8a6d3b", "#6f6a60"]
 def ownership_chart(items, newest: str) -> str:
     """保有比率の推移（提出者ごとの階段グラフ、インラインSVG）。報告が1件しかなければ出さない。"""
     series = defaultdict(list)
-    for i in sorted(items, key=lambda i: i["submitted"]):
-        if i["ratio"] is not None and not i.get("is_amendment"):  # 訂正報告は過去の報告の訂正なので推移には入れない
-            series[i["filer"]].append((i["submitted"][:10], i["ratio"]))
+    for i in sorted(items, key=timeline.seq):
+        if i["ratio"] is not None and not i.get("is_amendment"):  # 訂正報告は点を増やさず、元の報告の割合を直す
+            series[i["filer"]].append((timeline.seq(i)[0], timeline.current(i)["ratio"]))
     if sum(len(v) for v in series.values()) < 2:
         return ""
     top = sorted(series, key=lambda f: -max(r for _, r in series[f]))[:5]
@@ -248,10 +248,12 @@ def company_page(name, code, ja, items, by_filer_codes, co_names, newest=""):
         move = ("a new 5%+ position" if last["change"] is None else
                 "an increase of %.2f points" % last["change"] if last["change"] > 0 else
                 "a decrease of %.2f points" % -last["change"] if last["change"] < 0 else "no change in the stake")
+        if timeline.note(last):  # 訂正や遅れて出た報告を、今の動きのように書かない
+            move = timeline.note(last)
         parts.append(f"<p>The most recent filing was submitted on {html.escape(last['submitted'][:10])} by "
                      f"{filer_link(last)}, reporting a stake of {pct(last['ratio'])} ({move}). "
                      f"Stated purpose: {html.escape(_purpose(last).lower())}.</p>")
-        m = explain.meaning(last)
+        m = None if timeline.note(last) else explain.meaning(last)
         if m:
             parts.append(f"<p class='meaning'><span>What it means</span> {html.escape(m)}</p>")
     if current:
@@ -265,13 +267,13 @@ def company_page(name, code, ja, items, by_filer_codes, co_names, newest=""):
     if current:
         r = "".join(f"<tr><td class='lead-cell' data-label='Filer'>{filer_link(h)}</td><td class='num' data-label='Stake'>{pct(h['ratio'])}</td>"
                     f"<td class='num' data-label='Change'>{_chg(h)}</td><td data-label='Purpose'>{html.escape(_purpose(h))}</td>"
-                    f"<td class='date' data-label='As of'>{html.escape(h['submitted'][:10])}</td></tr>" for h in current[:10])
+                    f"<td class='date' data-label='As of'>{html.escape(timeline.as_of(h))}</td></tr>" for h in current[:10])
         parts.append("<h2>5%+ holders in the latest reports</h2><div class='tbl'><table class='data'><thead><tr><th>Filer</th>"
                      f"<th class='num'>Stake</th><th class='num'>Last change</th><th>Purpose</th><th>As of</th></tr></thead><tbody>{r}</tbody></table></div>"
                      "<p class='legend'>Each filer's most recent report tracked here. Stakes are as reported by the filer and are not adjusted for later share count changes.</p>")
     if exited:
         parts.append("<p class='muted'>Fell below 5% or sold out: " + ", ".join(
-            f"{filer_link(h)} ({pct(h['ratio'])}, {h['submitted'][:10]})" for h in exited[:8]) + ".</p>")
+            f"{filer_link(h)} ({pct(h['ratio'])}, {timeline.as_of(h)})" for h in exited[:8]) + ".</p>")
     if flagged:
         parts.append("<p class='box note'><span class='dag'>†</span> " + ", ".join(html.escape(f) for f in flagged[:5]) +
                      f" stated that {'it' if len(flagged) == 1 else 'they'} may make proposals to management (重要提案行為). "
@@ -284,7 +286,7 @@ def company_page(name, code, ja, items, by_filer_codes, co_names, newest=""):
                 related.append(c)
     top = current[:3]
     a1 = ("Based on the large shareholding reports tracked here, the largest reported holders are " +
-          "; ".join(f"{html.escape(h['filer'])} ({pct(h['ratio'])}, as of {h['submitted'][:10]})" for h in top) +
+          "; ".join(f"{html.escape(h['filer'])} ({pct(h['ratio'])}, as of {timeline.as_of(h)})" for h in top) +
           ". Shareholders below 5% do not have to file these reports, so this is not a complete shareholder register.") if top else (
           "No filer currently reports a stake of 5% or more in the filings tracked here.")
     qas = [(f"Who are the major shareholders of {name}?", a1),
@@ -440,13 +442,11 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
         items.sort(key=lambda i: i["submitted"], reverse=True)
         name = items[0]["filer"]
         latest, first = {}, {}
-        for i in sorted(items, key=lambda i: i["submitted"]):
+        for i in sorted(items, key=timeline.seq):
             latest[i["code"]] = i
             first.setdefault(i["code"], i)
         hold = sorted(latest.values(), key=lambda i: -(i["ratio"] or 0))
-        n_new = sum(1 for i in items if i["change"] is None)
-        n_up = sum(1 for i in items if (i["change"] or 0) > 0)
-        n_down = sum(1 for i in items if (i["change"] or 0) < 0)
+        n_new, n_up, n_down, _ = timeline.moves(items)
         purposes = sorted({_purpose(i) for i in items})
         intro = (f"<p class='lead'>Japanese listed companies in which <b>{html.escape(name)}</b> reported a stake in large shareholding reports "
                  f"filed on EDINET: {len(items)} filing{'s' if len(items) != 1 else ''} across {len(latest)} compan{'ies' if len(latest) != 1 else 'y'} "
@@ -457,8 +457,8 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
                     f"<span class='muted'>{i['code']}</span></td><td class='num' data-label='Stake'>{_stake(i)}</td>"
                     f"<td class='num' data-label='Last change'>{_chg(i)}</td>"
                     f"<td class='num' data-label='First tracked'>{_stake(first[i['code']]) if first[i['code']] is not i else '·'} "
-                    f"<span class='muted small'>{first[i['code']]['submitted'][:10] if first[i['code']] is not i else ''}</span></td>"
-                    f"<td class='date' data-label='As of'>{i['submitted'][:10]}</td></tr>" for i in hold)
+                    f"<span class='muted small'>{timeline.as_of(first[i['code']]) if first[i['code']] is not i else ''}</span></td>"
+                    f"<td class='date' data-label='As of'>{timeline.as_of(i)}</td></tr>" for i in hold)
         table = ("<h2>Latest reported stake by company</h2><div class='tbl'><table class='data'><thead><tr><th>Company</th><th class='num'>Stake</th>"
                  f"<th class='num'>Last change</th><th class='num'>First tracked</th><th>As of</th></tr></thead><tbody>{r}</tbody></table></div>")
         ftitle = f"{name}: Japanese stock holdings from 5% filings"
@@ -507,14 +507,13 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     today_jst = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()
     for wk, items in weeks.items():
         items.sort(key=lambda i: i["submitted"], reverse=True)
-        n_up = sum(1 for i in items if (i["change"] or 0) > 0)
-        n_down = sum(1 for i in items if (i["change"] or 0) < 0)
-        n_new = sum(1 for i in items if i["change"] is None)
+        n_new, n_up, n_down, n_amend = timeline.moves(items)
         n_flag = sum(1 for i in items if i["activist_flag"])
         partial = wk > today_jst  # 土曜になれば、その週の報告は出そろっている（土日は提出が無い）
         intro = ((f"<p class='kicker'>Week in progress: updated each weekday</p>" if partial else "")
                  + f"<p class='lead'>{len(items)} large shareholding reports were tracked for the week ending {wk}: "
-                 f"{n_new} new 5%+ positions, {n_up} increases and {n_down} decreases. "
+                 f"{n_new} new 5%+ positions, {n_up} increases and {n_down} decreases"
+                 + (f"; {n_amend} more correct{'s' if n_amend == 1 else ''} earlier reports. " if n_amend else ". ") +
                  f"{n_flag} filer{'s' if n_flag != 1 else ''} stated that they may make proposals to management.</p>")
         hl_html = brief_ol(items, "In brief")
         write(f"week/{wk}.html", f"Japan 5% shareholding filings, week ending {wk}",
@@ -541,8 +540,8 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     for m, items in months.items():
         items.sort(key=lambda i: i["submitted"], reverse=True)
         label = dt.date.fromisoformat(m + "-01").strftime("%B %Y")
-        news = sorted((i for i in items if i["change"] is None and not i.get("is_amendment")), key=lambda i: -(i["ratio"] or 0))[:20]
-        exits = sorted((i for i in items if i["ratio"] is not None and i["ratio"] < 5 and (i["ratio_prev"] or 0) >= 5), key=lambda i: -(i["ratio_prev"] or 0))[:20]
+        news = sorted((i for i in items if i["change"] is None and not i.get("is_amendment") and not i.get("_late")), key=lambda i: -(i["ratio"] or 0))[:20]
+        exits = sorted((i for i in items if not i.get("is_amendment") and i["ratio"] is not None and i["ratio"] < 5 and (i["ratio_prev"] or 0) >= 5), key=lambda i: -(i["ratio_prev"] or 0))[:20]
         flags = [i for i in items if i["activist_flag"]]
         cnt = defaultdict(int)
         for i in items:
@@ -794,7 +793,7 @@ def write_feed(out: str, weeks: dict, _unused=None, limit: int = 20) -> None:
     today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()  # 日本時間
     for wk in [w for w in sorted(weeks, reverse=True) if w <= today][:limit]:  # 途中の週は載せない
         v = weeks[wk]
-        n_new = sum(1 for i in v if i.get("change") is None)
+        n_new = timeline.moves(v)[0]
         n_flag = sum(1 for i in v if i.get("activist_flag"))
         when = dt.datetime.combine(dt.date.fromisoformat(wk) - dt.timedelta(days=1), dt.time(22), dt.timezone.utc)  # 土曜7:00 JST
         url = f"{SITE}/week/{wk}.html"
@@ -820,7 +819,7 @@ It is written for investors, analysts and journalists outside Japan who follow o
 <ul>
 <li><b>Large shareholding reports</b> (大量保有報告書): filed when a holder's stake in a listed company exceeds 5%.</li>
 <li><b>Change reports</b> (変更報告書): filed when that stake moves by one percentage point or more, or when key details change.</li>
-<li><b>Amendments</b> (訂正報告書): corrections to earlier filings, marked “Amended”.</li>
+<li><b>Amendments</b> (訂正報告書): corrections to earlier filings, marked “Amended” with the date of the report they correct. A correction replaces the figure of that report; it is not counted as a new position and does not replace a later report. Reports filed more than 60 days after the event are marked “filed late” and placed at the date they describe.</li>
 <li><b>Tender offers</b> (公開買付届出書・撤回届出書・公開買付報告書): launches, amendments, withdrawals and result reports, listed by target and bidder from the EDINET filing index.</li>
 </ul>
 <p>The weekly email covers every report filed in the previous seven days. This website keeps a page for each company, with a chart of reported stakes over time, a page for each filer with an English name, and weekly and monthly archives. The records go back to December 2024. The website is updated every business-day morning (Tokyo time) with the previous day's filings; the email goes out on Saturdays.</p>

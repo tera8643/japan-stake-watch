@@ -12,6 +12,7 @@ import csv, datetime as dt, html, io, os
 from collections import defaultdict
 
 import layout
+import timeline
 
 FSA_FAQ = "https://www.fsa.go.jp/en/laws_regulations/faq_on_fiea/section05.html"
 EDINET = "https://disclosure2.edinet-fsa.go.jp/"
@@ -272,7 +273,7 @@ def guide_activists(site, items, rows, filer_link):
     cut = (dt.date.fromisoformat(newest) - dt.timedelta(days=365)).isoformat() if newest else ""
     recent = [i for i in flagged if i["submitted"][:10] >= cut]
     by = defaultdict(dict)
-    for i in sorted(recent, key=lambda i: i["submitted"]):
+    for i in sorted(recent, key=timeline.seq):
         by[i["filer"]][i["code"]] = i
     top = sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:30]
     t = "".join(f"<tr><td class='lead-cell' data-label='Filer'>{filer_link({'filer': f})}</td><td class='num' data-label='Companies'>{len(cos)}</td>"
@@ -549,7 +550,7 @@ def rankings(site, items, write, rows, filer_link, stats):
     return urls
 
 
-CSV_FIELDS = ["submitted", "code", "issuer", "issuer_ja", "filer", "ratio", "ratio_prev", "change", "purpose", "proposals_flag", "amendment", "doc_id", "url"]
+CSV_FIELDS = ["submitted", "code", "issuer", "issuer_ja", "filer", "ratio", "ratio_prev", "change", "purpose", "proposals_flag", "amendment", "doc_id", "url", "stake_as_of", "corrects_doc_id"]
 
 
 def downloads(site, out, items, write):
@@ -562,7 +563,8 @@ def downloads(site, out, items, write):
         w.writerow([i["submitted"], i["code"], i["issuer"], i.get("issuer_ja") or "", i["filer"],
                     "" if i["ratio"] is None else i["ratio"], "" if i.get("ratio_prev") is None else i["ratio_prev"],
                     "" if i["change"] is None else i["change"], i["purpose"], int(bool(i["activist_flag"])),
-                    int(bool(i.get("is_amendment"))), i["doc_id"], i["url"]])
+                    int(bool(i.get("is_amendment"))), i["doc_id"], i["url"], timeline.as_of(i),
+                    i.get("amends") or (i.get("_of") or {}).get("doc_id", "")])
     open(f"{out}/downloads/japan-5pct-filings.csv", "w", encoding="utf-8").write(buf.getvalue())
     newest = max((i["submitted"][:10] for i in items), default="")
     cols = "".join(f"<li><code>{c}</code></li>" for c in CSV_FIELDS)
@@ -572,7 +574,8 @@ def downloads(site, out, items, write):
           f"<p><a class='btn' href='{site}/downloads/japan-5pct-filings.csv' download>Download CSV</a></p>"
           f"<h2>Columns</h2><ul class='cols'>{cols}</ul>"
           "<p><code>ratio</code>, <code>ratio_prev</code> and <code>change</code> are in percent / percentage points. <code>change</code> is empty for a first report (new 5%+ position). "
-          "<code>proposals_flag</code> is 1 when the filer states it may make important proposals to management.</p>"
+          "<code>proposals_flag</code> is 1 when the filer states it may make important proposals to management. "
+          "<code>stake_as_of</code> is the date the stake refers to. When <code>amendment</code> is 1, the row corrects the earlier report in <code>corrects_doc_id</code> (if known) and is not a new move.</p>"
           "<h2>Licence and attribution</h2><p>Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
           "Translated, summarised and edited by Japan Ownership Ledger; this is not the original government data. If you use the data, please cite "
           f"“Japan Ownership Ledger ({site}/), based on EDINET” and link to this page. Figures are as reported by filers; check the original filing via the <code>url</code> column.</p></div>"

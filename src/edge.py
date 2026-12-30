@@ -10,6 +10,7 @@ from collections import defaultdict
 
 import layout
 import names as names_mod
+import timeline
 import tob as tob_mod
 
 # --- 2. アクティビスト ---------------------------------------------------------
@@ -73,7 +74,7 @@ def _pct(x):
 def _positions(items):
     """会社ごとに、系列内で最新の報告と、記録上最初の報告。"""
     latest, first = {}, {}
-    for i in sorted(items, key=lambda i: i["submitted"]):
+    for i in sorted(items, key=timeline.seq):  # 古い報告の訂正を「最新」としない
         if i.get("ratio") is None:
             continue
         latest[i["code"]] = i
@@ -94,7 +95,7 @@ def _pos_table(site, latest, first, filer_link):
     rows = []
     for c, i in sorted(latest.items(), key=lambda kv: -(kv[1]["ratio"] or 0)):
         f = first[c]
-        since = (f"{_pct(f['ratio'])} <span class='muted small'>{f['submitted'][:10]}</span>") if f is not i else "·"
+        since = (f"{_pct(f['ratio'])} <span class='muted small'>{timeline.as_of(f)}</span>") if f is not i else "·"
         rows.append(f"<tr><td class='lead-cell' data-label='Company'><a href='{site}/company/{c}.html'>{html.escape(i['issuer'])}</a> "
                     f"<span class='muted'>{c}</span></td><td class='num' data-label='Stake'>{_pct(i['ratio'])}</td>"
                     f"<td class='num' data-label='First tracked'>{since}</td><td class='num' data-label='Change since'>{_diff(i['ratio'], f['ratio']) if f is not i else ''}</td>"

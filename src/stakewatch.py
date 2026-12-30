@@ -6,9 +6,11 @@ AI APIは使わず、構造化データを定型文で英語化する（費用0�
 from __future__ import annotations
 import csv, glob, html, io, json, os, re, sys, unicodedata, zipfile, datetime as dt
 import time, urllib.request, urllib.parse, urllib.error
+from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names as names_mod
+import timeline
 import tob
 
 API = "https://api.edinet-fsa.go.jp/api/v2"
@@ -65,6 +67,11 @@ def list_filings(date: str, key: str) -> list[dict]:
             and d.get("withdrawalStatus") == "0" and d.get("csvFlag") == "1"]
 
 
+def withdrawn(date: str, key: str) -> set[str]:
+    """その日の書類のうち、後から取り下げられたものの書類番号（取下日の一覧ではなく、元の提出日の一覧に印が付く）。"""
+    return {d.get("docID") for d in day_documents(date, key) if d.get("withdrawalStatus") == "2"}
+
+
 def list_tob(date: str, key: str) -> list[dict]:
     """公開買付関係の書類（同じ書類一覧から。追加の呼び出しなし）。"""
     return [d for d in day_documents(date, key) if d.get("docTypeCode") in tob.KIND]
@@ -100,7 +107,14 @@ FIELDS = {
     "purpose": (r"(^|:)PurposeOfHolding$", r"^保有目的$"),
     "proposal": (r"(^|:)ActOfMakingImportantProposal\w*$", r"^重要提案行為"),
     "reason": (r"(^|:)ReasonForFilingChangeReport\w*$", r"^変更報告書提出事由"),
+    "event": (r"(^|:)DateWhenFilingRequirementAroseCoverPage$", r"^報告義務発生日、表紙$"),
+    "title": (r"(^|:)DocumentTitleCoverPage$", r"^提出書類、表紙$"),
+    "amends": (r"(^|:)IdentificationOfDocumentSubjectToAmendmentDEI$", r"^訂正対象書類の書類管理番号、DEI$"),
 }
+
+# 抽出の規則の版。値の取り方を変えたら上げる（backfill が古い版の報告を取り直す）。
+#  2: 2026-12-23 合計行から割合を取る / 3: 2026-12-30 報告義務発生日・訂正の対象・表紙の書類名を記録
+EXTRACT_V = 3
 
 RATIO_KEYS = {"ratio", "ratio_prev"}
 EMPTY = {"", "－", "-", "―", "ー", "—"}
@@ -191,7 +205,24 @@ def extract(rows: list[dict]) -> dict:
             out["filer_en_from_holder"] = "1"
         if hits:
             out[k] = hits[0][1]
+        if k == "purpose" and any(may_propose(v) for r, v in hits if _member(r) != me):
+            out["joint_proposal"] = "1"  # 提出者本人ではなく共同保有者が、重要提案行為の可能性を書いている
     return out
+
+
+def doc_kind(title: str, desc: str) -> str | None:
+    """初めての報告（initial）か変更報告（change）か。表紙の書類名と、EDINETの書類一覧の書類名の両方を見る。
+
+    書類一覧では「大量保有報告書」なのに表紙は「大量保有変更報告書」という報告があり、同じ日の3件がすべて「新規5%超」と表示されていた
+    （2026-12-30 の照合で確認）。どちらかが変更報告書なら変更報告書として扱う。"""
+    kinds = set()
+    for t in (title, desc):
+        t = re.sub(r"\(.*?(\)|$)", "", unicodedata.normalize("NFKC", t or ""))  # 「訂正報告書（大量保有報告書・変更報告書）」の括弧内は種類ではない
+        if "変更" in t:
+            kinds.add("change")
+        elif "大量保有報告書" in t:
+            kinds.add("initial")
+    return "change" if "change" in kinds else "initial" if kinds else None
 
 
 # --- 英語化（定型） ---
@@ -321,7 +352,7 @@ def filer_name(en: str | None, ja: str, edinet: str) -> str:
 def summarize(meta: dict, x: dict) -> dict:
     now, prev = pct(x.get("ratio")), pct(x.get("ratio_prev"))
     desc = meta.get("docDescription") or ""
-    kind = "initial" if desc.startswith("大量保有報告書") else "change" if desc.startswith("変更報告書") else None
+    kind = doc_kind(x.get("title", ""), desc)
     if kind == "initial" and prev == 0:  # 初めての報告で「直前の割合」に0と書く提出者がいる
         prev = None
     activist = may_propose(x.get("purpose", "")) or proposal_stated(x.get("proposal", ""))
@@ -351,6 +382,13 @@ def summarize(meta: dict, x: dict) -> dict:
     for k in ("own", "joined"):
         if pct(x.get(k)) is not None:
             out[k] = pct(x[k])
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x.get("event", "")):
+        out["event"] = x["event"]
+    if out["is_amendment"] and re.fullmatch(r"S[0-9A-Z]{7}", x.get("amends", "")):
+        out["amends"] = x["amends"]
+    if x.get("joint_proposal") and not activist:
+        out["joint_proposal"] = True
+    out["v"] = EXTRACT_V
     return out
 
 
@@ -365,7 +403,7 @@ def _table(items: list[dict], with_purpose: bool = True) -> list[str]:
     out = [head, "|---|---|--:|--:|" + ("---|" if with_purpose else "")]
     for i in items:
         st = f"{i['ratio']:.2f}%" if i["ratio"] is not None else "n/a"
-        c = f"{i['change']:+.2f}pt" if i["change"] is not None else "**new**"
+        c = f"{i['change']:+.2f}pt" if i["change"] is not None else "first report" if i["is_amendment"] else "**new**"
         if i["ratio"] == 0 and i["change"] is not None:
             c += " (exited)"
         elif i["ratio"] is not None and i["ratio"] < 5 and (i["ratio_prev"] or 0) >= 5:
@@ -374,7 +412,9 @@ def _table(items: list[dict], with_purpose: bool = True) -> list[str]:
             c += " (joint holder added)"
         if i.get("note"):
             c += " (check filing)"
-        amend = " (amended)" if i["is_amendment"] else ""
+        if i.get("_late"):
+            c += f" (filed late, as of {i['_late']})"
+        amend = f" ({timeline.note(i)})" if i["is_amendment"] else ""
         co = f"[{i['issuer']}]({SITE}/company/{i['code']}.html) {i['code']}" if i.get("code") else i["issuer"]
         purpose = "Proposals to management †" if i["purpose"] == ACTIVIST_LONG else i["purpose"]
         out.append(f"| {co} | {i['filer']}{amend} | {st} | {c} |" + (f" {purpose} |" if with_purpose else ""))
@@ -394,7 +434,7 @@ def _weight(i: dict) -> float:
 def _latest_pairs(items: list[dict]) -> list[dict]:
     """同じ提出者×同じ会社の報告が複数あれば最新だけ残す（ハイライトの重複を防ぐ）。"""
     out: dict = {}
-    for i in sorted(items, key=lambda i: i.get("submitted", "")):
+    for i in sorted(items, key=timeline.seq):  # 古い報告の訂正を、新しい報告より後に置かない
         out[(i.get("filer_edinet") or i["filer"], i.get("code"))] = i
     return list(out.values())
 
@@ -402,7 +442,9 @@ def _latest_pairs(items: list[dict]) -> list[dict]:
 def highlights(items: list[dict], site: str | None = None, limit: int = 8, picked: list | None = None) -> list[str]:
     """今週の注目点を事実だけの短い英文で作る（Markdown）。評価・推奨の言葉は使わない。"""
     site = site or SITE
-    items = [i for i in _latest_pairs(items) if not i.get("check") and i.get("ratio") is not None and not i.get("is_amendment")]
+    # 訂正と、何か月も前の保有を遅れて出した報告は「今週の動き」ではない。同じ週のうちに訂正された報告は、直した割合で載せる
+    items = [timeline.current(i) for i in _latest_pairs([i for i in items if not i.get("is_amendment")])
+             if not i.get("check") and i.get("ratio") is not None and not i.get("_late")]
 
     def co(i):
         return f"[{i['issuer']}]({site}/company/{i['code']}.html) ({i['code']})"
@@ -457,37 +499,46 @@ def highlights(items: list[dict], site: str | None = None, limit: int = 8, picke
 
 def fill_previous(items: list[dict], history: list[dict]) -> None:
     """変更報告書なのに「直前の割合」が空の報告は、こちらで記録している前回の報告の割合で補う（無ければ check_item が保留にする）。
-    訂正報告書は書類名から種類が分からないので、訂正の元になった報告から種類と前回の割合を引き継ぐ（変更報告書の訂正を「新規5%超」と誤らないため）。"""
+    訂正報告書は、訂正の元になった報告から種類と前回の割合を引き継ぐ（変更報告書の訂正を「新規5%超」と誤らないため）。"""
+    pool = {i["doc_id"]: i for i in history + items}
     last: dict = {}
-    orig: dict = {}
-    for i in sorted({i["doc_id"]: i for i in history + items}.values(), key=lambda i: i.get("submitted", "")):
-        k = (i.get("filer_edinet") or i.get("filer"), i.get("code"))
+    orig: dict = defaultdict(list)
+    for i in sorted(pool.values(), key=lambda i: i.get("submitted", "")):
+        k = timeline.group_key(i)
         if i.get("is_amendment"):
-            o = orig.get(k)
-            if o and not i.get("kind") and i.get("ratio_prev") is None and i.get("ratio") is not None:
-                i["kind"] = o.get("kind")
+            known = bool(i.get("amends") or i.get("event"))
+            o = timeline.target_of(i, pool, orig[k]) or (orig[k][-1] if orig[k] and not known else None)
+            if o and i.get("ratio_prev") is None and i.get("ratio") is not None and i.get("kind") != "initial":
+                i["kind"] = i.get("kind") or o.get("kind")
                 if o.get("ratio_prev") is not None:
                     i["ratio_prev"], i["change"] = o["ratio_prev"], round(i["ratio"] - o["ratio_prev"], 2)
-        elif i.get("kind") == "change" and i.get("ratio_prev") is None and i.get("ratio") is not None and k in last:
+            if o and orig[k] and o is orig[k][-1] and i.get("ratio") is not None:
+                last[k] = i["ratio"]  # いちばん新しい報告の訂正だけが、次の報告の「前回」になる
+            continue
+        if i.get("kind") == "change" and i.get("ratio_prev") is None and i.get("ratio") is not None and k in last:
             i["ratio_prev"], i["change"] = last[k], round(i["ratio"] - last[k], 2)
-        if not i.get("is_amendment"):
-            orig[k] = i
+        orig[k].append(i)
         if i.get("ratio") is not None:
             last[k] = i["ratio"]
 
 
 def consistency_notes(items: list[dict], history: list[dict] | None = None, tol: float = 0.5) -> None:
     """怪しい値の検出（保留まではしない注意喚起）。同じ提出者×会社について、今回の報告に書かれた「前回の割合」が、
-    こちらで記録している前回の報告の割合と食い違う場合に note を付ける。"""
+    こちらで記録している前回の報告（訂正されていれば訂正後）の割合と食い違う場合に note を付ける。"""
     last: dict = {}
     pool = {i["doc_id"]: i for i in (history or []) + items}
-    for i in sorted(pool.values(), key=lambda i: i.get("submitted", "")):
-        k = (i.get("filer_edinet") or i.get("filer"), i.get("code"))
+    timeline.annotate(list(pool.values()))
+    for i in sorted(pool.values(), key=timeline.seq):
+        if i.get("is_amendment"):
+            continue
+        k = timeline.group_key(i)
         p = last.get(k)
-        if (p and not i.get("is_amendment") and i.get("ratio_prev") is not None and p.get("ratio") is not None
-                and abs(i["ratio_prev"] - p["ratio"]) > tol):
-            i["note"] = (f"This filing states a previous stake of {i['ratio_prev']:.2f}%, but the filer's last report we recorded "
-                         f"({p.get('submitted', '')[:10]}) showed {p['ratio']:.2f}%. Check the original filing.")
+        stated = i.get("ratio_prev")
+        if p and stated is not None:
+            seen = [r for r in (p.get("ratio"), timeline.current(p).get("ratio")) if r is not None]  # 訂正の前に出た報告は、訂正前の割合を「前回」と書いている
+            if seen and all(abs(stated - r) > tol for r in seen):
+                i["note"] = (f"This filing states a previous stake of {stated:.2f}%, but the filer's last report we recorded "
+                             f"({p.get('submitted', '')[:10]}) showed {seen[-1]:.2f}%. Check the original filing.")
         if i.get("ratio") is not None and not i.get("check"):
             last[k] = i
 
@@ -514,14 +565,14 @@ def render(items: list[dict], week_label: str, top_n: int = 25, web_url: str | N
     pairs = _latest_pairs(items)  # 同じ提出者×会社の連続した報告は最新の1行にまとめる
     act = sorted((i for i in pairs if i["activist_flag"]), key=lambda i: -_weight(i))
     rest = sorted((i for i in pairs if not i["activist_flag"]), key=lambda i: -_weight(i))
-    n_new = sum(1 for i in items if i["change"] is None)
-    n_up = sum(1 for i in items if (i["change"] or 0) > 0)
-    n_down = sum(1 for i in items if (i["change"] or 0) < 0)
+    n_new, n_up, n_down, n_amend = timeline.moves(items)
+    n_flat = len(items) - n_new - n_up - n_down - n_amend
     lines = ["*Japan's large shareholding reports (the 5% rule), summarised in plain English. Facts from public filings only, not investment advice.*", "",
              f"## At a glance: {week_label}", "",
              f"- **{len(items)}** filings",
              f"- **{n_new}** new 5%+ positions, **{n_up}** increases, **{n_down}** decreases"
-             + (f", **{len(items) - n_new - n_up - n_down}** with no change in the stake" if len(items) > n_new + n_up + n_down else ""),
+             + (f", **{n_flat}** with no change in the stake" if n_flat else "")
+             + (f", **{n_amend}** correction{'s' if n_amend != 1 else ''} to earlier reports" if n_amend else ""),
              f"- **{len(act)}** filers state that they may make proposals to management (†)"]
     if held:
         lines.append(f"- {held} filing{'s' if held != 1 else ''} held back for verification (not shown)")
@@ -595,6 +646,8 @@ def post_buttondown(subject: str, body: str, token: str, status: str = "draft",
 def check_item(i: dict) -> str | None:
     """配信前の個別チェック。理由を返した報告はメール・サイトに載せず、原データを保存して後で検証する。"""
     r, p = i.get("ratio"), i.get("ratio_prev")
+    if i.get("withdrawn"):
+        return "withdrawn on EDINET"
     if r is None:
         return "no ratio"
     if not (0 <= r <= 100) or (p is not None and not (0 <= p <= 100)):
@@ -878,7 +931,7 @@ def main() -> int:
     if preview:
         print(f"preview only: nothing is sent or recorded; writing {preview}")
     elif items or n == 0:  # 一時的な障害で全件取得に失敗したときは、前回の保存データを空で上書きしない
-        json.dump(items, open(f"data/filings/{end.isoformat()}-{mode}.json", "w"), ensure_ascii=False, indent=1)
+        json.dump(timeline.plain(items), open(f"data/filings/{end.isoformat()}-{mode}.json", "w"), ensure_ascii=False, indent=1)
     if mode == "daily" and os.environ.get("PAID_ENABLED", "0") != "1":
         print("paid tier not enabled; data saved only"); return 0
     if mode == "daily" and n == 0:
