@@ -18,6 +18,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNSD",
 "kind": "change",
 "issuer_edinet": "E00882",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -40,6 +42,8 @@
 "kind": "change",
 "issuer_edinet": "E14005",
 "own": 13.86,
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -62,6 +66,8 @@
 "kind": "change",
 "issuer_edinet": "E33854",
 "own": 5.17,
+"event": "2026-12-17",
+"v": 3,
 "check": null
 },
 {
@@ -83,6 +89,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOXH",
 "kind": "initial",
 "issuer_edinet": "E03678",
+"event": "2026-05-01",
+"v": 3,
 "check": null
 },
 {
@@ -104,6 +112,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOYE",
 "kind": "change",
 "issuer_edinet": "E03678",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -127,6 +137,8 @@
 "issuer_edinet": "E34177",
 "own": 13.16,
 "joined": 0.17,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -150,6 +162,8 @@
 "issuer_edinet": "E38167",
 "own": 20.9,
 "joined": 20.89,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -169,8 +183,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP01",
+"kind": "change",
 "issuer_edinet": "E03275",
 "own": 0.04,
+"event": "2024-02-02",
+"amends": "S100SRAR",
+"v": 3,
 "check": null
 },
 {
@@ -190,8 +208,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP07",
+"kind": "change",
 "issuer_edinet": "E03275",
 "own": 0.04,
+"event": "2024-05-01",
+"amends": "S100TDJ3",
+"v": 3,
 "check": null
 },
 {
@@ -213,6 +235,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP08",
 "kind": "change",
 "issuer_edinet": "E35116",
+"event": "2026-12-17",
+"v": 3,
 "check": null
 },
 {
@@ -232,8 +256,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP0J",
+"kind": "change",
 "issuer_edinet": "E03275",
 "own": 0.04,
+"event": "2024-06-28",
+"amends": "S100U0CL",
+"v": 3,
 "check": null
 },
 {
@@ -255,6 +283,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOMH",
 "kind": "change",
 "issuer_edinet": "E02639",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -274,8 +304,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP0P",
+"kind": "change",
 "issuer_edinet": "E03275",
 "own": 0.04,
+"event": "2024-08-02",
+"amends": "S100ULQ2",
+"v": 3,
 "check": null
 },
 {
@@ -295,8 +329,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP0R",
+"kind": "change",
 "issuer_edinet": "E03275",
 "own": 0.04,
+"event": "2025-05-26",
+"amends": "S100VXEZ",
+"v": 3,
 "check": null
 },
 {
@@ -316,9 +354,13 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP0W",
+"kind": "change",
 "issuer_edinet": "E03275",
 "own": 0.04,
 "joined": 0.02,
+"event": "2026-11-13",
+"amends": "S100ZJAU",
+"v": 3,
 "check": null
 },
 {
@@ -340,6 +382,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOQ1",
 "kind": "change",
 "issuer_edinet": "E37214",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -362,6 +406,8 @@
 "kind": "change",
 "issuer_edinet": "E01259",
 "own": 4.43,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -384,6 +430,8 @@
 "kind": "change",
 "issuer_edinet": "E00075",
 "own": 2.77,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -407,6 +455,8 @@
 "issuer_edinet": "E01725",
 "own": 5.89,
 "joined": 0.29,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -430,6 +480,8 @@
 "issuer_edinet": "E37165",
 "own": 4.21,
 "joined": 1.8,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -452,6 +504,8 @@
 "kind": "change",
 "issuer_edinet": "E01474",
 "own": 6.97,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -475,6 +529,8 @@
 "issuer_edinet": "E01767",
 "own": 4.01,
 "joined": 1.02,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -497,6 +553,8 @@
 "kind": "change",
 "issuer_edinet": "E35354",
 "own": 0.91,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -520,6 +578,8 @@
 "issuer_edinet": "E00772",
 "own": 4.87,
 "joined": 0.2,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -541,6 +601,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOYX",
 "kind": "change",
 "issuer_edinet": "E00967",
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -560,7 +622,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOZK",
+"kind": "change",
 "issuer_edinet": "E01200",
+"event": "2026-03-17",
+"amends": "S100ZAAH",
+"v": 3,
 "check": null
 },
 {
@@ -583,6 +649,8 @@
 "kind": "change",
 "issuer_edinet": "E35170",
 "own": 37.18,
+"event": "2026-12-17",
+"v": 3,
 "check": null
 },
 {
@@ -605,6 +673,8 @@
 "kind": "change",
 "issuer_edinet": "E00433",
 "own": 11.31,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -626,6 +696,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOV5",
 "kind": "change",
 "issuer_edinet": "E00028",
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -647,6 +719,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZONO",
 "kind": "change",
 "issuer_edinet": "E35153",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -669,6 +743,8 @@
 "kind": "change",
 "issuer_edinet": "E30119",
 "own": 18.75,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -688,8 +764,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZN1O",
+"kind": "change",
 "issuer_edinet": "E02335",
 "own": 1.35,
+"event": "2026-11-13",
+"amends": "S100ZH82",
+"v": 3,
 "check": null
 },
 {
@@ -713,6 +793,8 @@
 "issuer_edinet": "E42325",
 "own": 6.82,
 "joined": 49.83,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -735,6 +817,8 @@
 "kind": "change",
 "issuer_edinet": "E32854",
 "own": 10.05,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -756,6 +840,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMRI",
 "kind": "initial",
 "issuer_edinet": "E42325",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -778,6 +864,8 @@
 "kind": "change",
 "issuer_edinet": "E34318",
 "own": 6.91,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -799,6 +887,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMYG",
 "kind": "initial",
 "issuer_edinet": "E42325",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -818,9 +908,13 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZONC",
+"kind": "initial",
 "issuer_edinet": "E42192",
 "own": 17.17,
 "joined": 1.1,
+"event": "2026-11-10",
+"amends": "S100ZHG2",
+"v": 3,
 "check": null
 },
 {
@@ -840,8 +934,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZONK",
+"kind": "change",
 "issuer_edinet": "E42192",
 "own": 17.17,
+"event": "2026-12-07",
+"amends": "S100ZMO8",
+"v": 3,
 "check": null
 },
 {
@@ -864,6 +962,8 @@
 "kind": "change",
 "issuer_edinet": "E24998",
 "own": 58.0,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -886,6 +986,8 @@
 "kind": "change",
 "issuer_edinet": "E34973",
 "own": 3.2,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -907,6 +1009,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO21",
 "kind": "change",
 "issuer_edinet": "E03493",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -928,6 +1032,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNWR",
 "kind": "change",
 "issuer_edinet": "E30020",
+"event": "2026-08-21",
+"v": 3,
 "check": null
 },
 {
@@ -947,7 +1053,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNWT",
+"kind": "change",
 "issuer_edinet": "E30020",
+"event": "2026-09-30",
+"amends": "S100Z5LX",
+"v": 3,
 "check": null
 },
 {
@@ -969,6 +1079,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNK7",
 "kind": "initial",
 "issuer_edinet": "E01409",
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -991,6 +1103,8 @@
 "kind": "change",
 "issuer_edinet": "E05624",
 "own": 7.82,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -1013,6 +1127,8 @@
 "kind": "change",
 "issuer_edinet": "E01782",
 "own": 10.13,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -1034,6 +1150,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP4Z",
 "kind": "change",
 "issuer_edinet": "E03516",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -1053,7 +1171,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP50",
+"kind": "change",
 "issuer_edinet": "E02848",
+"event": "2026-10-30",
+"amends": "S100ZNWW",
+"v": 3,
 "check": null
 },
 {
@@ -1075,6 +1197,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOYA",
 "kind": "change",
 "issuer_edinet": "E25686",
+"event": "2022-01-07",
+"v": 3,
 "check": null
 },
 {
@@ -1096,6 +1220,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOYR",
 "kind": "change",
 "issuer_edinet": "E25686",
+"event": "2024-08-30",
+"v": 3,
 "check": null
 },
 {
@@ -1118,6 +1244,8 @@
 "kind": "change",
 "issuer_edinet": "E37926",
 "own": 7.43,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -1139,6 +1267,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP5F",
 "kind": "change",
 "issuer_edinet": "E33825",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -1161,6 +1291,8 @@
 "kind": "change",
 "issuer_edinet": "E21122",
 "own": 6.97,
+"event": "2026-12-16",
+"v": 3,
 "check": null
 },
 {
@@ -1182,6 +1314,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOE4",
 "kind": "change",
 "issuer_edinet": "E04560",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -1204,6 +1338,8 @@
 "kind": "change",
 "issuer_edinet": "E05350",
 "own": 20.64,
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -1223,8 +1359,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOZC",
+"kind": "change",
 "issuer_edinet": "E02322",
 "own": 42.17,
+"event": "2026-10-28",
+"amends": "S100ZB28",
+"v": 3,
 "check": null
 },
 {
@@ -1246,6 +1386,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZKP0",
 "kind": "change",
 "issuer_edinet": "E03092",
+"event": "2026-12-18",
+"v": 3,
 "check": null
 },
 {
@@ -1267,6 +1409,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP1K",
 "kind": "change",
 "issuer_edinet": "E01352",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -1290,6 +1434,8 @@
 "issuer_edinet": "E00815",
 "own": 1.35,
 "joined": 3.66,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1313,6 +1459,8 @@
 "issuer_edinet": "E00435",
 "own": 1.72,
 "joined": 0.19,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1336,6 +1484,8 @@
 "issuer_edinet": "E01551",
 "own": 1.61,
 "joined": 0.11,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1358,6 +1508,8 @@
 "kind": "change",
 "issuer_edinet": "E00395",
 "own": 2.0,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1381,6 +1533,8 @@
 "issuer_edinet": "E07801",
 "own": 1.95,
 "joined": 0.51,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1403,6 +1557,8 @@
 "kind": "change",
 "issuer_edinet": "E14005",
 "own": 2.08,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1425,6 +1581,8 @@
 "kind": "change",
 "issuer_edinet": "E13206",
 "own": 2.42,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1447,6 +1605,8 @@
 "kind": "change",
 "issuer_edinet": "E32042",
 "own": 2.55,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1468,6 +1628,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZP5I",
 "kind": "change",
 "issuer_edinet": "E31851",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -1490,6 +1652,8 @@
 "kind": "change",
 "issuer_edinet": "E30053",
 "own": 25.05,
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -1512,6 +1676,8 @@
 "kind": "change",
 "issuer_edinet": "E05254",
 "own": 6.79,
+"event": "2026-11-11",
+"v": 3,
 "check": null
 },
 {
@@ -1533,6 +1699,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOLO",
 "kind": "change",
 "issuer_edinet": "E03867",
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1555,6 +1723,8 @@
 "kind": "change",
 "issuer_edinet": "E03641",
 "own": 4.25,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1574,8 +1744,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZN2D",
+"kind": "change",
 "issuer_edinet": "E03746",
 "own": 34.55,
+"event": "2026-10-08",
+"amends": "S100Z71K",
+"v": 3,
 "check": null
 },
 {
@@ -1599,6 +1773,8 @@
 "issuer_edinet": "E05665",
 "own": 7.05,
 "joined": 5.63,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -1620,6 +1796,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZODX",
 "kind": "initial",
 "issuer_edinet": "E01300",
+"event": "2026-11-27",
+"v": 3,
 "check": null
 },
 {
@@ -1641,6 +1819,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNKA",
 "kind": "change",
 "issuer_edinet": "E27273",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -1662,6 +1842,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZL40",
 "kind": "initial",
 "issuer_edinet": "E31367",
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1681,7 +1863,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOM0",
+"kind": "change",
 "issuer_edinet": "E34748",
+"event": "2026-09-25",
+"amends": "S100ZCZ1",
+"v": 3,
 "check": null
 },
 {
@@ -1703,6 +1889,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOM7",
 "kind": "change",
 "issuer_edinet": "E03320",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -1725,6 +1913,8 @@
 "kind": "initial",
 "issuer_edinet": "E36860",
 "own": 5.16,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -1744,7 +1934,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZON9",
+"kind": "change",
 "issuer_edinet": "E01300",
+"event": "2026-12-09",
+"amends": "S100ZMZ9",
+"v": 3,
 "check": null
 },
 {
@@ -1766,6 +1960,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOKI",
 "kind": "change",
 "issuer_edinet": "E41331",
+"event": "2026-12-16",
+"v": 3,
 "check": null
 },
 {
@@ -1787,6 +1983,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOA1",
 "kind": "change",
 "issuer_edinet": "E34754",
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -1809,6 +2007,8 @@
 "kind": "change",
 "issuer_edinet": "E36883",
 "own": 16.44,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -1831,6 +2031,8 @@
 "kind": "change",
 "issuer_edinet": "E36860",
 "own": 6.2,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -1852,6 +2054,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOIP",
 "kind": "change",
 "issuer_edinet": "E42285",
+"event": "2026-12-16",
+"v": 3,
 "check": null
 },
 {
@@ -1871,7 +2075,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMEG",
+"kind": "change",
 "issuer_edinet": "E38634",
+"event": "2025-12-29",
+"amends": "S100XES0",
+"v": 3,
 "check": null
 },
 {
@@ -1891,9 +2099,13 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMH0",
+"kind": "change",
 "issuer_edinet": "E38634",
 "own": 39.31,
 "joined": 1.13,
+"event": "2026-08-21",
+"amends": "S100Z9CB",
+"v": 3,
 "check": null
 },
 {
@@ -1916,6 +2128,8 @@
 "kind": "change",
 "issuer_edinet": "E03313",
 "own": 31.09,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -1937,6 +2151,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNV1",
 "kind": "change",
 "issuer_edinet": "E32967",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -1958,6 +2174,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOPG",
 "kind": "change",
 "issuer_edinet": "E02922",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -1979,6 +2197,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOKX",
 "kind": "initial",
 "issuer_edinet": "E38963",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -2000,6 +2220,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOL3",
 "kind": "initial",
 "issuer_edinet": "E38963",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -2021,6 +2243,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOLK",
 "kind": "initial",
 "issuer_edinet": "E38963",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -2040,8 +2264,12 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOHF",
+"kind": "change",
 "issuer_edinet": "E04599",
 "own": 51.14,
+"event": "2026-12-10",
+"amends": "S100ZNKH",
+"v": 3,
 "check": null
 },
 {
@@ -2065,6 +2293,8 @@
 "issuer_edinet": "E31965",
 "own": 0.0,
 "joined": 5.04,
+"event": "2026-11-24",
+"v": 3,
 "check": null
 },
 {
@@ -2087,6 +2317,8 @@
 "kind": "change",
 "issuer_edinet": "E36860",
 "own": 7.4,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -2108,6 +2340,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZONI",
 "kind": "change",
 "issuer_edinet": "E36190",
+"event": "2026-12-16",
+"v": 3,
 "check": null
 },
 {
@@ -2127,7 +2361,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOR9",
+"kind": "change",
 "issuer_edinet": "E05168",
+"event": "2026-11-26",
+"amends": "S100ZLE9",
+"v": 3,
 "check": null
 },
 {
@@ -2147,7 +2385,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZORY",
+"kind": "change",
 "issuer_edinet": "E05168",
+"event": "2026-12-10",
+"amends": "S100ZNU3",
+"v": 3,
 "check": null
 },
 {
@@ -2169,6 +2411,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO1W",
 "kind": "change",
 "issuer_edinet": "E01413",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2190,6 +2434,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNC1",
 "kind": "change",
 "issuer_edinet": "E01986",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2211,6 +2457,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOND",
 "kind": "change",
 "issuer_edinet": "E00792",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2230,7 +2478,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMRK",
+"kind": "initial",
 "issuer_edinet": "E38634",
+"event": "2026-08-21",
+"amends": "S100Z943",
+"v": 3,
 "check": null
 },
 {
@@ -2253,6 +2505,8 @@
 "kind": "change",
 "issuer_edinet": "E26842",
 "own": 9.69,
+"event": "2026-11-02",
+"v": 3,
 "check": null
 },
 {
@@ -2274,6 +2528,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZONG",
 "kind": "change",
 "issuer_edinet": "E05315",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2295,6 +2551,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOAL",
 "kind": "initial",
 "issuer_edinet": "E31367",
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -2316,6 +2574,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOIK",
 "kind": "change",
 "issuer_edinet": "E36129",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -2338,6 +2598,8 @@
 "kind": "change",
 "issuer_edinet": "E35931",
 "own": 7.8,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2360,6 +2622,8 @@
 "kind": "change",
 "issuer_edinet": "E37435",
 "own": 7.11,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2382,6 +2646,8 @@
 "kind": "change",
 "issuer_edinet": "E04933",
 "own": 9.23,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2405,6 +2671,8 @@
 "issuer_edinet": "E01793",
 "own": 8.28,
 "joined": 0.73,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2427,6 +2695,8 @@
 "kind": "change",
 "issuer_edinet": "E35028",
 "own": 13.35,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -2449,6 +2719,8 @@
 "kind": "change",
 "issuer_edinet": "E31776",
 "own": 9.93,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2468,7 +2740,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOM5",
+"kind": "initial",
 "issuer_edinet": "E42192",
+"event": "2026-11-30",
+"amends": "S100ZLLM",
+"v": 3,
 "check": null
 },
 {
@@ -2490,6 +2766,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOU1",
 "kind": "change",
 "issuer_edinet": "E30598",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2511,6 +2789,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOU4",
 "kind": "change",
 "issuer_edinet": "E01891",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2532,6 +2812,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO9H",
 "kind": "change",
 "issuer_edinet": "E27260",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -2551,7 +2833,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOUE",
+"kind": "change",
 "issuer_edinet": "E05168",
+"event": "2026-12-10",
+"amends": "S100ZNU3",
+"v": 3,
 "check": null
 },
 {
@@ -2573,6 +2859,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNVO",
 "kind": "change",
 "issuer_edinet": "E36464",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -2596,6 +2884,8 @@
 "issuer_edinet": "E38985",
 "own": 2.32,
 "joined": 14.7,
+"event": "2025-12-03",
+"v": 3,
 "check": null
 },
 {
@@ -2617,6 +2907,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNK2",
 "kind": "change",
 "issuer_edinet": "E05191",
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -2638,6 +2930,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNWW",
 "kind": "change",
 "issuer_edinet": "E02848",
+"event": "2026-10-30",
+"v": 3,
 "check": null
 },
 {
@@ -2657,8 +2951,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO7B",
+"kind": "change",
 "issuer_edinet": "E04914",
 "own": 2.54,
+"event": "2026-11-27",
+"amends": "S100ZN2H",
+"v": 3,
 "check": null
 },
 {
@@ -2680,6 +2978,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNJE",
 "kind": "change",
 "issuer_edinet": "E40979",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -2702,6 +3002,8 @@
 "kind": "change",
 "issuer_edinet": "E35611",
 "own": 9.95,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -2725,6 +3027,8 @@
 "issuer_edinet": "E42312",
 "own": 6.97,
 "joined": 0.23,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -2744,8 +3048,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNUE",
+"kind": "change",
 "issuer_edinet": "E05096",
 "own": 11.59,
+"event": "2026-12-09",
+"amends": "S100ZNBH",
+"v": 3,
 "check": null
 },
 {
@@ -2767,6 +3075,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOB3",
 "kind": "change",
 "issuer_edinet": "E31089",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -2788,6 +3098,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO8U",
 "kind": "change",
 "issuer_edinet": "E03317",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -2810,6 +3122,8 @@
 "kind": "change",
 "issuer_edinet": "E02627",
 "own": 43.36,
+"event": "2026-12-04",
+"v": 3,
 "check": null
 },
 {
@@ -2832,6 +3146,8 @@
 "kind": "change",
 "issuer_edinet": "E32156",
 "own": 0.05,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -2854,6 +3170,8 @@
 "kind": "change",
 "issuer_edinet": "E24682",
 "own": 30.3,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -2876,6 +3194,8 @@
 "kind": "change",
 "issuer_edinet": "E27047",
 "own": 51.0,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -2897,6 +3217,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNVU",
 "kind": "initial",
 "issuer_edinet": "E05716",
+"event": "2026-08-12",
+"v": 3,
 "check": null
 },
 {
@@ -2918,6 +3240,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO9E",
 "kind": "change",
 "issuer_edinet": "E05716",
+"event": "2026-08-27",
+"v": 3,
 "check": null
 },
 {
@@ -2940,6 +3264,8 @@
 "kind": "change",
 "issuer_edinet": "E00064",
 "own": 7.11,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -2962,6 +3288,8 @@
 "kind": "change",
 "issuer_edinet": "E03160",
 "own": 36.34,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -2984,6 +3312,8 @@
 "kind": "change",
 "issuer_edinet": "E00218",
 "own": 5.41,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3003,7 +3333,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOEH",
+"kind": "change",
 "issuer_edinet": "E03317",
+"event": "2026-12-09",
+"amends": "S100ZO8U",
+"v": 3,
 "check": null
 },
 {
@@ -3026,6 +3360,8 @@
 "kind": "change",
 "issuer_edinet": "E02040",
 "own": 0.28,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3048,6 +3384,8 @@
 "kind": "change",
 "issuer_edinet": "E00113",
 "own": 7.02,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3067,9 +3405,13 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZODW",
+"kind": "initial",
 "issuer_edinet": "E38985",
 "own": 2.72,
 "joined": 14.7,
+"event": "2025-12-03",
+"amends": "S100ZNXE",
+"v": 3,
 "check": null
 },
 {
@@ -3091,6 +3433,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNLA",
 "kind": "change",
 "issuer_edinet": "E00484",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3113,6 +3457,8 @@
 "kind": "change",
 "issuer_edinet": "E33574",
 "own": 9.01,
+"event": "2026-12-15",
+"v": 3,
 "check": null
 },
 {
@@ -3135,6 +3481,8 @@
 "kind": "change",
 "issuer_edinet": "E05219",
 "own": 6.88,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3157,6 +3505,8 @@
 "kind": "change",
 "issuer_edinet": "E01251",
 "own": 4.88,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3179,6 +3529,8 @@
 "kind": "change",
 "issuer_edinet": "E01850",
 "own": 4.61,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3198,8 +3550,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMY1",
+"kind": "change",
 "issuer_edinet": "E33011",
 "own": 12.93,
+"event": "2026-11-20",
+"amends": "S100ZJCX",
+"v": 3,
 "check": null
 },
 {
@@ -3222,6 +3578,8 @@
 "kind": "change",
 "issuer_edinet": "E02512",
 "own": 7.27,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3244,6 +3602,8 @@
 "kind": "change",
 "issuer_edinet": "E05047",
 "own": 8.57,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3265,6 +3625,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO8X",
 "kind": "change",
 "issuer_edinet": "E05665",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3287,6 +3649,8 @@
 "kind": "change",
 "issuer_edinet": "E04599",
 "own": 51.14,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -3308,6 +3672,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZN1D",
 "kind": "initial",
 "issuer_edinet": "E00903",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3329,6 +3695,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNIM",
 "kind": "change",
 "issuer_edinet": "E05483",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3350,6 +3718,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZN4B",
 "kind": "change",
 "issuer_edinet": "E04775",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3371,6 +3741,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZN23",
 "kind": "initial",
 "issuer_edinet": "E42312",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3392,6 +3764,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOFU",
 "kind": "change",
 "issuer_edinet": "E32397",
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -3413,6 +3787,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZLWA",
 "kind": "initial",
 "issuer_edinet": "E42312",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3435,6 +3811,8 @@
 "kind": "change",
 "issuer_edinet": "E04856",
 "own": 5.55,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3456,6 +3834,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO6B",
 "kind": "change",
 "issuer_edinet": "E01859",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3477,6 +3857,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZLWB",
 "kind": "initial",
 "issuer_edinet": "E42312",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3499,6 +3881,8 @@
 "kind": "change",
 "issuer_edinet": "E30697",
 "own": 8.16,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3520,6 +3904,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOGB",
 "kind": "change",
 "issuer_edinet": "E30479",
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -3541,6 +3927,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNOG",
 "kind": "change",
 "issuer_edinet": "E00762",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3562,6 +3950,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNQ8",
 "kind": "change",
 "issuer_edinet": "E00593",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3585,6 +3975,8 @@
 "issuer_edinet": "E42312",
 "own": 1.01,
 "joined": 4.03,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3606,6 +3998,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMBD",
 "kind": "change",
 "issuer_edinet": "E36897",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3627,6 +4021,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO0E",
 "kind": "change",
 "issuer_edinet": "E00446",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3650,6 +4046,8 @@
 "issuer_edinet": "E02560",
 "own": 6.76,
 "joined": 0.34,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3671,6 +4069,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNU3",
 "kind": "change",
 "issuer_edinet": "E05168",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -3692,6 +4092,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNJO",
 "kind": "change",
 "issuer_edinet": "E36122",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -3713,6 +4115,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO1D",
 "kind": "change",
 "issuer_edinet": "E01300",
+"event": "2026-11-27",
+"v": 3,
 "check": null
 },
 {
@@ -3732,7 +4136,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOC4",
+"kind": "change",
 "issuer_edinet": "E01300",
+"event": "2026-12-09",
+"amends": "S100ZMZ9",
+"v": 3,
 "check": null
 },
 {
@@ -3754,6 +4162,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO1U",
 "kind": "change",
 "issuer_edinet": "E01300",
+"event": "2026-12-16",
+"v": 3,
 "check": null
 },
 {
@@ -3775,6 +4185,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO9D",
 "kind": "initial",
 "issuer_edinet": "E38256",
+"event": "2026-12-16",
+"v": 3,
 "check": null
 },
 {
@@ -3794,7 +4206,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNWQ",
+"kind": "initial",
 "issuer_edinet": "E42192",
+"event": "2026-11-10",
+"amends": "S100Z951",
+"v": 3,
 "check": null
 },
 {
@@ -3818,6 +4234,8 @@
 "issuer_edinet": "E02372",
 "own": 3.62,
 "joined": 1.45,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -3837,7 +4255,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOFW",
+"kind": "change",
 "issuer_edinet": "E33515",
+"event": "2026-03-04",
+"amends": "S100XP26",
+"v": 3,
 "check": null
 },
 {
@@ -3859,6 +4281,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOGM",
 "kind": "change",
 "issuer_edinet": "E33515",
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -3880,6 +4304,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZOIM",
 "kind": "change",
 "issuer_edinet": "E26444",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -3902,6 +4328,8 @@
 "kind": "change",
 "issuer_edinet": "E30857",
 "own": 57.96,
+"event": "2026-12-11",
+"v": 3,
 "check": null
 },
 {
@@ -3923,6 +4351,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNAW",
 "kind": "change",
 "issuer_edinet": "E38695",
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -3945,6 +4375,8 @@
 "kind": "change",
 "issuer_edinet": "E01254",
 "own": 5.8,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -3967,6 +4399,8 @@
 "kind": "change",
 "issuer_edinet": "E41010",
 "own": 43.71,
+"event": "2026-12-04",
+"v": 3,
 "check": null
 },
 {
@@ -3986,7 +4420,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNUW",
+"kind": "change",
 "issuer_edinet": "E35941",
+"event": "2026-11-19",
+"amends": "S100ZJDR",
+"v": 3,
 "check": null
 },
 {
@@ -4009,6 +4447,8 @@
 "kind": "change",
 "issuer_edinet": "E02040",
 "own": 0.26,
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4028,8 +4468,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMK0",
+"kind": "change",
 "issuer_edinet": "E03228",
 "own": 0.08,
+"event": "2026-11-26",
+"amends": "S100ZL26",
+"v": 3,
 "check": null
 },
 {
@@ -4049,8 +4493,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMKL",
+"kind": "change",
 "issuer_edinet": "E03228",
 "own": 1.9,
+"event": "2026-11-27",
+"amends": "S100ZLBO",
+"v": 3,
 "check": null
 },
 {
@@ -4072,6 +4520,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNXU",
 "kind": "change",
 "issuer_edinet": "E05348",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -4093,6 +4543,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNZF",
 "kind": "change",
 "issuer_edinet": "E35632",
+"event": "2025-01-21",
+"v": 3,
 "check": null
 },
 {
@@ -4114,6 +4566,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNZO",
 "kind": "change",
 "issuer_edinet": "E35632",
+"event": "2025-01-30",
+"v": 3,
 "check": null
 },
 {
@@ -4136,6 +4590,8 @@
 "kind": "change",
 "issuer_edinet": "E35632",
 "own": 19.01,
+"event": "2026-12-02",
+"v": 3,
 "check": null
 },
 {
@@ -4157,6 +4613,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNQ3",
 "kind": "change",
 "issuer_edinet": "E01891",
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4176,9 +4634,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMVG",
+"kind": "change",
 "issuer_edinet": "E02352",
 "own": 7.51,
 "joined": 17.65,
+"event": "2024-11-21",
+"v": 3,
 "check": null
 },
 {
@@ -4198,9 +4659,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMQ3",
+"kind": "change",
 "issuer_edinet": "E02352",
 "own": 6.74,
 "joined": 17.65,
+"event": "2026-11-18",
+"v": 3,
 "check": null
 },
 {
@@ -4223,6 +4687,8 @@
 "kind": "change",
 "issuer_edinet": "E02352",
 "own": 7.47,
+"event": "2024-11-21",
+"v": 3,
 "check": null
 },
 {
@@ -4244,6 +4710,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO0M",
 "kind": "initial",
 "issuer_edinet": "E01891",
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4266,6 +4734,8 @@
 "kind": "change",
 "issuer_edinet": "E02352",
 "own": 6.74,
+"event": "2026-11-18",
+"v": 3,
 "check": null
 },
 {
@@ -4288,6 +4758,8 @@
 "kind": "change",
 "issuer_edinet": "E05301",
 "own": 14.07,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -4309,6 +4781,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO0Q",
 "kind": "change",
 "issuer_edinet": "E38963",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -4331,6 +4805,8 @@
 "kind": "change",
 "issuer_edinet": "E05233",
 "own": 7.04,
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -4350,7 +4826,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO1H",
+"kind": "change",
 "issuer_edinet": "E31131",
+"event": "2026-10-08",
+"amends": "S100Z8QW",
+"v": 3,
 "check": null
 },
 {
@@ -4370,7 +4850,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO1R",
+"kind": "change",
 "issuer_edinet": "E31131",
+"event": "2026-10-13",
+"amends": "S100Z90T",
+"v": 3,
 "check": null
 },
 {
@@ -4390,7 +4874,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO1V",
+"kind": "change",
 "issuer_edinet": "E31131",
+"event": "2026-10-09",
+"amends": "S100Z8YN",
+"v": 3,
 "check": null
 },
 {
@@ -4410,7 +4898,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO1X",
+"kind": "initial",
 "issuer_edinet": "E31131",
+"event": "2026-10-16",
+"amends": "S100Z9PH",
+"v": 3,
 "check": null
 },
 {
@@ -4432,6 +4924,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNNE",
 "kind": "change",
 "issuer_edinet": "E39785",
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4451,7 +4945,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNXM",
+"kind": "change",
 "issuer_edinet": "E34537",
+"event": "2026-12-02",
+"amends": "S100ZLTQ",
+"v": 3,
 "check": null
 },
 {
@@ -4474,6 +4972,8 @@
 "kind": "change",
 "issuer_edinet": "E04869",
 "own": 5.95,
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4497,6 +4997,8 @@
 "issuer_edinet": "E30118",
 "own": 11.88,
 "joined": 0.14,
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4519,6 +5021,8 @@
 "kind": "change",
 "issuer_edinet": "E34065",
 "own": 25.18,
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4540,6 +5044,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNXX",
 "kind": "change",
 "issuer_edinet": "E34537",
+"event": "2026-12-04",
+"v": 3,
 "check": null
 },
 {
@@ -4562,6 +5068,8 @@
 "kind": "change",
 "issuer_edinet": "E02410",
 "own": 3.0,
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4583,6 +5091,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZO37",
 "kind": "change",
 "issuer_edinet": "E38728",
+"event": "2026-05-01",
+"v": 3,
 "check": null
 },
 {
@@ -4605,6 +5115,8 @@
 "kind": "change",
 "issuer_edinet": "E03485",
 "own": 21.63,
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -4627,6 +5139,8 @@
 "kind": "change",
 "issuer_edinet": "E36100",
 "own": 3.07,
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4648,6 +5162,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNVN",
 "kind": "change",
 "issuer_edinet": "E38963",
+"event": "2026-12-14",
+"v": 3,
 "check": null
 },
 {
@@ -4667,7 +5183,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNYO",
+"kind": "change",
 "issuer_edinet": "E38491",
+"event": "2026-12-08",
+"amends": "S100ZNB0",
+"v": 3,
 "check": null
 },
 {
@@ -4687,7 +5207,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNZS",
+"kind": "change",
 "issuer_edinet": "E38491",
+"event": "2026-11-20",
+"amends": "S100ZKFP",
+"v": 3,
 "check": null
 },
 {
@@ -4709,6 +5233,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMNK",
 "kind": "change",
 "issuer_edinet": "E05665",
+"event": "2013-03-26",
+"v": 3,
 "check": null
 },
 {
@@ -4730,6 +5256,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNLH",
 "kind": "change",
 "issuer_edinet": "E01676",
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4752,6 +5280,8 @@
 "kind": "change",
 "issuer_edinet": "E33392",
 "own": 5.99,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -4773,6 +5303,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNHJ",
 "kind": "change",
 "issuer_edinet": "E03313",
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -4795,6 +5327,8 @@
 "kind": "change",
 "issuer_edinet": "E01327",
 "own": 2.14,
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -4814,8 +5348,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNLS",
+"kind": "change",
 "issuer_edinet": "E02838",
 "own": 3.21,
+"event": "2026-11-04",
+"amends": "S100Z2W9",
+"v": 3,
 "check": null
 },
 {
@@ -4835,8 +5373,12 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNEI",
+"kind": "change",
 "issuer_edinet": "E05674",
 "own": 32.07,
+"event": "2026-12-07",
+"amends": "S100ZMDV",
+"v": 3,
 "check": null
 },
 {
@@ -4856,7 +5398,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZKZO",
+"kind": "change",
 "issuer_edinet": "E31367",
+"event": "2025-10-31",
+"amends": "S100ZGWF",
+"v": 3,
 "check": null
 },
 {
@@ -4876,8 +5422,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNMP",
+"kind": "change",
 "issuer_edinet": "E02838",
 "own": 3.21,
+"event": "2026-11-20",
+"amends": "S100ZBZC",
+"v": 3,
 "check": null
 },
 {
@@ -4900,6 +5450,8 @@
 "kind": "change",
 "issuer_edinet": "E24682",
 "own": 32.27,
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -4922,6 +5474,8 @@
 "kind": "change",
 "issuer_edinet": "E03313",
 "own": 32.38,
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -4941,8 +5495,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNPC",
+"kind": "change",
 "issuer_edinet": "E33595",
 "own": 22.47,
+"event": "2026-06-04",
+"amends": "S100Y9C1",
+"v": 3,
 "check": null
 },
 {
@@ -4964,6 +5522,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNNR",
 "kind": "change",
 "issuer_edinet": "E37603",
+"event": "2026-02-24",
+"v": 3,
 "check": null
 },
 {
@@ -4983,8 +5543,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNQ0",
+"kind": "change",
 "issuer_edinet": "E33595",
 "own": 19.28,
+"event": "2026-06-24",
+"amends": "S100YI9S",
+"v": 3,
 "check": null
 },
 {
@@ -5004,8 +5568,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNQ6",
+"kind": "change",
 "issuer_edinet": "E33595",
 "own": 19.28,
+"event": "2026-06-25",
+"amends": "S100YM0E",
+"v": 3,
 "check": null
 },
 {
@@ -5028,6 +5596,8 @@
 "kind": "change",
 "issuer_edinet": "E03404",
 "own": 22.87,
+"event": "2026-12-04",
+"v": 3,
 "check": null
 },
 {
@@ -5051,6 +5621,8 @@
 "issuer_edinet": "E36883",
 "own": 16.44,
 "joined": 7.35,
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5070,8 +5642,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNK8",
+"kind": "change",
 "issuer_edinet": "E34747",
 "own": 18.9,
+"event": "2026-12-02",
+"amends": "S100ZN93",
+"v": 3,
 "check": null
 },
 {
@@ -5091,8 +5667,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNQA",
+"kind": "change",
 "issuer_edinet": "E33595",
 "own": 19.28,
+"event": "2026-06-26",
+"amends": "S100YKS2",
+"v": 3,
 "check": null
 },
 {
@@ -5112,8 +5692,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNQH",
+"kind": "change",
 "issuer_edinet": "E33595",
 "own": 19.28,
+"event": "2026-11-10",
+"amends": "S100ZFSG",
+"v": 3,
 "check": null
 },
 {
@@ -5133,8 +5717,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNQM",
+"kind": "change",
 "issuer_edinet": "E33595",
 "own": 19.28,
+"event": "2026-11-18",
+"amends": "S100ZIP5",
+"v": 3,
 "check": null
 },
 {
@@ -5154,8 +5742,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNQV",
+"kind": "change",
 "issuer_edinet": "E33595",
 "own": 19.66,
+"event": "2026-11-24",
+"amends": "S100ZK7F",
+"v": 3,
 "check": null
 },
 {
@@ -5177,6 +5769,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNQD",
 "kind": "change",
 "issuer_edinet": "E37603",
+"event": "2026-06-11",
+"v": 3,
 "check": null
 },
 {
@@ -5199,6 +5793,8 @@
 "kind": "change",
 "issuer_edinet": "E02480",
 "own": 18.9,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -5220,6 +5816,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNO5",
 "kind": "change",
 "issuer_edinet": "E33603",
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -5241,6 +5839,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNBR",
 "kind": "initial",
 "issuer_edinet": "E35510",
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -5262,6 +5862,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZN7Y",
 "kind": "change",
 "issuer_edinet": "E00285",
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5284,6 +5886,8 @@
 "kind": "change",
 "issuer_edinet": "E00285",
 "own": 11.31,
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5307,6 +5911,8 @@
 "issuer_edinet": "E36100",
 "own": 3.07,
 "joined": 2.75,
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5329,6 +5935,8 @@
 "kind": "change",
 "issuer_edinet": "E05301",
 "own": 14.27,
+"event": "2026-11-26",
+"v": 3,
 "check": null
 },
 {
@@ -5350,6 +5958,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZMEW",
 "kind": "change",
 "issuer_edinet": "E02527",
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5369,7 +5979,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNGQ",
+"kind": "initial",
 "issuer_edinet": "E01546",
+"event": "2026-10-02",
+"amends": "S100Z9VJ",
+"v": 3,
 "check": null
 },
 {
@@ -5391,6 +6005,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNS5",
 "kind": "change",
 "issuer_edinet": "E37603",
+"event": "2026-10-22",
+"v": 3,
 "check": null
 },
 {
@@ -5412,6 +6028,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNDX",
 "kind": "change",
 "issuer_edinet": "E40400",
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5434,6 +6052,8 @@
 "kind": "change",
 "issuer_edinet": "E01595",
 "own": 9.33,
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5455,6 +6075,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNRB",
 "kind": "change",
 "issuer_edinet": "E22024",
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5477,6 +6099,8 @@
 "kind": "change",
 "issuer_edinet": "E39405",
 "own": 34.16,
+"event": "2026-11-30",
+"v": 3,
 "check": null
 },
 {
@@ -5499,6 +6123,8 @@
 "kind": "change",
 "issuer_edinet": "E01505",
 "own": 3.0,
+"event": "2026-12-10",
+"v": 3,
 "check": null
 },
 {
@@ -5521,6 +6147,8 @@
 "kind": "change",
 "issuer_edinet": "E37158",
 "own": 0.53,
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5543,6 +6171,8 @@
 "kind": "change",
 "issuer_edinet": "E39405",
 "own": 34.16,
+"event": "2026-12-07",
+"v": 3,
 "check": null
 },
 {
@@ -5565,6 +6195,8 @@
 "kind": "change",
 "issuer_edinet": "E34509",
 "own": 33.63,
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -5587,6 +6219,8 @@
 "kind": "change",
 "issuer_edinet": "E35140",
 "own": 9.15,
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -5608,6 +6242,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNL0",
 "kind": "change",
 "issuer_edinet": "E36405",
+"event": "2026-12-08",
+"v": 3,
 "check": null
 },
 {
@@ -5629,6 +6265,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNL3",
 "kind": "change",
 "issuer_edinet": "E36405",
+"event": "2026-12-09",
+"v": 3,
 "check": null
 },
 {
@@ -5650,6 +6288,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZNTT",
 "kind": "change",
 "issuer_edinet": "E37603",
+"event": "2026-12-07",
+"v": 3,
 "check": null
 }
 ]
