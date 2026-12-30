@@ -76,6 +76,7 @@ table.data tbody tr:hover{background:var(--paper2)}
 table.data a{text-decoration:none}table.data a:hover{text-decoration:underline}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.src{white-space:nowrap;font-size:13px}td.date{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+td.date .ja{white-space:normal;max-width:170px}
 td.lead-cell a{font-weight:600}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
 .ja{display:block;font-size:12px;color:var(--muted);font-weight:400}
@@ -149,6 +150,7 @@ footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:
  table.data tr{border-bottom:1px solid var(--rule2);padding:10px 0}
  table.data td{border:0;padding:2px 0;text-align:right;overflow:hidden}
  table.data td::before{content:attr(data-label);color:var(--muted);font:600 10.5px/1.8 var(--sans);text-transform:uppercase;letter-spacing:.08em;text-align:left;float:left;margin-right:14px}
+ table.data td.date .ja{max-width:none;clear:both}
  table.data td.lead-cell{text-align:left;font-size:16px;padding-bottom:4px}
  table.data td.lead-cell::before{content:none}
  td.num{white-space:normal}

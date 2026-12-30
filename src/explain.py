@@ -10,6 +10,8 @@ from __future__ import annotations
 import datetime as dt, html, json
 from collections import defaultdict
 
+import timeline
+
 # 節目。基準は議決権だが、報告書の割合は株券等（潜在株を含む）なので「目安」として説明する
 LADDER = [
     (5.0, "5%", "Disclosure",
@@ -114,10 +116,10 @@ def ladder_svg(markers, big: bool = False, caption: str = "", shorts: dict | Non
 # ---- 続きのある話 ----
 def _series(items):
     by = defaultdict(list)
-    for i in sorted(items, key=lambda i: i["submitted"]):
-        if i.get("ratio") is None or i.get("is_amendment") or i.get("note"):
+    for i in sorted(items, key=timeline.seq):
+        if i.get("ratio") is None or i.get("is_amendment") or i.get("note") or i.get("_late"):
             continue
-        by[(i["filer"], i["code"])].append(i)
+        by[(i["filer"], i["code"])].append(timeline.current(i))
     return by
 
 

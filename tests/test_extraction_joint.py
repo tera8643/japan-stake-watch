@@ -180,13 +180,16 @@ def test_preview_never_sends(tmp_path, monkeypatch):
     assert not os.path.exists("data/sent") and not os.listdir("data/filings") and max(asked) == "2026-12-23"
 
 
-def test_backfill_rechecks_only_suspicious(tmp_path, monkeypatch):
+def test_backfill_refetches_reports_extracted_by_older_rules(tmp_path, monkeypatch):
+    """古い版の規則で取った報告だけを取り直す。収録後に取り下げられた報告には印を付け、載せるのをやめる。"""
     import backfill
     monkeypatch.chdir(tmp_path)
     os.makedirs("data/filings")
-    ok = {"doc_id": "A", "submitted": "2026-12-10 10:00", "ratio": 6.0, "ratio_prev": 5.0}
+    ok = {"doc_id": "A", "submitted": "2026-12-10 10:00", "ratio": 6.0, "ratio_prev": 5.0, "v": sw.EXTRACT_V}
     bad = {"doc_id": "B", "submitted": "2026-12-10 10:00", "ratio": 94.3, "ratio_prev": 40.67}
-    json.dump([ok, bad], open("data/filings/2026-12-backfill.json", "w"))
+    gone = {**ok, "doc_id": "W", "issuer": "Co", "code": "1111"}
+    json.dump([ok, bad, gone], open("data/filings/2026-12-backfill.json", "w"))
+    monkeypatch.setattr(sw, "withdrawn", lambda d, k: {"W"} if d == "2026-12-10" else set())
     json.dump({"next": "2026-12-10", "days": 0, "filings": 0, "no_csv_days": 0}, open(backfill.STATE, "w"))
     metas = [meta("変更報告書", docID="A"), meta("大量保有報告書", docID="B"), meta("大量保有報告書", docID="C")]
     monkeypatch.setattr(sw, "list_filings", lambda d, k: metas if d == "2026-12-10" else [])
@@ -197,6 +200,7 @@ def test_backfill_rechecks_only_suspicious(tmp_path, monkeypatch):
     saved = {i["doc_id"]: i for i in json.load(open("data/filings/2026-12-backfill.json"))}
     assert got == ["B", "C"] and st["done"] and st["rechecked"] == 1 and st["filings"] == 1
     assert saved["A"] == ok and saved["B"]["ratio_prev"] is None and saved["B"]["kind"] == "initial"
+    assert sw.check_item(gone) is None and sw.check_item(saved["W"]) == "withdrawn on EDINET" and st["withdrawn"] == 1
 
 
 def _hl(code, filer, ratio, prev=None, flag=False):
@@ -235,6 +239,7 @@ def test_backfill_rechecks_everything_already_mailed(tmp_path, monkeypatch):
     json.dump({"next": "2026-12-11", "days": 0, "filings": 0, "no_csv_days": 0}, open(backfill.STATE, "w"))
     meta = {"docID": "S1", "docDescription": "変更報告書", "submitDateTime": "2026-12-11 09:00"}
     monkeypatch.setattr(sw, "list_filings", lambda d, k: [meta] if d == "2026-12-11" else [])
+    monkeypatch.setattr(sw, "withdrawn", lambda d, k: set())
     monkeypatch.setattr(sw, "fetch_csv_rows", lambda d, k: [row(RATIO, "0.07"), row(PREV, "0.05")])
     monkeypatch.setattr(backfill.time, "sleep", lambda s: None)
     assert backfill.run("k", dt.date(2026, 12, 12), 1, 2)["rechecked"] == 1

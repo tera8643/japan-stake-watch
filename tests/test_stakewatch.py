@@ -262,6 +262,7 @@ def test_week_month_chart_and_backfill(tmp_path, monkeypatch):
     # backfill: 1日ずつ古い方へ進み、月ごとのファイルに保存し、状態を残す
     monkeypatch.chdir(tmp_path)
     import stakewatch as sw
+    monkeypatch.setattr(sw, "withdrawn", lambda day, key: set())
     monkeypatch.setattr(sw, "list_filings", lambda day, key: [{"docID": "D" + day, "docTypeCode": "350", "submitDateTime": day + " 09:00", "filerName": "F"}] if day == "2025-05-30" else [])
     monkeypatch.setattr(sw, "fetch_csv_rows", lambda doc, key: [
         {"要素ID": "jplvh_cor:NameOfIssuer", "値": "サンプル株式会社"}, {"要素ID": "jplvh_cor:SecurityCodeOfIssuer", "値": "12340"},

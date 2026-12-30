@@ -9,6 +9,7 @@ from collections import defaultdict
 
 import edge
 import layout
+import timeline
 import tob as tob_mod
 
 TOP = 15  # 表に載せる件数（全件はCSVにある）
@@ -27,7 +28,7 @@ def facts(items, y: str, until: str = "12-31") -> dict:
     """y年の1月1日から until（MM-DD）までの、投資家グループ×会社ごとの動き。訂正報告は数えない。"""
     end = f"{y}-{until}"
     groups = defaultdict(list)
-    for i in sorted(items, key=lambda i: i["submitted"]):
+    for i in map(timeline.current, sorted(items, key=timeline.seq)):  # 後から訂正された報告は、直した割合で数える
         if i.get("is_amendment") or i.get("ratio") is None or i["submitted"][:10] > end:
             continue
         k = edge.family_of(i)
@@ -73,7 +74,7 @@ def offers(tob_items, y: str) -> dict:
 def shared(items, end: str) -> list[tuple[str, list]]:
     """end 時点で、2つ以上のグループが5%以上を報告している会社。"""
     last = {}
-    for i in sorted(items, key=lambda i: i["submitted"]):
+    for i in map(timeline.current, sorted(items, key=timeline.seq)):
         if not i.get("is_amendment") and i.get("ratio") is not None and i["submitted"][:10] <= end:
             k = edge.family_of(i)
             if k:
