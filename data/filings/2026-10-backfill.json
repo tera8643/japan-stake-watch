@@ -26985,6 +26985,11 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5NO",
+"kind": "change",
+"issuer_edinet": "E01139",
+"event": "2026-02-02",
+"amends": "S100XIO6",
+"v": 3,
 "check": null
 },
 {
@@ -27004,6 +27009,11 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5OL",
+"kind": "change",
+"issuer_edinet": "E01139",
+"event": "2026-04-17",
+"amends": "S100XZR4",
+"v": 3,
 "check": null
 },
 {
@@ -27023,6 +27033,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z649",
+"kind": "change",
+"issuer_edinet": "E36002",
+"own": 56.88,
+"event": "2026-07-10",
+"amends": "S100YR0F",
+"v": 3,
 "check": null
 },
 {
@@ -27042,6 +27058,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z64C",
+"kind": "change",
+"issuer_edinet": "E36002",
+"own": 56.88,
+"event": "2026-08-13",
+"amends": "S100YX8B",
+"v": 3,
 "check": null
 },
 {
@@ -27061,6 +27083,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5LR",
+"kind": "change",
+"issuer_edinet": "E01229",
+"event": "2026-10-02",
+"v": 3,
 "check": null
 },
 {
@@ -27080,6 +27106,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z1U6",
+"kind": "change",
+"issuer_edinet": "E34748",
+"event": "2026-09-02",
+"v": 3,
 "check": null
 },
 {
@@ -27099,6 +27129,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CK",
+"kind": "initial",
+"issuer_edinet": "E03006",
+"own": 1.16,
+"joined": 3.85,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27107,7 +27143,7 @@
 "filer": "Mitsubishi UFJ Financial Group Inc.",
 "filer_ja": "株式会社三菱UFJフィナンシャル・グループ",
 "filer_edinet": "E03606",
-"issuer": "積水ハウス・リート投資法人",
+"issuer": "Sekisui House Reit, Inc.",
 "issuer_ja": "積水ハウス・リート投資法人",
 "purpose_ja": "純投資",
 "code": "3309",
@@ -27118,6 +27154,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CM",
+"kind": "change",
+"issuer_edinet": "E31038",
+"own": 1.26,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27137,6 +27178,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z636",
+"kind": "change",
+"issuer_edinet": "E41514",
+"event": "2026-09-24",
+"amends": "S100Z3VO",
+"v": 3,
 "check": null
 },
 {
@@ -27156,6 +27202,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CP",
+"kind": "initial",
+"issuer_edinet": "E01231",
+"own": 0.3,
+"joined": 4.73,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27175,6 +27227,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z64F",
+"kind": "initial",
+"issuer_edinet": "E42171",
+"event": "2026-09-25",
+"amends": "S100Z537",
+"v": 3,
 "check": null
 },
 {
@@ -27194,6 +27251,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z615",
+"kind": "change",
+"issuer_edinet": "E41514",
+"event": "2026-09-24",
+"amends": "S100Z3W1",
+"v": 3,
 "check": null
 },
 {
@@ -27213,6 +27275,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CR",
+"kind": "change",
+"issuer_edinet": "E01234",
+"own": 2.94,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27232,6 +27299,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CV",
+"kind": "change",
+"issuer_edinet": "E01495",
+"own": 2.34,
+"joined": 0.66,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27251,6 +27324,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CX",
+"kind": "change",
+"issuer_edinet": "E01541",
+"own": 3.65,
+"joined": 0.25,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27270,6 +27349,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5VZ",
+"kind": "change",
+"issuer_edinet": "E03621",
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -27278,7 +27361,7 @@
 "filer": "Mitsubishi UFJ Financial Group Inc.",
 "filer_ja": "株式会社三菱UFJフィナンシャル・グループ",
 "filer_edinet": "E03606",
-"issuer": "ジャパン・ホテル・リート投資法人",
+"issuer": "Japan Hotel REIT Investment Corporation",
 "issuer_ja": "ジャパン・ホテル・リート投資法人",
 "purpose_ja": "政策投資・純投資",
 "code": "8985",
@@ -27289,6 +27372,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CZ",
+"kind": "change",
+"issuer_edinet": "E14273",
+"own": 1.09,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27308,6 +27396,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XK",
+"kind": "change",
+"issuer_edinet": "E27624",
+"own": 3.98,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27327,6 +27420,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XL",
+"kind": "change",
+"issuer_edinet": "E01330",
+"own": 1.58,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27335,7 +27433,7 @@
 "filer": "Mitsubishi UFJ Financial Group Inc.",
 "filer_ja": "株式会社三菱UFJフィナンシャル・グループ",
 "filer_edinet": "E03606",
-"issuer": "大和証券リビング投資法人",
+"issuer": "Daiwa Securities Living Investment Corporation",
 "issuer_ja": "大和証券リビング投資法人",
 "purpose_ja": "政策投資・純投資",
 "code": "8986",
@@ -27346,6 +27444,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5D0",
+"kind": "change",
+"issuer_edinet": "E14380",
+"own": 1.64,
+"joined": 0.3,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27354,7 +27458,7 @@
 "filer": "JPMorgan Asset Management (Japan) Limited",
 "filer_ja": "JPモルガン・アセット・マネジメント株式会社",
 "filer_edinet": "E06264",
-"issuer": "AREホールディングス株式会社",
+"issuer": "ARE Holdings, Inc.",
 "issuer_ja": "AREホールディングス株式会社",
 "purpose_ja": "顧客または投資信託等の資産運用（純投資）",
 "code": "5857",
@@ -27365,6 +27469,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z62T",
+"kind": "change",
+"issuer_edinet": "E21187",
+"own": 4.81,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27384,6 +27493,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z62S",
+"kind": "change",
+"issuer_edinet": "E01259",
+"own": 4.44,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27403,6 +27517,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z62U",
+"kind": "change",
+"issuer_edinet": "E01474",
+"own": 6.96,
+"joined": 0.43,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27413,15 +27533,21 @@
 "filer_edinet": "E20021",
 "issuer": "Kumagaigumi Co.,Ltd.",
 "issuer_ja": "株式会社熊谷組",
-"purpose_ja": "顧客または投資信託等の資産運用（純投資）",
+"purpose_ja": "金融商品取引業務にかかる保有",
 "code": "1861",
 "ratio": 5.21,
 "ratio_prev": null,
 "change": null,
-"purpose": "Pure investment for clients (asset manager)",
+"purpose": "Securities business (trading inventory / stock lending)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z62Z",
+"kind": "initial",
+"issuer_edinet": "E00056",
+"own": 4.44,
+"joined": 0.77,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27432,15 +27558,21 @@
 "filer_edinet": "E20021",
 "issuer": "Japan Exchange Group, Inc.",
 "issuer_ja": "株式会社日本取引所グループ",
-"purpose_ja": "顧客または投資信託等の資産運用（純投資）",
+"purpose_ja": "金融商品取引業務にかかる保有",
 "code": "8697",
 "ratio": 5.18,
 "ratio_prev": null,
 "change": null,
-"purpose": "Pure investment for clients (asset manager)",
+"purpose": "Securities business (trading inventory / stock lending)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z630",
+"kind": "initial",
+"issuer_edinet": "E03814",
+"own": 2.01,
+"joined": 3.17,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27451,15 +27583,20 @@
 "filer_edinet": "E09862",
 "issuer": "KAJIMA CORPORATION",
 "issuer_ja": "鹿島建設株式会社",
-"purpose_ja": "顧客または投資信託等の資産運用（純投資）",
+"purpose_ja": "金融商品取引業務にかかる保有",
 "code": "1812",
 "ratio": 5.95,
 "ratio_prev": 5.33,
 "change": 0.62,
-"purpose": "Pure investment for clients (asset manager)",
+"purpose": "Securities business (trading inventory / stock lending)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z632",
+"kind": "change",
+"issuer_edinet": "E00058",
+"own": 0.06,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27479,6 +27616,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z66E",
+"kind": "change",
+"issuer_edinet": "E05062",
+"own": 2.95,
+"joined": 0.21,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27487,17 +27630,23 @@
 "filer": "Mizuho Securities Co., Ltd.",
 "filer_ja": "みずほ証券株式会社",
 "filer_edinet": "E03759",
-"issuer": "日本板硝子(株)",
+"issuer": "Nippon Sheet Glass Company,Limited",
 "issuer_ja": "日本板硝子(株)",
 "purpose_ja": "ディーリング(短期売買)目的で保有するもの。レンディングその他取引に基づく一時的保有。",
 "code": "5202",
 "ratio": 3.32,
 "ratio_prev": 5.04,
 "change": -1.72,
-"purpose": "Other (see original filing)",
+"purpose": "Securities business (trading inventory / stock lending)",
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5C7",
+"kind": "change",
+"issuer_edinet": "E01121",
+"own": 1.02,
+"event": "2025-06-30",
+"amends": "S100WB7Y",
+"v": 3,
 "check": null
 },
 {
@@ -27506,7 +27655,7 @@
 "filer": "Takuji Hanaya",
 "filer_ja": "花矢 卓司",
 "filer_edinet": "E33245",
-"issuer": "ディーエムソリューションズ株式会社",
+"issuer": "DM Solutions Co.,Ltd",
 "issuer_ja": "ディーエムソリューションズ株式会社",
 "purpose_ja": "発行会社の代表取締役であり、安定株主として保有しております。",
 "code": "6549",
@@ -27517,6 +27666,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z27E",
+"kind": "change",
+"issuer_edinet": "E33247",
+"event": "2026-09-14",
+"v": 3,
 "check": null
 },
 {
@@ -27525,17 +27678,24 @@
 "filer": "Mizuho Securities Co., Ltd.",
 "filer_ja": "みずほ証券株式会社",
 "filer_edinet": "E03759",
-"issuer": "日本板硝子(株)",
+"issuer": "Nippon Sheet Glass Company,Limited",
 "issuer_ja": "日本板硝子(株)",
 "purpose_ja": "ディーリング(短期売買)目的で保有するもの。レンディングその他取引に基づく一時的保有。",
 "code": "5202",
 "ratio": 5.3,
 "ratio_prev": null,
 "change": null,
-"purpose": "Other (see original filing)",
+"purpose": "Securities business (trading inventory / stock lending)",
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CL",
+"kind": "initial",
+"issuer_edinet": "E01121",
+"own": 3.15,
+"joined": 2.15,
+"event": "2025-09-15",
+"amends": "S100WPXJ",
+"v": 3,
 "check": null
 },
 {
@@ -27555,6 +27715,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z699",
+"kind": "change",
+"issuer_edinet": "E02030",
+"own": 0.0,
+"joined": 0.14,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27570,10 +27736,16 @@
 "ratio": 4.39,
 "ratio_prev": 5.99,
 "change": -1.6,
-"purpose": "Other (see original filing)",
+"purpose": "Securities business (trading inventory / stock lending)",
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CW",
+"kind": "change",
+"issuer_edinet": "E01926",
+"own": 2.46,
+"event": "2025-10-31",
+"amends": "S100WZP6",
+"v": 3,
 "check": null
 },
 {
@@ -27593,6 +27765,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5AV",
+"kind": "change",
+"issuer_edinet": "E01624",
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -27612,6 +27788,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z697",
+"kind": "change",
+"issuer_edinet": "E02999",
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -27631,6 +27811,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5YL",
+"kind": "change",
+"issuer_edinet": "E01120",
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -27650,6 +27834,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5TT",
+"kind": "change",
+"issuer_edinet": "E36896",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27665,10 +27853,16 @@
 "ratio": 11.39,
 "ratio_prev": 11.27,
 "change": 0.12,
-"purpose": "Other (see original filing)",
+"purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z69S",
+"kind": "change",
+"issuer_edinet": "E00375",
+"own": 8.64,
+"event": "2026-03-17",
+"amends": "S100Z3QF",
+"v": 3,
 "check": null
 },
 {
@@ -27688,6 +27882,11 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z68O",
+"kind": "change",
+"issuer_edinet": "E02836",
+"event": "2026-07-14",
+"amends": "S100YQM9",
+"v": 3,
 "check": null
 },
 {
@@ -27707,6 +27906,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6AL",
+"kind": "change",
+"issuer_edinet": "E36896",
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -27726,6 +27929,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z65T",
+"kind": "change",
+"issuer_edinet": "E26596",
+"own": 21.73,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27745,6 +27953,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z557",
+"kind": "change",
+"issuer_edinet": "E03336",
+"own": 4.02,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27764,6 +27977,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5X6",
+"kind": "change",
+"issuer_edinet": "E02402",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27783,6 +28000,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z64H",
+"kind": "change",
+"issuer_edinet": "E36825",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27802,6 +28023,10 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5LJ",
+"kind": "change",
+"issuer_edinet": "E01247",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27810,7 +28035,7 @@
 "filer": "Endeavour United Co., Ltd.",
 "filer_ja": "エンデバー・ユナイテッド株式会社",
 "filer_edinet": "E35813",
-"issuer": "株式会社UNICONホールディングス",
+"issuer": "UNICON Holdings Co., Ltd.",
 "issuer_ja": "株式会社UNICONホールディングス",
 "purpose_ja": "経営に参画し、当該企業の企業価値向上を通じた投資リターンを得る目的",
 "code": "407A",
@@ -27821,6 +28046,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5LB",
+"kind": "change",
+"issuer_edinet": "E40865",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27840,6 +28069,11 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5EG",
+"kind": "change",
+"issuer_edinet": "E01435",
+"own": 19.75,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -27859,6 +28093,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XQ",
+"kind": "initial",
+"issuer_edinet": "E01264",
+"own": 1.83,
+"joined": 3.2,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27878,6 +28118,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XN",
+"kind": "initial",
+"issuer_edinet": "E00322",
+"own": 2.15,
+"joined": 3.48,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27897,6 +28143,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XP",
+"kind": "change",
+"issuer_edinet": "E01060",
+"own": 3.53,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27916,6 +28167,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XT",
+"kind": "initial",
+"issuer_edinet": "E42126",
+"own": 1.34,
+"joined": 5.41,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27935,6 +28192,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XS",
+"kind": "change",
+"issuer_edinet": "E01551",
+"own": 1.59,
+"joined": 0.38,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27954,6 +28217,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XW",
+"kind": "change",
+"issuer_edinet": "E04092",
+"own": 1.43,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27973,6 +28241,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XO",
+"kind": "change",
+"issuer_edinet": "E00048",
+"own": 1.67,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -27992,6 +28265,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XU",
+"kind": "initial",
+"issuer_edinet": "E02015",
+"own": 1.48,
+"joined": 3.54,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -28011,6 +28290,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XX",
+"kind": "change",
+"issuer_edinet": "E04502",
+"own": 1.63,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -28030,6 +28314,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XR",
+"kind": "change",
+"issuer_edinet": "E01573",
+"own": 1.62,
+"joined": 0.12,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -28038,7 +28328,7 @@
 "filer": "BlackRock Japan Co., Ltd.",
 "filer_ja": "ブラックロック・ジャパン株式会社",
 "filer_edinet": "E09096",
-"issuer": "日本プライムリアルティ投資法人",
+"issuer": "Japan Prime Realty Investment Corporation",
 "issuer_ja": "日本プライムリアルティ投資法人",
 "purpose_ja": "純投資（投資一任契約に基づく顧客の資産運用および投資信託約款に基づく資産運用目的）",
 "code": "8955",
@@ -28049,6 +28339,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XV",
+"kind": "change",
+"issuer_edinet": "E13448",
+"own": 2.35,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -28068,6 +28363,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z62R",
+"kind": "change",
+"issuer_edinet": "E38687",
+"own": 24.18,
+"event": "2026-07-01",
+"v": 3,
 "check": null
 },
 {
@@ -28087,6 +28387,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6C1",
+"kind": "change",
+"issuer_edinet": "E03495",
+"own": 3.88,
+"event": "2026-08-27",
+"v": 3,
 "check": null
 },
 {
@@ -28106,6 +28411,11 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z63D",
+"kind": "change",
+"issuer_edinet": "E00095",
+"own": 0.0,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28125,6 +28435,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6AZ",
+"kind": "initial",
+"issuer_edinet": "E42171",
+"event": "2026-09-25",
+"amends": "S100Z2OG",
+"v": 3,
 "check": null
 },
 {
@@ -28144,6 +28459,10 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5KT",
+"kind": "change",
+"issuer_edinet": "E05609",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28163,6 +28482,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5YD",
+"kind": "change",
+"issuer_edinet": "E03485",
+"own": 22.63,
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -28182,6 +28506,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6BK",
+"kind": "change",
+"issuer_edinet": "E01118",
+"event": "2026-10-02",
+"v": 3,
 "check": null
 },
 {
@@ -28201,6 +28529,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z66A",
+"kind": "change",
+"issuer_edinet": "E26579",
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -28220,6 +28552,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4YH",
+"kind": "change",
+"issuer_edinet": "E00543",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28239,6 +28575,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5SP",
+"kind": "initial",
+"issuer_edinet": "E42083",
+"event": "2026-08-24",
+"amends": "S100YYN5",
+"v": 3,
 "check": null
 },
 {
@@ -28258,6 +28599,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6CU",
+"kind": "change",
+"issuer_edinet": "E39732",
+"own": 36.94,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28277,6 +28623,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5N9",
+"kind": "change",
+"issuer_edinet": "E03336",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28285,7 +28635,7 @@
 "filer": "Ichigo Asset Management International, Pte. Ltd.",
 "filer_ja": "いちごアセットマネジメント・インタ-ナショナル・ピ-ティ-イ-・リミテッド",
 "filer_edinet": "E11469",
-"issuer": "株式会社ジャパンディスプレイ",
+"issuer": "Japan Display Inc.",
 "issuer_ja": "株式会社ジャパンディスプレイ",
 "purpose_ja": "安定株主として長期保有。提出者は日本株の長期投資に特化した独立系機関投資家であり、投資先企業の中長期的な価値創造を尊重し、投資を通じて支えることにより、日本社会に貢献することを投資理念としている。",
 "code": "6740",
@@ -28296,6 +28646,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z64J",
+"kind": "change",
+"issuer_edinet": "E30481",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28315,6 +28669,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5HY",
+"kind": "change",
+"issuer_edinet": "E36896",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28330,10 +28688,16 @@
 "ratio": 21.23,
 "ratio_prev": 9.89,
 "change": 11.34,
-"purpose": "Pure investment",
+"purpose": "Pure investment for clients (asset manager)",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IG",
+"kind": "change",
+"issuer_edinet": "E37987",
+"own": 7.92,
+"joined": 13.32,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28353,6 +28717,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5UW",
+"kind": "change",
+"issuer_edinet": "E02475",
+"own": 2.79,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -28374,6 +28743,8 @@
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z6D3",
 "kind": "change",
 "issuer_edinet": "E34352",
+"event": "2026-10-01",
+"v": 3,
 "check": "change report without a previous stake"
 },
 {
@@ -28393,6 +28764,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5EU",
+"kind": "change",
+"issuer_edinet": "E00751",
+"own": 11.86,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -28412,6 +28788,11 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z57Q",
+"kind": "change",
+"issuer_edinet": "E01139",
+"event": "2026-01-06",
+"amends": "S100XEIT",
+"v": 3,
 "check": null
 },
 {
@@ -28431,6 +28812,11 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z586",
+"kind": "change",
+"issuer_edinet": "E01139",
+"event": "2026-01-30",
+"amends": "S100XIMZ",
+"v": 3,
 "check": null
 },
 {
@@ -28450,6 +28836,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5I4",
+"kind": "change",
+"issuer_edinet": "E32159",
+"own": 22.11,
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -28465,10 +28856,14 @@
 "ratio": 7.55,
 "ratio_prev": 7.55,
 "change": 0.0,
-"purpose": "Other (see original filing)",
+"purpose": "Foundation endowment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5UJ",
+"kind": "change",
+"issuer_edinet": "E01984",
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -28488,6 +28883,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z3YL",
+"kind": "change",
+"issuer_edinet": "E00639",
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -28507,6 +28906,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z2Y6",
+"kind": "change",
+"issuer_edinet": "E00639",
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -28526,6 +28929,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5OF",
+"kind": "change",
+"issuer_edinet": "E00080",
+"own": 1.18,
+"joined": 0.11,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -28545,6 +28954,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5OG",
+"kind": "change",
+"issuer_edinet": "E01330",
+"own": 1.58,
+"joined": 6.97,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -28564,6 +28979,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5L6",
+"kind": "change",
+"issuer_edinet": "E24682",
+"own": 55.34,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -28583,6 +29003,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z3S4",
+"kind": "change",
+"issuer_edinet": "E35294",
+"own": 51.03,
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -28602,6 +29027,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5U3",
+"kind": "change",
+"issuer_edinet": "E04988",
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -28621,6 +29050,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5WV",
+"kind": "initial",
+"issuer_edinet": "E34748",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -28629,7 +29062,7 @@
 "filer": "Akira Shinozaki",
 "filer_ja": "篠﨑 明",
 "filer_edinet": "E33843",
-"issuer": "ビープラッツ株式会社",
+"issuer": "BPLATS,Inc.",
 "issuer_ja": "ビープラッツ株式会社",
 "purpose_ja": "純投資",
 "code": "4381",
@@ -28640,6 +29073,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5QN",
+"kind": "change",
+"issuer_edinet": "E33825",
+"event": "2019-09-30",
+"amends": "S100Z35J",
+"v": 3,
 "check": null
 },
 {
@@ -28659,6 +29097,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z2RM",
+"kind": "initial",
+"issuer_edinet": "E38688",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28667,7 +29109,7 @@
 "filer": "Growth Partners Co., Ltd.",
 "filer_ja": "グロースパートナーズ株式会社",
 "filer_edinet": "E39685",
-"issuer": "ビープラッツ株式会社",
+"issuer": "BPLATS,Inc.",
 "issuer_ja": "ビープラッツ株式会社",
 "purpose_ja": "発行者との業務資本提携を目的とした保有",
 "code": "4381",
@@ -28678,6 +29120,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IS",
+"kind": "change",
+"issuer_edinet": "E33825",
+"own": 15.98,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -28697,6 +29144,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5TS",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-06-05",
+"amends": "S100Z5IX",
+"v": 3,
 "check": null
 },
 {
@@ -28716,6 +29168,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5TJ",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-05-29",
+"v": 3,
 "check": null
 },
 {
@@ -28735,6 +29191,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4IV",
+"kind": "change",
+"issuer_edinet": "E36714",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28754,6 +29214,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5TQ",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-06-03",
+"amends": "S100Z5IV",
+"v": 3,
 "check": null
 },
 {
@@ -28773,6 +29238,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IL",
+"kind": "change",
+"issuer_edinet": "E36714",
+"own": 11.19,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28792,6 +29262,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z50L",
+"kind": "change",
+"issuer_edinet": "E01624",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28800,7 +29274,7 @@
 "filer": "Akira Shinozaki",
 "filer_ja": "篠﨑 明",
 "filer_edinet": "E33843",
-"issuer": "ビープラッツ株式会社",
+"issuer": "BPLATS,Inc.",
 "issuer_ja": "ビープラッツ株式会社",
 "purpose_ja": "純投資",
 "code": "4381",
@@ -28811,6 +29285,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5YG",
+"kind": "change",
+"issuer_edinet": "E33825",
+"event": "2022-03-31",
+"v": 3,
 "check": null
 },
 {
@@ -28830,6 +29308,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5TU",
+"kind": "initial",
+"issuer_edinet": "E05692",
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -28849,6 +29331,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5Z0",
+"kind": "change",
+"issuer_edinet": "E05452",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -28868,6 +29354,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z56J",
+"kind": "change",
+"issuer_edinet": "E33807",
+"own": 52.87,
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -28887,6 +29378,10 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5ZE",
+"issuer_edinet": "E36398",
+"event": "2026-10-01",
+"amends": "S100Z5NV",
+"v": 3,
 "check": null
 },
 {
@@ -28906,6 +29401,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5UC",
+"kind": "change",
+"issuer_edinet": "E36859",
+"own": 6.43,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -28925,6 +29425,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5M3",
+"kind": "change",
+"issuer_edinet": "E41149",
+"own": 2.83,
+"event": "2026-09-18",
+"amends": "S100Z3AA",
+"v": 3,
 "check": null
 },
 {
@@ -28933,7 +29439,7 @@
 "filer": "Onto Innovation Inc.",
 "filer_ja": "Onto Innovation Inc.",
 "filer_edinet": "E41718",
-"issuer": "リガク・ホールディングス株式会社",
+"issuer": "Rigaku Holdings Corporation",
 "issuer_ja": "リガク・ホールディングス株式会社",
 "purpose_ja": "令和8年9月29日付で、提出者2は、提出者1との間で加入契約（以下「本加入契約」といいます。）を締結し、これに基づき、発行者の同意を得て、提出者1及び発行者の間で締結された令和8年4月21日付資本業務提携契約（以下「本資本業務提携契約」とい",
 "code": "268A",
@@ -28944,6 +29450,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5ZP",
+"kind": "change",
+"issuer_edinet": "E39892",
+"own": 0.0,
+"joined": 26.98,
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -28963,6 +29475,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5XI",
+"kind": "change",
+"issuer_edinet": "E37198",
+"own": 9.61,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -28982,6 +29499,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z60D",
+"kind": "initial",
+"issuer_edinet": "E02522",
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -29001,6 +29522,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5YE",
+"kind": "change",
+"issuer_edinet": "E02522",
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -29020,6 +29545,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5YQ",
+"kind": "change",
+"issuer_edinet": "E37198",
+"own": 18.64,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29039,6 +29569,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z61K",
+"kind": "change",
+"issuer_edinet": "E02040",
+"own": 7.24,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -29058,6 +29593,10 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4E4",
+"kind": "change",
+"issuer_edinet": "E02735",
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29077,6 +29616,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5KR",
+"kind": "initial",
+"issuer_edinet": "E03316",
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -29096,6 +29639,12 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z51Z",
+"kind": "initial",
+"issuer_edinet": "E02588",
+"own": 4.88,
+"joined": 0.15,
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -29115,6 +29664,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z1M1",
+"kind": "change",
+"issuer_edinet": "E03495",
+"own": 3.88,
+"event": "2026-08-26",
+"amends": "S100Z0AD",
+"v": 3,
 "check": null
 },
 {
@@ -29134,6 +29689,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5NY",
+"kind": "change",
+"issuer_edinet": "E26596",
+"own": 23.19,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29142,7 +29702,7 @@
 "filer": "Takuji Hanaya",
 "filer_ja": "花矢 卓司",
 "filer_edinet": "E33245",
-"issuer": "ディーエムソリューションズ株式会社",
+"issuer": "DM Solutions Co.,Ltd",
 "issuer_ja": "ディーエムソリューションズ株式会社",
 "purpose_ja": "発行会社の代表取締役であり、安定株主として保有しております。",
 "code": "6549",
@@ -29153,6 +29713,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4YG",
+"kind": "change",
+"issuer_edinet": "E33247",
+"event": "2025-03-13",
+"v": 3,
 "check": null
 },
 {
@@ -29168,10 +29732,15 @@
 "ratio": 11.39,
 "ratio_prev": 11.27,
 "change": 0.12,
-"purpose": "Other (see original filing)",
+"purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z3QF",
+"kind": "change",
+"issuer_edinet": "E00375",
+"own": 8.64,
+"event": "2026-03-17",
+"v": 3,
 "check": null
 },
 {
@@ -29191,6 +29760,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5LG",
+"kind": "initial",
+"issuer_edinet": "E42171",
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29210,6 +29783,10 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YM3F",
+"kind": "initial",
+"issuer_edinet": "E05498",
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -29218,7 +29795,7 @@
 "filer": "株式会社シティインデックスイレブンス",
 "filer_ja": "株式会社シティインデックスイレブンス",
 "filer_edinet": "E35393",
-"issuer": "サンケイリアルエステート投資法人",
+"issuer": "SANKEI REAL ESTATE Inc.",
 "issuer_ja": "サンケイリアルエステート投資法人",
 "purpose_ja": "保有目的及び重要提案行為について：投資主価値向上に資する、資本政策及びガバナンス等に関する助言及び提案。提案の内容については、以下を含む。①　投資口の非公開化（最も投資主価値を最大化できる買い手の探索）提出者は、発行者の投資主価値の向上を目",
 "code": "2972",
@@ -29229,6 +29806,11 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IQ",
+"kind": "change",
+"issuer_edinet": "E34684",
+"own": 0.43,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29248,6 +29830,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5U4",
+"kind": "change",
+"issuer_edinet": "E40964",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -29267,6 +29853,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z626",
+"kind": "change",
+"issuer_edinet": "E05958",
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29286,6 +29876,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z1LZ",
+"kind": "change",
+"issuer_edinet": "E03495",
+"own": 3.88,
+"event": "2026-08-28",
+"amends": "S100Z0AN",
+"v": 3,
 "check": null
 },
 {
@@ -29305,6 +29901,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5Z7",
+"kind": "initial",
+"issuer_edinet": "E42171",
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29324,6 +29924,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z52E",
+"kind": "change",
+"issuer_edinet": "E05310",
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29343,6 +29947,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5ZX",
+"kind": "change",
+"issuer_edinet": "E38460",
+"own": 21.43,
+"event": "2026-09-15",
+"amends": "S100Z24Y",
+"v": 3,
 "check": null
 },
 {
@@ -29351,7 +29961,7 @@
 "filer": "Hikari Tsushin K.K.",
 "filer_ja": "光通信株式会社",
 "filer_edinet": "E35239",
-"issuer": "オリコン株式会社",
+"issuer": "Oricon Inc.",
 "issuer_ja": "オリコン株式会社",
 "purpose_ja": "純投資",
 "code": "4800",
@@ -29362,6 +29972,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5QH",
+"kind": "change",
+"issuer_edinet": "E05143",
+"own": 1.06,
+"joined": 15.43,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29381,6 +29997,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z61B",
+"kind": "initial",
+"issuer_edinet": "E03498",
+"event": "2026-09-14",
+"v": 3,
 "check": null
 },
 {
@@ -29389,7 +30009,7 @@
 "filer": "SBI Ventures Two Co., Ltd.",
 "filer_ja": "SBI Ventures Two株式会社",
 "filer_edinet": "E32959",
-"issuer": "株式会社アクセルスペースホールディングス",
+"issuer": "Axelspace Holdings Corporation",
 "issuer_ja": "株式会社アクセルスペースホールディングス",
 "purpose_ja": "純投資",
 "code": "402A",
@@ -29400,6 +30020,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z62N",
+"kind": "initial",
+"issuer_edinet": "E40500",
+"own": 0.25,
+"joined": 4.79,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29419,6 +30045,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z61H",
+"kind": "change",
+"issuer_edinet": "E01379",
+"event": "2026-09-30",
+"v": 3,
 "check": null
 },
 {
@@ -29438,6 +30068,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5ZL",
+"kind": "initial",
+"issuer_edinet": "E41786",
+"own": 31.97,
+"joined": 41.27,
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -29457,6 +30093,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4GY",
+"kind": "change",
+"issuer_edinet": "E01439",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29476,6 +30116,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z58B",
+"kind": "change",
+"issuer_edinet": "E03395",
+"own": 11.61,
+"event": "2022-12-06",
+"v": 3,
 "check": null
 },
 {
@@ -29495,6 +30140,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z58J",
+"kind": "change",
+"issuer_edinet": "E01204",
+"own": 19.97,
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -29514,6 +30164,10 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5DA",
+"kind": "change",
+"issuer_edinet": "E01478",
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -29533,6 +30187,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5B6",
+"kind": "change",
+"issuer_edinet": "E26086",
+"own": 3.89,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -29552,6 +30211,11 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4YW",
+"kind": "change",
+"issuer_edinet": "E05156",
+"own": 8.33,
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29571,6 +30235,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5AN",
+"kind": "change",
+"issuer_edinet": "E27624",
+"own": 3.98,
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29590,6 +30259,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5D9",
+"kind": "change",
+"issuer_edinet": "E26596",
+"own": 23.88,
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29598,7 +30272,7 @@
 "filer": "NAKAGAWA RYUTARO",
 "filer_ja": "中川 龍太郎",
 "filer_edinet": "E42055",
-"issuer": "株式会社海帆",
+"issuer": "kaihan co.,Ltd.",
 "issuer_ja": "株式会社海帆",
 "purpose_ja": "純投資",
 "code": "3133",
@@ -29609,6 +30283,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IN",
+"kind": "change",
+"issuer_edinet": "E31367",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -29617,7 +30295,7 @@
 "filer": "KUDO TSUTOMU",
 "filer_ja": "工藤 勉",
 "filer_edinet": "E37390",
-"issuer": "株式会社エフ・コード",
+"issuer": "f-code Inc.",
 "issuer_ja": "株式会社エフ・コード",
 "purpose_ja": "安定株主として保有",
 "code": "9211",
@@ -29628,6 +30306,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5L4",
+"kind": "change",
+"issuer_edinet": "E37176",
+"event": "2026-08-24",
+"v": 3,
 "check": null
 },
 {
@@ -29647,6 +30329,11 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5LU",
+"kind": "change",
+"issuer_edinet": "E05233",
+"own": 53.26,
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -29655,7 +30342,7 @@
 "filer": "MIRI Capital Management LLC",
 "filer_ja": "MIRI Capital Management LLC",
 "filer_edinet": "E36529",
-"issuer": "シュッピン株式会社",
+"issuer": "Syuppin Co., Ltd.",
 "issuer_ja": "シュッピン株式会社",
 "purpose_ja": "提出者は、発行者に対し、企業価値及び株主価値の向上を目的として、提案を行う方針です。かかる提出者の提案は、発行者の成長機会を最大限に活かし、事業の長期的な成功に向けた基盤を構築することに重点を置いています。提出者の提案は、資本政策の変更、資",
 "code": "3179",
@@ -29666,6 +30353,10 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4VM",
+"kind": "change",
+"issuer_edinet": "E27051",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29674,7 +30365,7 @@
 "filer": "Ryu Jyunsei",
 "filer_ja": "龍 潤生",
 "filer_edinet": "E26234",
-"issuer": "Abalance",
+"issuer": "Abalance Corporation",
 "issuer_ja": "Abalance株式会社",
 "purpose_ja": "株式の長期安定保有を目的として保有していたが、資産管理の効率化を目的として資産管理会社へ移管した。",
 "code": "3856",
@@ -29685,6 +30376,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5M6",
+"kind": "change",
+"issuer_edinet": "E05713",
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -29704,6 +30399,12 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5AM",
+"kind": "initial",
+"issuer_edinet": "E35928",
+"own": 3.13,
+"joined": 1.97,
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29723,6 +30424,11 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4Y4",
+"kind": "change",
+"issuer_edinet": "E01139",
+"event": "2025-10-20",
+"amends": "S100WW64",
+"v": 3,
 "check": null
 },
 {
@@ -29742,6 +30448,11 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4RT",
+"kind": "change",
+"issuer_edinet": "E01139",
+"event": "2025-09-24",
+"amends": "S100WR49",
+"v": 3,
 "check": null
 },
 {
@@ -29761,6 +30472,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z2G7",
+"kind": "change",
+"issuer_edinet": "E30857",
+"own": 64.26,
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29780,6 +30496,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z2G6",
+"kind": "change",
+"issuer_edinet": "E40916",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29799,6 +30519,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5NV",
+"kind": "change",
+"issuer_edinet": "E36398",
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -29818,6 +30542,11 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4JJ",
+"kind": "change",
+"issuer_edinet": "E01811",
+"event": "2026-08-13",
+"amends": "S100YYRS",
+"v": 3,
 "check": null
 },
 {
@@ -29837,6 +30566,11 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5ND",
+"kind": "change",
+"issuer_edinet": "E37960",
+"event": "2026-09-18",
+"amends": "S100Z5BG",
+"v": 3,
 "check": null
 },
 {
@@ -29856,6 +30590,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4K7",
+"kind": "change",
+"issuer_edinet": "E02387",
+"own": 6.85,
+"event": "2026-08-17",
+"amends": "S100Z1BV",
+"v": 3,
 "check": null
 },
 {
@@ -29875,6 +30615,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5EP",
+"kind": "initial",
+"issuer_edinet": "E42126",
+"event": "2026-09-29",
+"v": 3,
 "check": null
 },
 {
@@ -29894,6 +30638,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5EV",
+"kind": "change",
+"issuer_edinet": "E42126",
+"event": "2026-10-01",
+"v": 3,
 "check": null
 },
 {
@@ -29902,7 +30650,7 @@
 "filer": "Endeavour United Co., Ltd.",
 "filer_ja": "エンデバー・ユナイテッド株式会社",
 "filer_edinet": "E35813",
-"issuer": "株式会社UNICONホールディングス",
+"issuer": "UNICON Holdings Co., Ltd.",
 "issuer_ja": "株式会社UNICONホールディングス",
 "purpose_ja": "経営に参画し、当該企業の企業価値向上を通じた投資リターンを得る目的",
 "code": "407A",
@@ -29913,6 +30661,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100YZOE",
+"kind": "change",
+"issuer_edinet": "E40865",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29932,6 +30684,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5CS",
+"kind": "change",
+"issuer_edinet": "E03568",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29951,6 +30707,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IY",
+"kind": "change",
+"issuer_edinet": "E36825",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -29970,6 +30730,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5GE",
+"kind": "initial",
+"issuer_edinet": "E27615",
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -29989,6 +30753,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z524",
+"kind": "change",
+"issuer_edinet": "E27655",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -30002,12 +30770,17 @@
 "purpose_ja": "純投資",
 "code": "3803",
 "ratio": 25.59,
-"ratio_prev": 18.1,
-"change": 7.49,
+"ratio_prev": 7.49,
+"change": 18.1,
 "purpose": "Pure investment",
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IO",
+"kind": "change",
+"issuer_edinet": "E05573",
+"own": 2.07,
+"event": "2026-09-23",
+"v": 3,
 "check": null
 },
 {
@@ -30027,6 +30800,11 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z539",
+"kind": "change",
+"issuer_edinet": "E02203",
+"own": 3.86,
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -30046,6 +30824,11 @@
 "activist_flag": true,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4XR",
+"kind": "change",
+"issuer_edinet": "E01482",
+"event": "2026-09-14",
+"amends": "S100Z2MH",
+"v": 3,
 "check": null
 },
 {
@@ -30065,6 +30848,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z56N",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-04-21",
+"v": 3,
 "check": null
 },
 {
@@ -30084,6 +30871,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z56O",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-04-27",
+"v": 3,
 "check": null
 },
 {
@@ -30103,6 +30894,10 @@
 "activist_flag": true,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z4IH",
+"kind": "change",
+"issuer_edinet": "E01482",
+"event": "2026-09-24",
+"v": 3,
 "check": null
 },
 {
@@ -30122,6 +30917,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z56P",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-04-30",
+"v": 3,
 "check": null
 },
 {
@@ -30141,6 +30940,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z56Q",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-05-07",
+"v": 3,
 "check": null
 },
 {
@@ -30160,6 +30963,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z56R",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-05-08",
+"v": 3,
 "check": null
 },
 {
@@ -30179,6 +30986,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z56S",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-05-13",
+"v": 3,
 "check": null
 },
 {
@@ -30198,6 +31009,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IT",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-05-15",
+"v": 3,
 "check": null
 },
 {
@@ -30217,6 +31032,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IU",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-05-26",
+"v": 3,
 "check": null
 },
 {
@@ -30236,6 +31055,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IV",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-06-03",
+"v": 3,
 "check": null
 },
 {
@@ -30255,6 +31078,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5IX",
+"kind": "change",
+"issuer_edinet": "E01587",
+"event": "2026-06-05",
+"v": 3,
 "check": null
 },
 {
@@ -30274,6 +31101,12 @@
 "activist_flag": false,
 "is_amendment": true,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5R1",
+"kind": "change",
+"issuer_edinet": "E03495",
+"own": 3.91,
+"event": "2026-08-27",
+"amends": "S100Z0AL",
+"v": 3,
 "check": null
 },
 {
@@ -30293,6 +31126,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5JF",
+"kind": "change",
+"issuer_edinet": "E05233",
+"own": 1.16,
+"event": "2026-09-28",
+"v": 3,
 "check": null
 },
 {
@@ -30312,6 +31150,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z3VC",
+"kind": "change",
+"issuer_edinet": "E02411",
+"event": "2026-09-15",
+"v": 3,
 "check": null
 },
 {
@@ -30331,6 +31173,11 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5RY",
+"kind": "change",
+"issuer_edinet": "E37978",
+"own": 1.22,
+"event": "2026-09-25",
+"v": 3,
 "check": null
 },
 {
@@ -30350,6 +31197,10 @@
 "activist_flag": false,
 "is_amendment": false,
 "url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Z5RB",
+"kind": "initial",
+"issuer_edinet": "E01141",
+"event": "2026-08-03",
+"v": 3,
 "check": null
 }
 ]
