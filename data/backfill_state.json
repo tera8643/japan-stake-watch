@@ -1,7 +1,8 @@
 {
- "next": "2025-01-05",
- "days": 723,
+ "next": "2026-12-28",
+ "days": 737,
  "filings": 0,
  "no_csv_days": 0,
- "rechecked": 32621
+ "rechecked": 32893,
+ "pass": 2
 }
