@@ -57,6 +57,21 @@ def target_of(a: dict, by_id: dict, originals: list[dict]) -> dict | None:
     return same[-1] if same else None
 
 
+def void(i: dict) -> bool:
+    """取り下げられた報告、または取り下げを届け出ただけの訂正報告書（保有の事実としては使わない）。"""
+    return bool(i.get("withdrawn") or i.get("withdraws"))
+
+
+def mark_withdrawn(by_id: dict) -> None:
+    """取り下げの訂正報告書（withdraws）が指す報告に印を付ける。訂正の訂正なら、元の報告までたどる。"""
+    for a in [i for i in by_id.values() if i.get("withdraws")]:
+        t, seen = a.get("amends"), set()
+        while t in by_id and t not in seen:
+            seen.add(t)
+            by_id[t]["withdrawn"] = True
+            t = by_id[t].get("amends") if by_id[t].get("is_amendment") else None
+
+
 def annotate(items: list[dict], key=group_key) -> None:
     by_id = {i["doc_id"]: i for i in items}
     groups: dict = defaultdict(list)

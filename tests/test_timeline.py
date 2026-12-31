@@ -114,3 +114,87 @@ def test_next_report_may_quote_the_figure_before_or_after_the_correction():
         b = rep("B", "2026-12-20", 13.75, quoted)
         sw.consistency_notes([b], [dict(i) for i in base])
         assert ("note" in b) is noted
+
+
+def _zip(*texts, name="XBRL/PublicDoc/0000000_header_x_ixbrl.htm"):
+    import io, zipfile
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("XBRL/PublicDoc/x.xsd", "報告書を取り下げ")
+        for n, t in enumerate(texts):
+            z.writestr(name.replace("x_", f"{n}_"), f"<html><body><p>{t}</p></body></html>")
+    return b.getvalue()
+
+
+def test_withdrawal_is_read_from_the_text_of_the_correction():
+    """取り下げの文はCSVに入らない。本文のHTMLで見分ける。言い回しは実際の訂正報告書4件の形に合わせてある。"""
+    yes = ["提出者の記載に誤りがあったため、当該<span>報告書</span>を一旦取り\n下げた上で、同日中に再提出する予定です。",
+           "変更報告書No.19につきましては、提出事由に該当しないため取下げいたします。", "当該報告書を取り下げさせていただきます。", "上記の変更報告書No.3を撤回します。"]
+    no = ["変更報告書No.2の保有割合を次のとおり訂正します。", "変更報告書に記載した株主提案を取り下げました。", "大量保有報告書の提出後、公開買付けの撤回がありました。",
+          "報告書を訂正します。発行者への申入れは取り下げました。"]
+    assert [sw.says_withdrawn(_zip("表紙", t)) for t in yes] == [True] * 4
+    assert [sw.says_withdrawn(_zip("表紙", t)) for t in no] == [False] * 4
+
+
+def test_withdrawal_check_failure_is_left_for_the_next_run(monkeypatch):
+    import backfill
+    a = rep("C", "2026-06-17", 10.0, 8.71, True, amends="A")
+    monkeypatch.setattr(sw, "_get", lambda url: _zip())  # HTMLが無い
+    sw.note_withdrawal(a, "k")
+    assert "withdraws" not in a and backfill.needs_withdrawal_check(a)
+    monkeypatch.setattr(sw, "_get", lambda url: _zip("当該報告書を取り下げます。"))
+    sw.note_withdrawal(a, "k")
+    assert a["withdraws"] is True and not backfill.needs_withdrawal_check(a)
+    b = rep("B", "2026-06-17", 10.0, 8.71)
+    sw.note_withdrawal(b, "k")
+    assert "withdraws" not in b and not backfill.needs_withdrawal_check(b)
+    tried = []
+    monkeypatch.setattr(sw, "_get", lambda url: tried.append(url) or b"not a zip")
+    monkeypatch.setattr(sw, "_WD_FAILS", [0])
+    for _ in range(9):
+        sw.note_withdrawal(rep("D", "2026-06-17", 10.0, 8.71, True), "k")
+    assert len(tried) == 3  # 続けて失敗したら、その回は試すのをやめる
+
+
+def test_withdrawn_holder_is_not_listed_next_to_the_right_one(tmp_path):
+    """提出者を書き間違えた報告を取り下げ、正しい提出者で出し直した（2026年6月のフィデリティ）。同じ保有を2社分として載せない。"""
+    import sitegen
+    wrong = rep("A", "2026-01-10", 10.0, 8.71)
+    gone = rep("B", "2026-06-17", 10.0, 8.71, True, amends="A", withdraws=True)
+    right = {**rep("C", "2026-06-17", 10.0, 8.71, event="2026-01-05"), "filer": "Right Holder LLC", "filer_edinet": "E2"}
+    d = tmp_path / "data" / "filings"
+    d.mkdir(parents=True)
+    json.dump([wrong, gone, right], open(d / "2026-06-backfill.json", "w"))
+    sitegen.build(str(d), str(tmp_path / "docs"), codelist="none")
+    page = (tmp_path / "docs" / "company" / "1111.html").read_text()
+    assert "Right Holder LLC" in page and "Holder Ltd" not in page
+
+
+def test_withdrawal_of_a_correction_reaches_the_original():
+    items = {"A": rep("A", "2026-06-01", 9.0, 8.0), "B": rep("B", "2026-06-02", 9.1, 8.0, True, amends="A"),
+             "C": rep("C", "2026-06-03", 9.1, 8.0, True, amends="B", withdraws=True), "D": rep("D", "2026-06-20", 7.0, 8.0)}
+    sw.fill_previous(list(items.values()), [])
+    assert [sw.check_item(items[k]) for k in "ABCD"] == ["withdrawn on EDINET", "withdrawn on EDINET", "withdraws an earlier report", None]
+    # 取り下げが多い週（まとめて出し直した週）を、抽出の不具合と取り違えて配信を止めない
+    week = [{**i, "check": sw.check_item(i)} for i in items.values()]
+    sw.quality_check(4, week)
+
+
+def test_backfill_goes_round_again_only_for_unchecked_corrections(tmp_path, monkeypatch):
+    import backfill, datetime as dt
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("data/filings")
+    v = {"v": sw.EXTRACT_V}
+    json.dump([rep("A", "2026-12-10", 6.0, 5.0, **v), rep("B", "2026-12-11", 6.1, 5.0, True, amends="A", **v)], open("data/filings/2026-12-backfill.json", "w"))
+    json.dump({"next": "2026-12-09", "days": 0, "filings": 0, "no_csv_days": 0}, open(backfill.STATE, "w"))
+    monkeypatch.setattr(sw, "withdrawn", lambda d, k: set())
+    metas = {"2026-12-10": [{"docID": "A"}], "2026-12-11": [{"docID": "B"}]}
+    monkeypatch.setattr(sw, "list_filings", lambda d, k: metas.get(d, []))
+    monkeypatch.setattr(sw, "fetch_csv_rows", lambda d, k: (_ for _ in ()).throw(AssertionError("no need to fetch the CSV again")))
+    monkeypatch.setattr(sw, "_get", lambda url: _zip("当該報告書を取り下げます。"))
+    monkeypatch.setattr(backfill.time, "sleep", lambda s: None)
+    st = backfill.run("k", dt.date(2026, 12, 12), 1, 3)
+    assert st["next"] == "2026-12-11" and st["pass"] == 2 and "done" not in st
+    st = backfill.run("k", dt.date(2026, 12, 12), 1, 3)
+    assert st["done"] and st["amendments_checked"] == 1
+    assert {i["doc_id"]: i.get("withdraws") for i in json.load(open("data/filings/2026-12-backfill.json"))} == {"A": None, "B": True}

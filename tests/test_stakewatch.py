@@ -246,10 +246,10 @@ def test_names_resolution(tmp_path):
 
 
 def test_week_month_chart_and_backfill(tmp_path, monkeypatch):
-    import json, sitegen, backfill
+    import json, sitegen, backfill, stakewatch
     assert sitegen.week_of("2026-12-13") == "2026-12-19" and sitegen.week_of("2026-12-19") == "2026-12-19"
-    a = _it(doc_id="W1", submitted="2025-06-02 10:00", ratio=6.0, ratio_prev=None, change=None)
-    b = _it(doc_id="W2", submitted="2026-12-15 10:00", ratio=8.0, ratio_prev=6.0, change=2.0, activist_flag=True)
+    a = _it(doc_id="W1", submitted="2025-06-02 10:00", ratio=6.0, ratio_prev=None, change=None, v=stakewatch.EXTRACT_V)
+    b = _it(doc_id="W2", submitted="2026-12-15 10:00", ratio=8.0, ratio_prev=6.0, change=2.0, activist_flag=True, v=stakewatch.EXTRACT_V)
     d = tmp_path / "data" / "filings"; d.mkdir(parents=True)
     (d / "2025-06-backfill.json").write_text(json.dumps([a]))
     (d / "2026-12-19-weekly.json").write_text(json.dumps([b]))

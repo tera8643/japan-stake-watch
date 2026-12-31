@@ -94,6 +94,44 @@ def parse_csv_zip(blob: bytes) -> list[dict]:
     return rows
 
 
+# 「当該報告書を一旦取り下げた上で…」「変更報告書No.19につきましては…取下げいたします」。株主提案などの取り下げは含めない
+_WITHDRAW = re.compile(r"報告書(?:(?:(?!提案|議案|申立|請求|買付|契約)[^。]){0,120}?取り?下げ|(?:No\.?\d+)?を撤回)", re.I)
+
+
+def says_withdrawn(blob: bytes) -> bool:
+    """訂正報告書の本文（ZIPの中のHTML）に、前の報告書を取り下げると書かれているか。"""
+    seen = False
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        for name in z.namelist():
+            if not re.search(r"\.x?html?$", name, re.I):
+                continue
+            seen = True
+            text = html.unescape(re.sub(r"<[^>]+>", "", z.read(name).decode("utf-8", "replace")))
+            if _WITHDRAW.search(re.sub(r"\s+", "", text)):
+                return True
+    if not seen:
+        raise ValueError("no HTML in the document")
+    return False
+
+
+_WD_FAILS = [0]  # 続けて失敗した回数。本文を取れない日に、1件ごとの再試行で週報を遅らせない
+
+
+def note_withdrawal(it: dict, key: str) -> None:
+    """訂正報告書が、前の報告書の「取り下げ」かどうかを記録する（withdraws）。CSVには取り下げの文が入らず、
+    取り下げた報告書の割合がそのまま入っているので、本文を見ないと「今の保有」に見えてしまう。
+    2026年6月にフィデリティが、提出者を書き間違えた報告書を約370件まとめて取り下げ、別の会社の名前で出し直した。"""
+    if not it.get("is_amendment") or _WD_FAILS[0] >= 3:
+        return
+    try:
+        q = urllib.parse.urlencode({"type": 1, "Subscription-Key": key})
+        it["withdraws"] = says_withdrawn(_get(f"{API}/documents/{it['doc_id']}?{q}"))
+        _WD_FAILS[0] = 0
+    except Exception as e:  # noqa: BLE001  分からないときは記録しない（次の取り直しでもう一度見る）
+        _WD_FAILS[0] += 1
+        print(f"withdrawal check skipped {it.get('doc_id')}: {type(e).__name__}", file=sys.stderr)
+
+
 # --- 抽出 ---
 # 要素IDがある行はIDの完全一致だけで判定する。項目名の部分一致だと「証券コード、DEI」（＝提出者自身の証券コード）を
 # 発行者の証券コードと取り違える（2026-12-19号で上場企業が提出した報告の約12%が提出者の社名で表示された不具合）。
@@ -501,9 +539,10 @@ def fill_previous(items: list[dict], history: list[dict]) -> None:
     """変更報告書なのに「直前の割合」が空の報告は、こちらで記録している前回の報告の割合で補う（無ければ check_item が保留にする）。
     訂正報告書は、訂正の元になった報告から種類と前回の割合を引き継ぐ（変更報告書の訂正を「新規5%超」と誤らないため）。"""
     pool = {i["doc_id"]: i for i in history + items}
+    timeline.mark_withdrawn(pool)
     last: dict = {}
     orig: dict = defaultdict(list)
-    for i in sorted(pool.values(), key=lambda i: i.get("submitted", "")):
+    for i in sorted((i for i in pool.values() if not timeline.void(i)), key=lambda i: i.get("submitted", "")):
         k = timeline.group_key(i)
         if i.get("is_amendment"):
             known = bool(i.get("amends") or i.get("event"))
@@ -526,7 +565,7 @@ def consistency_notes(items: list[dict], history: list[dict] | None = None, tol:
     """怪しい値の検出（保留まではしない注意喚起）。同じ提出者×会社について、今回の報告に書かれた「前回の割合」が、
     こちらで記録している前回の報告（訂正されていれば訂正後）の割合と食い違う場合に note を付ける。"""
     last: dict = {}
-    pool = {i["doc_id"]: i for i in (history or []) + items}
+    pool = {i["doc_id"]: i for i in (history or []) + items if not timeline.void(i)}
     timeline.annotate(list(pool.values()))
     for i in sorted(pool.values(), key=timeline.seq):
         if i.get("is_amendment"):
@@ -648,6 +687,8 @@ def check_item(i: dict) -> str | None:
     r, p = i.get("ratio"), i.get("ratio_prev")
     if i.get("withdrawn"):
         return "withdrawn on EDINET"
+    if i.get("withdraws"):
+        return "withdraws an earlier report"
     if r is None:
         return "no ratio"
     if not (0 <= r <= 100) or (p is not None and not (0 <= p <= 100)):
@@ -787,13 +828,13 @@ def quality_check(n_listed: int, items: list[dict], min_parse_rate: float = 0.7,
         raise QualityError(f"提出件数が普段より極端に少ない: {n_listed}件（過去26週の中央値 {baseline:.0f}件）", transient=True)
     if n_listed == 0:
         raise QualityError("対象期間の提出が0件（API障害の可能性）", transient=True)
-    ok = [i for i in items if not i.get("check")]
+    ok = [i for i in items if not i.get("check") or timeline.void(i)]  # 取り下げは抽出の失敗ではない
     if len(ok) / n_listed < min_parse_rate:
         # 取得失敗（items に入らなかった分）が多いなら一時的な障害、そうでなければ抽出の不具合
         raise QualityError(f"検証を通った報告が少ない: {len(ok)}/{n_listed}", transient=len(items) < 0.9 * n_listed)
     if any(i.get("check") == "ratio out of range" for i in items):
         raise QualityError("0〜100%の範囲外の保有割合がある（抽出の不具合）")
-    held = sum(1 for i in items if i.get("check"))
+    held = sum(1 for i in items if i.get("check") and not timeline.void(i))
     if items and held / len(items) > max_held:
         raise QualityError(f"保留にした報告が多すぎる: {held}/{len(items)}")
 
@@ -812,6 +853,7 @@ def collect(end: dt.date, days: int, key: str, history: list[dict] | None = None
                     debug.append({"docID": meta["docID"], "docDescription": meta.get("docDescription"),
                                   "rows": [[r.get("要素ID"), r.get("項目名"), (r.get("値") or "")[:40]] for r in rows]})
                 it = summarize(meta, extract(rows))
+                note_withdrawal(it, key)
                 it["check"] = check_item(it)
                 items.append(it)
                 if it["check"] and len(anomalies) < 40:  # 原因調査用（値は短く切る）

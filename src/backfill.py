@@ -30,6 +30,14 @@ def needs_recheck(cur: dict) -> bool:
     return cur.get("v", 0) < sw.EXTRACT_V
 
 
+def needs_withdrawal_check(cur: dict) -> bool:
+    """訂正報告書なのに、前の報告書の取り下げかどうかをまだ見ていない（2026-12-31 に追加した確認）。"""
+    return bool(cur.get("is_amendment")) and "withdraws" not in cur
+
+
+MAX_PASS = 3  # 最後まで行ってもまだ確認が残っていれば、いちばん新しい日から見直す（取れない報告があっても終わるように上限を置く）
+
+
 def run(key: str, today: dt.date, budget_min: float, target_days: int) -> dict:
     os.makedirs("data/filings", exist_ok=True)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
@@ -71,9 +79,16 @@ def run(key: str, today: dt.date, budget_min: float, target_days: int) -> dict:
         for meta in metas:
             old = where.get(meta["docID"], [])
             if old and not any(needs_recheck(store[p][n]) for p, n in old):
+                if any(needs_withdrawal_check(store[p][n]) for p, n in old):
+                    for p, n in old:
+                        sw.note_withdrawal(store[p][n], key)
+                        changed.add(p)
+                    state["amendments_checked"] = state.get("amendments_checked", 0) + 1
+                    time.sleep(0.25)
                 continue
             try:
                 it = sw.summarize(meta, sw.extract(sw.fetch_csv_rows(meta["docID"], key)))
+                sw.note_withdrawal(it, key)
                 it["check"] = sw.check_item(it)
             except Exception as e:  # noqa: BLE001
                 print(f"skip {meta.get('docID')}: {e}", file=sys.stderr)
@@ -98,12 +113,17 @@ def run(key: str, today: dt.date, budget_min: float, target_days: int) -> dict:
         day -= dt.timedelta(days=1)
         state["next"] = day.isoformat()
         if state["no_csv_days"] >= 15:
-            state["done"] = True
+            day = floor - dt.timedelta(days=1)
             break
         time.sleep(0.25)
     flush()
     if day < floor:
-        state["done"] = True
+        left = [i for its in store.values() for i in its if needs_recheck(i) or needs_withdrawal_check(i)]
+        if left and known and state.get("pass", 1) < MAX_PASS:
+            state.update({"pass": state.get("pass", 1) + 1, "next": max(i["submitted"][:10] for i in left), "no_csv_days": 0})
+            print(f"{len(left)} reports still to check; starting again from {state['next']}")
+        else:
+            state["done"] = True
     json.dump(state, open(STATE, "w"), indent=1)
     return state
 
