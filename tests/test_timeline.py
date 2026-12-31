@@ -208,3 +208,26 @@ def test_purposes_that_were_left_as_other():
     assert sw.purpose_en("経営支配権の取得(未公開時より保有)") == "Management participation"
     assert sw.purpose_en("安定保有を目的としております。") == "Long-term stable shareholding"
     assert sw.purpose_en("提出者は、従前は、経営関与を保有目的としておりました。") == "Other (see original filing)"
+
+
+def test_correction_shows_the_date_it_states():
+    """3回目の照合（2026-12-31）: 訂正報告書の「いつの時点か」が、訂正を出した日や、訂正前の日付になっていた。"""
+    # 元の報告を記録していない訂正（収録期間より前の報告の訂正）
+    old = rep("A", "2026-03-31", 54.5, 57.07, True, amends="GONE", event="2023-12-05")
+    # 報告義務発生日を書き直した訂正。元の報告の行は、提出されたときの日付のまま
+    first, fixed = rep("B", "2025-01-31", 14.66, 15.81, event="2025-01-30"), rep("C", "2025-02-06", 15.81, 15.81, True, amends="B", event="2024-11-28")
+    timeline.annotate([old])
+    assert timeline.as_of(old) == "2023-12-05"
+    timeline.annotate([first, fixed])
+    assert (timeline.as_of(first), timeline.as_of(fixed)) == ("2025-01-30", "2024-11-28")
+    assert timeline.note(fixed) == "corrects the report filed 2025-01-31 (stake as of 2024-11-28)"
+
+
+def test_year_typo_fixed_by_a_correction_keeps_the_report_in_order():
+    """報告義務発生日の年を書き間違え、訂正で直した報告は、遅れて出た昔の報告として扱わない。"""
+    before = rep("A", "2026-02-01", 8.0, 7.0, event="2026-01-28")
+    typo = rep("B", "2026-05-11", 0.0, 5.47, event="2025-04-18")
+    fix = rep("C", "2026-06-17", 3.85, 5.47, True, amends="B", event="2026-04-15")
+    timeline.annotate([before, typo, fix])
+    assert timeline.seq(typo) > timeline.seq(before) and not timeline.note(typo)
+    assert max([before, typo, fix], key=timeline.seq) is fix and timeline.as_of(fix) == "2026-04-15"

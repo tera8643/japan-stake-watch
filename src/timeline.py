@@ -8,6 +8,8 @@
   1. 訂正報告書は、訂正する元の報告（EDINETの「訂正対象書類の書類管理番号」）と同じ時点に置き、元の報告の割合を直した値として使う。
   2. 報告義務発生日から提出まで LATE_DAYS 日を超える報告は、提出日ではなく報告義務発生日の時点に置く。
   3. それ以外は、これまでどおり提出順。
+  4. 訂正報告書が報告義務発生日を書き直していれば、元の報告もその日付で並べる。割合の「時点」には訂正後の日付を出す
+     （2026-12-31 の照合で見つけた誤り: 2023年12月時点の割合に、訂正を出した2026年3月の日付が付いていた）。
 annotate() が各報告に印（_seq, _of, _fix, _late）を付ける。印は保存しない。
 """
 from __future__ import annotations
@@ -82,19 +84,25 @@ def annotate(items: list[dict], key=group_key) -> None:
     for v in groups.values():
         v.sort(key=lambda i: i.get("submitted", ""))
         originals = [i for i in v if not i.get("is_amendment")]
+        targets = {a["doc_id"]: target_of(a, by_id, originals) for a in v if a.get("is_amendment")}
+        restated = {o["doc_id"]: event_day(a) for a in v if a.get("is_amendment")  # 提出順なので、最後の訂正の日付が残る
+                    for o in [targets[a["doc_id"]]] if o is not None and event_day(a)}
         prev = None
         for o in originals:
-            sub, e = o.get("submitted", ""), event_day(o)
+            sub, own = o.get("submitted", ""), event_day(o)
+            e = restated.get(o["doc_id"]) or own
             at = sub[:10]
             if e and (_day(sub) - e).days > LATE_DAYS:
                 # 「前回の割合」が直前の報告と一致するなら続きの報告なので、日付の方が書き間違い（年の打ち間違いなど）
                 typo = prev is not None and prev["_seq"][0] > e.isoformat() and o.get("ratio_prev") is not None and _near(o["ratio_prev"], prev.get("ratio"))
                 if not typo:
-                    at = o["_late"] = e.isoformat()
+                    at = e.isoformat()
+                    if own and (_day(sub) - own).days > LATE_DAYS:  # 元の報告の表示は、提出されたときの日付のまま
+                        o["_late"] = own.isoformat()
             o["_seq"] = (at, sub, sub)
             prev = o
         for a in (i for i in v if i.get("is_amendment")):
-            o, sub = target_of(a, by_id, originals), a.get("submitted", "")
+            o, sub = targets[a["doc_id"]], a.get("submitted", "")
             if o is not None and "_seq" in o:
                 a["_seq"], a["_of"], o["_fix"] = (o["_seq"][0], o["_seq"][1], sub), o, a
             else:  # 元の報告を記録していない（収録期間より前など）: 分かるのは報告義務発生日だけ
@@ -121,6 +129,8 @@ def current(i: dict) -> dict:
 
 def as_of(i: dict) -> str:
     """割合がいつの時点のものか（報告義務発生日。分からなければ元の報告の提出日）。"""
+    if i.get("is_amendment") and event_day(i):  # 訂正報告書の日付は、訂正した後の報告義務発生日
+        return event_day(i).isoformat()
     o = i.get("_of") or i
     if o.get("_late"):
         return o["_late"]
@@ -131,18 +141,20 @@ def as_of(i: dict) -> str:
 def note(i: dict) -> str:
     """表に添える短い説明（英語）。普通の報告は空。"""
     if i.get("is_amendment"):
-        if i.get("_of"):
-            return f"corrects the report filed {i['_of']['submitted'][:10]}"
         e = event_day(i)
+        if i.get("_of"):
+            moved = f" (stake as of {e.isoformat()})" if e and e != event_day(i["_of"]) else ""
+            return f"corrects the report filed {i['_of']['submitted'][:10]}{moved}"
         return "corrects an earlier report" + (f" (stake as of {e.isoformat()})" if e else "")
     return f"filed late: stake as of {i['_late']}" if i.get("_late") else ""
 
 
 def note_ja(i: dict) -> str:
     if i.get("is_amendment"):
-        if i.get("_of"):
-            return f"{i['_of']['submitted'][:10]} の届け出の訂正"
         e = event_day(i)
+        if i.get("_of"):
+            moved = f"（{e.isoformat()} 時点）" if e and e != event_day(i["_of"]) else ""
+            return f"{i['_of']['submitted'][:10]} の届け出の訂正{moved}"
         return "過去の届け出の訂正" + (f"（{e.isoformat()} 時点）" if e else "")
     return f"遅れて提出（{i['_late']} 時点）" if i.get("_late") else ""
 
