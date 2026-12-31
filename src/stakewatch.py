@@ -948,6 +948,8 @@ def main() -> int:
             pass
     NAMES.learn(history)
     n, items = collect(end, 1 if mode == "daily" else 7, key, history)
+    am = [i for i in items if i.get("is_amendment")]
+    print(f"corrections: {len(am)}, text checked: {sum('withdraws' in i for i in am)}, withdraw an earlier report: {sum(bool(i.get('withdraws')) for i in am)}")
     NAMES.learn(items)
     # 英語名の無い発行者は有価証券報告書の表紙「英訳名」を探す（時間制限つき、失敗しても続行）
     # 過去データ（backfill）の会社も含めて探す。今回分を先に並べて優先する
