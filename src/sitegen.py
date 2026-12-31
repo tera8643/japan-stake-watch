@@ -591,7 +591,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     if acc:
         write("accuracy.html", "How accurate is this data? 50 filings checked against the originals",
               f"We compared {len(acc['rows'])} randomly chosen reports with the original filings on EDINET: what matched, what was wrong, what we fixed and what the check cannot show.",
-              accuracy.page(SITE, acc, set(by_co)), crumbs=[("about.html", "About"), (None, "Accuracy")], h1="How accurate is this data?")
+              accuracy.page(SITE, acc, co_names), crumbs=[("about.html", "About"), (None, "Accuracy")], h1="How accurate is this data?")
         urls.append((f"{SITE}/accuracy.html", acc["checked"]))
 
     import legal
@@ -722,7 +722,7 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     if acc:
         write_ja("ja/accuracy.html", "データはどのくらい正確か：50件を原本と照合した結果",
                  f"無作為に選んだ{len(acc['rows'])}件の届け出をEDINETの原本と照合した結果。一致した項目、見つかった誤り、直したこと、残っている限界。",
-                 accuracy.page_ja(SITE, acc, set(by_co)), h1="データはどのくらい正確か", crumbs=[(None, "データの正確さ")])
+                 accuracy.page_ja(SITE, acc, co_names), h1="データはどのくらい正確か", crumbs=[(None, "データの正確さ")])
     open(f"{out}/ledger.json", "w").write(explain.ledger_json(by_co, by_filer, newest))
     # データセットの構造化データ（Google Dataset Search 用）はデータの入口である downloads.html に置く（guides.downloads）
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger",

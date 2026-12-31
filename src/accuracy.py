@@ -30,12 +30,12 @@ def _bad(d: dict) -> list[dict]:
     return [r for r in d["rows"] if r.get("as_of_original")]
 
 
-def _table(site: str, d: dict, codes: set, ja: bool = False) -> str:
+def _table(site: str, d: dict, names: dict, ja: bool = False) -> str:
     h = ("提出日", "会社", "保有割合", "結果", "原本") if ja else ("Filed", "Company", "Stake shown", "Result", "Original")
     out = []
     for r in d["rows"]:
-        name = html.escape((r.get("issuer_ja") if ja else None) or r["issuer"])
-        co = f"<a href='{site}/company/{r['code']}.html'>{name}</a>" if r["code"] in codes else name
+        name = html.escape(r["issuer_ja"] if ja and r.get("issuer_ja") else names.get(r["code"]) or r["issuer"])  # 英語名は会社ページと同じもの
+        co = f"<a href='{site}/company/{r['code']}.html'>{name}</a>" if r["code"] in names else name
         res = "一致" if ja else "All matched"
         if r.get("as_of_original"):
             res = (f"<b>日付が誤り</b>：{r['as_of']} と表示。正しくは {r['as_of_original']}" if ja else
@@ -64,7 +64,7 @@ def _day(s: str) -> str:
     return f"{x.day} {x.strftime('%B %Y')}"
 
 
-def page(site: str, d: dict, codes: set) -> str:
+def page(site: str, d: dict, names: dict) -> str:
     n, bad, up = len(d["rows"]), len(_bad(d)), upper(len(d["rows"]))
     share = d["date_fault_rows"] / d["published_rows"] * 100
     return f"""<div class='prose'>
@@ -98,10 +98,10 @@ We then read every report again and corrected or removed 2,231 of 32,757 rows (6
 <p>Reply to any Saturday email with the document number, and we will check it against the original. How the data is collected is on the <a href='{site}/about.html#method'>methodology page</a>, and the whole file is free to <a href='{site}/downloads.html'>download</a>.</p>
 <h2>The {n} reports</h2>
 <p class='small muted'>Stakes and dates as they stood on this site when the sample was drawn. For a correction that does not repeat the stake, we compared it with the report it corrects. One original prints 7.5% where we show 7.52% (4746); we counted that as a match.</p>
-</div>""" + _table(site, d, codes)
+</div>""" + _table(site, d, names)
 
 
-def page_ja(site: str, d: dict, codes: set) -> str:
+def page_ja(site: str, d: dict, names: dict) -> str:
     n, bad, up = len(d["rows"]), len(_bad(d)), upper(len(d["rows"]))
     share = d["date_fault_rows"] / d["published_rows"] * 100
     y, m, day = (int(x) for x in d["checked"].split("-"))
@@ -136,4 +136,4 @@ def page_ja(site: str, d: dict, codes: set) -> str:
 <p>土曜の週報メールに、書類番号を添えて返信してください。原本と照合します。</p>
 <h2>照合した{n}件</h2>
 <p class='small muted'>割合と日付は、選んだ時点でサイトに出ていたものです。割合を書いていない訂正の届け出は、訂正の対象になった届け出と比べました。1件（4746）は原本が7.5%、サイトが7.52%ですが、丸めの違いなので一致に数えています。</p>
-</div>""" + _table(site, d, codes, True)
+</div>""" + _table(site, d, names, True)
