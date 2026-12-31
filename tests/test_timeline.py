@@ -198,3 +198,13 @@ def test_backfill_goes_round_again_only_for_unchecked_corrections(tmp_path, monk
     st = backfill.run("k", dt.date(2026, 12, 12), 1, 3)
     assert st["done"] and st["amendments_checked"] == 1
     assert {i["doc_id"]: i.get("withdraws") for i in json.load(open("data/filings/2026-12-backfill.json"))} == {"A": None, "B": True}
+
+
+def test_purposes_that_were_left_as_other():
+    """2回目の照合（2026-12-31）で「Other」のままだった保有目的。文は実際の報告の形に合わせてある。"""
+    asset = "Pure investment for clients (asset manager)"
+    assert sw.purpose_en("顧客の財産を信託証書および契約等に基づき運用するために保有。しかしながら、当該保有証券の名義人は弊社ではなく") == asset
+    assert sw.purpose_en("投資運用契約に基づく、運用の目的での保有。") == asset
+    assert sw.purpose_en("経営支配権の取得(未公開時より保有)") == "Management participation"
+    assert sw.purpose_en("安定保有を目的としております。") == "Long-term stable shareholding"
+    assert sw.purpose_en("提出者は、従前は、経営関与を保有目的としておりました。") == "Other (see original filing)"
