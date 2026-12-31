@@ -412,13 +412,16 @@ with zipfile.ZipFile(io.BytesIO(blob)) as z:
         if name.endswith(".csv"):
             rows += csv.DictReader(io.StringIO(z.read(name).decode("utf-16")), delimiter="\t")
 
-# 3. read fields by exact element ID; with joint holders take the largest ratio (the total)
+# 3. read fields by exact element ID; with joint holders the total is the row whose context names no holder
 def values(element):
     return [r["値"] for r in rows if r["要素ID"] == element]
 
 issuer = values("jplvh_cor:NameOfIssuer")
 code = values("jplvh_cor:SecurityCodeOfIssuer")
-ratio = max(float(v) for v in values("jplvh_cor:HoldingRatioOfShareCertificatesEtc"))
+ratios = [r for r in rows if r["要素ID"] == "jplvh_cor:HoldingRatioOfShareCertificatesEtc"
+          and r["値"].strip() not in ("", "－")]
+total = [r for r in ratios if not r["コンテキストID"].endswith("Member")] or ratios
+ratio = float(total[0]["値"])
 print(issuer[0], code[0], f"{ratio * 100:.2f}%")"""
 
 
@@ -459,7 +462,9 @@ Other <code>type</code> values return the original XBRL (1), the PDF (2), attach
 <ul>
 <li><b>Match element IDs exactly.</b> The CSV also carries the filer's own cover data, including <code>SecurityCodeDEI</code>, the filer's own securities code when the filer is itself listed.
 Searching labels for “証券コード” picks that up instead of the issuer's code. We made this mistake early on and now match the full element ID.</li>
-<li><b>Take the combined ratio.</b> When there are joint holders, the holding ratio appears once per holder and once in the summary table. The largest value is the combined figure, which is the one that counts for the 5% rule. Do not do the same for the previous ratio: in a first report the combined previous ratio is empty, while a joint holder who filed earlier may still show one. Use <code>コンテキストID</code> to tell the holders (<code>…JointHolder1Member</code>) from the total.</li>
+<li><b>Take the total from the summary row, not the largest value.</b> When there are joint holders, the holding ratio appears once per holder and once as the total, which is the figure that counts for the 5% rule. A single holder's figure can be larger than the total: in one filing here the largest value was 29.96% and the total 23.49%.
+Use <code>コンテキストID</code> to tell them apart. Holders end in <code>…LargeVolumeHolder1Member</code> or <code>…JointHolder1Member</code>; the total has no holder. In a first report the total previous ratio is empty, while a joint holder who filed earlier may still show one.</li>
+<li><b>A correction can withdraw a report.</b> Some amendments (360) say that the earlier report is withdrawn (取り下げ), often because it was filed under the wrong name. <code>withdrawalStatus</code> stays <code>"0"</code> and the CSV does not say so; the sentence is only in the document itself (<code>type=1</code>). Miss it and the same holding appears twice.</li>
 <li><b>Ratios are fractions.</b> <code>0.0690</code> in the CSV is 6.90% in the PDF.</li>
 <li><b>First report or change report.</b> Both have <code>docTypeCode</code> 350. A change report fills in the ratio in the previous report; a first report leaves it empty.</li>
 <li><b>Classify the purpose from the main sentence.</b> The purpose field is free text, and a trailing note about collateral or lending can mislead a keyword match.</li>
@@ -471,7 +476,8 @@ Searching labels for “証券コード” picks that up instead of the issuer's
 <div class='prose'>
 <h2>If you only need the data</h2>
 <p>Every report tracked here is available as one CSV file in English, updated every weekday: {_a(site, 'downloads.html', 'download the data')}.
-The code that produces it, including the checks that hold back inconsistent filings, is in the <a href='{REPO}' rel='noopener'>public repository</a>.</p>
+The code that produces it, including the checks that hold back inconsistent filings, is in the <a href='{REPO}' rel='noopener'>public repository</a>,
+and we publish {_a(site, 'accuracy.html', 'how a random sample compared with the originals')}.</p>
 <p class='small muted'>EDINET data is provided by the Financial Services Agency of Japan under the Public Data License 1.0; if you publish data derived from it, state the source and that it has been edited.
 API details as of December 2026; check the official specification for changes.</p>
 </div>"""
@@ -578,7 +584,8 @@ def downloads(site, out, items, write):
           "<code>stake_as_of</code> is the date the stake refers to. When <code>amendment</code> is 1, the row corrects the earlier report in <code>corrects_doc_id</code> (if known) and is not a new move.</p>"
           "<h2>Licence and attribution</h2><p>Source: EDINET (Financial Services Agency of Japan), used under the Public Data License 1.0. "
           "Translated, summarised and edited by Japan Ownership Ledger; this is not the original government data. If you use the data, please cite "
-          f"“Japan Ownership Ledger ({site}/), based on EDINET” and link to this page. Figures are as reported by filers; check the original filing via the <code>url</code> column.</p></div>"
+          f"“Japan Ownership Ledger ({site}/), based on EDINET” and link to this page. Figures are as reported by filers; check the original filing via the <code>url</code> column. "
+          f"See {_a(site, 'accuracy.html', 'how accurate the data is')}, from a random sample compared with the originals.</p></div>"
           + layout.subscribe_box(site, "downloads"), crumbs=[(None, "Download data")], jsonld=[dataset_ld(site, items)])
     return [(f"{site}/downloads.html", newest)]
 

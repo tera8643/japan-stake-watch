@@ -1,0 +1,463 @@
+{
+ "checked": "2026-12-31",
+ "published_rows": 31453,
+ "already_checked": 120,
+ "from": "2024-12-23",
+ "to": "2026-12-28",
+ "seed": 20270102,
+ "date_fault_rows": 570,
+ "rows": [
+  {
+   "id": "S100ZQND",
+   "filed": "2026-12-28",
+   "code": "2937",
+   "issuer": "株式会社サンクゼール",
+   "issuer_ja": "",
+   "stake": 52.63,
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "S100ZPD9",
+   "filed": "2026-12-22",
+   "code": "1436",
+   "issuer": "(株)グリーンエナジー&カンパニー",
+   "issuer_ja": "",
+   "stake": 6.22,
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "S100ZB5N",
+   "filed": "2026-11-04",
+   "code": "9331",
+   "issuer": "株式会社キャスター",
+   "issuer_ja": "",
+   "stake": 5.66,
+   "as_of": "2024-04-08"
+  },
+  {
+   "id": "S100ZA2U",
+   "filed": "2026-10-27",
+   "code": "4563",
+   "issuer": "アンジェス株式会社",
+   "issuer_ja": "",
+   "stake": 29.74,
+   "as_of": "2026-10-21"
+  },
+  {
+   "id": "S100Z8KO",
+   "filed": "2026-10-16",
+   "code": "5987",
+   "issuer": "株式会社オーネックス",
+   "issuer_ja": "",
+   "stake": 45.95,
+   "as_of": "2026-10-07"
+  },
+  {
+   "id": "S100Z5CW",
+   "filed": "2026-10-05",
+   "code": "6997",
+   "issuer": "日本ケミコン(株)",
+   "issuer_ja": "",
+   "stake": 4.39,
+   "as_of": "2025-10-31"
+  },
+  {
+   "id": "S100Z3PC",
+   "filed": "2026-09-24",
+   "code": "3034",
+   "issuer": "クオールホールディングス株式会社",
+   "issuer_ja": "",
+   "stake": 9.6,
+   "as_of": "2026-09-15"
+  },
+  {
+   "id": "S100Z0IW",
+   "filed": "2026-09-07",
+   "code": "7004",
+   "issuer": "カナデビア(株)",
+   "issuer_ja": "",
+   "stake": 3.72,
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "S100YZM4",
+   "filed": "2026-09-01",
+   "code": "7138",
+   "issuer": "TORICO",
+   "issuer_ja": "株式会社TORICO",
+   "stake": 34.35,
+   "as_of": "2026-08-25"
+  },
+  {
+   "id": "S100YYA2",
+   "filed": "2026-08-26",
+   "code": "7952",
+   "issuer": "KAWAI MUSICAL INSTRUMENTS MANUFACTURING CO.,LTD.",
+   "issuer_ja": "株式会社河合楽器製作所",
+   "stake": 7.23,
+   "as_of": "2026-08-20"
+  },
+  {
+   "id": "S100YRCO",
+   "filed": "2026-07-23",
+   "code": "4732",
+   "issuer": "株式会社ユー・エス・エス",
+   "issuer_ja": "",
+   "stake": 4.7,
+   "as_of": "2026-07-15"
+  },
+  {
+   "id": "S100YPRH",
+   "filed": "2026-07-13",
+   "code": "6402",
+   "issuer": "兼松エンジニアリング株式会社",
+   "issuer_ja": "",
+   "stake": 1.92,
+   "as_of": "2026-07-07"
+  },
+  {
+   "id": "S100YLJS",
+   "filed": "2026-06-26",
+   "code": "1414",
+   "issuer": "ショーボンドホールディングス株式会社",
+   "issuer_ja": "",
+   "stake": 10.36,
+   "as_of": "2024-08-29"
+  },
+  {
+   "id": "S100Y8WW",
+   "filed": "2026-06-05",
+   "code": "8914",
+   "issuer": "エリアリンク株式会社",
+   "issuer_ja": "",
+   "stake": 8.43,
+   "as_of": "2025-02-14"
+  },
+  {
+   "id": "S100Y7IB",
+   "filed": "2026-05-29",
+   "code": "9941",
+   "issuer": "太洋物産株式会社",
+   "issuer_ja": "",
+   "stake": 4.97,
+   "as_of": "2026-05-25"
+  },
+  {
+   "id": "S100Y254",
+   "filed": "2026-05-07",
+   "code": "6506",
+   "issuer": "株式会社安川電機",
+   "issuer_ja": "",
+   "stake": 9.07,
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "S100Y0NI",
+   "filed": "2026-04-23",
+   "code": "7358",
+   "issuer": "Poppins Corporation",
+   "issuer_ja": "株式会社ポピンズ",
+   "stake": 8.49,
+   "as_of": "2026-04-16"
+  },
+  {
+   "id": "S100XYF5",
+   "filed": "2026-04-13",
+   "code": "3271",
+   "issuer": "株式会社THEグローバル社",
+   "issuer_ja": "",
+   "stake": 51.95,
+   "as_of": "2026-04-06"
+  },
+  {
+   "id": "S100XWST",
+   "filed": "2026-04-03",
+   "code": "2656",
+   "issuer": "株式会社ベクターホールディングス",
+   "issuer_ja": "",
+   "stake": 43.29,
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "S100XTYC",
+   "filed": "2026-03-31",
+   "code": "7063",
+   "issuer": "Birdman",
+   "issuer_ja": "株式会社Birdman",
+   "stake": 54.5,
+   "as_of": "2026-03-31",
+   "as_of_original": "2023-12-05"
+  },
+  {
+   "id": "S100XVGB",
+   "filed": "2026-03-30",
+   "code": "9556",
+   "issuer": "INTLOOP",
+   "issuer_ja": "INTLOOP株式会社",
+   "stake": 70.85,
+   "as_of": "2026-03-23"
+  },
+  {
+   "id": "S100XS4S",
+   "filed": "2026-03-19",
+   "code": "9552",
+   "issuer": "株式会社クオンツ総研ホールディングス",
+   "issuer_ja": "",
+   "stake": 3.39,
+   "as_of": "2026-03-13"
+  },
+  {
+   "id": "S100XO8K",
+   "filed": "2026-03-05",
+   "code": "4385",
+   "issuer": "株式会社メルカリ",
+   "issuer_ja": "",
+   "stake": 5.27,
+   "as_of": "2026-02-27"
+  },
+  {
+   "id": "S100XGVG",
+   "filed": "2026-01-21",
+   "code": "8746",
+   "issuer": "unbanked",
+   "issuer_ja": "unbanked株式会社",
+   "stake": 5.16,
+   "as_of": "2026-01-15"
+  },
+  {
+   "id": "S100XBPY",
+   "filed": "2026-01-09",
+   "code": "4443",
+   "issuer": "Sansan",
+   "issuer_ja": "Sansan株式会社",
+   "stake": 32.58,
+   "as_of": "2025-12-29"
+  },
+  {
+   "id": "S100XE9C",
+   "filed": "2026-01-06",
+   "code": "5892",
+   "issuer": "yutori",
+   "issuer_ja": "株式会社yutori",
+   "stake": 36.62,
+   "as_of": "2025-12-26"
+  },
+  {
+   "id": "S100XD6V",
+   "filed": "2025-12-26",
+   "code": "4746",
+   "issuer": "株式会社 東計電算",
+   "issuer_ja": "",
+   "stake": 7.52,
+   "as_of": "2025-12-23"
+  },
+  {
+   "id": "S100XDGN",
+   "filed": "2025-12-26",
+   "code": "3160",
+   "issuer": "株式会社大光",
+   "issuer_ja": "",
+   "stake": 7.85,
+   "as_of": "2025-12-23"
+  },
+  {
+   "id": "S100XD57",
+   "filed": "2025-12-25",
+   "code": "4679",
+   "issuer": "株式会社田谷",
+   "issuer_ja": "",
+   "stake": 32.88,
+   "as_of": "2024-03-19"
+  },
+  {
+   "id": "S100XB8J",
+   "filed": "2025-12-22",
+   "code": "2802",
+   "issuer": "味の素株式会社",
+   "issuer_ja": "",
+   "stake": 3.86,
+   "as_of": "2025-12-15"
+  },
+  {
+   "id": "S100X5OD",
+   "filed": "2025-11-19",
+   "code": "4377",
+   "issuer": "ONE CAREER Inc.",
+   "issuer_ja": "株式会社ワンキャリア",
+   "stake": 59.18,
+   "as_of": "2025-06-12"
+  },
+  {
+   "id": "S100WXV8",
+   "filed": "2025-11-06",
+   "code": "441A",
+   "issuer": "NE",
+   "issuer_ja": "NE株式会社",
+   "stake": 47.54,
+   "as_of": "2025-11-04"
+  },
+  {
+   "id": "S100WWKS",
+   "filed": "2025-10-23",
+   "code": "5337",
+   "issuer": "ダントーホールディングス株式会社",
+   "issuer_ja": "",
+   "stake": 10.02,
+   "as_of": "2025-10-20"
+  },
+  {
+   "id": "S100WR3S",
+   "filed": "2025-10-01",
+   "code": "1736",
+   "issuer": "株式会社オーテック",
+   "issuer_ja": "",
+   "stake": 18.35,
+   "as_of": "2000-04-25"
+  },
+  {
+   "id": "S100WQMO",
+   "filed": "2025-09-24",
+   "code": "6951",
+   "issuer": "日本電子株式会社",
+   "issuer_ja": "",
+   "stake": 9.77,
+   "as_of": "2025-09-16"
+  },
+  {
+   "id": "S100WNLI",
+   "filed": "2025-09-10",
+   "code": "3070",
+   "issuer": "株式会社ジェリービーンズグループ",
+   "issuer_ja": "",
+   "stake": 15.23,
+   "as_of": "2025-09-03"
+  },
+  {
+   "id": "S100WIXG",
+   "filed": "2025-09-03",
+   "code": "4933",
+   "issuer": "I-ne",
+   "issuer_ja": "株式会社I-ne",
+   "stake": 59.67,
+   "as_of": "2025-08-26"
+  },
+  {
+   "id": "S100WKFC",
+   "filed": "2025-08-21",
+   "code": "264A",
+   "issuer": "Schoo",
+   "issuer_ja": "株式会社Schoo",
+   "stake": 5.06,
+   "as_of": "2025-08-15"
+  },
+  {
+   "id": "S100WG7Z",
+   "filed": "2025-08-01",
+   "code": "5817",
+   "issuer": "JMACS",
+   "issuer_ja": "JMACS株式会社",
+   "stake": 4.42,
+   "as_of": "2025-07-28"
+  },
+  {
+   "id": "S100WAL6",
+   "filed": "2025-07-03",
+   "code": "8830",
+   "issuer": "住友不動産株式会社",
+   "issuer_ja": "",
+   "stake": 5.46,
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "S100VVI7",
+   "filed": "2025-06-05",
+   "code": "8252",
+   "issuer": "MARUI GROUP CO.,LTD.",
+   "issuer_ja": "株式会社丸井グループ",
+   "stake": 5.34,
+   "as_of": "2025-05-30"
+  },
+  {
+   "id": "S100VUYH",
+   "filed": "2025-06-03",
+   "code": "3905",
+   "issuer": "データセクション株式会社",
+   "issuer_ja": "",
+   "stake": 24.36,
+   "as_of": "2025-05-27"
+  },
+  {
+   "id": "S100VRWZ",
+   "filed": "2025-05-21",
+   "code": "6849",
+   "issuer": "日本光電工業株式会社",
+   "issuer_ja": "",
+   "stake": 3.85,
+   "as_of": "2025-05-14"
+  },
+  {
+   "id": "S100VN3R",
+   "filed": "2025-04-18",
+   "code": "1975",
+   "issuer": "株式会社朝日工業社",
+   "issuer_ja": "",
+   "stake": 4.43,
+   "as_of": "2025-03-06"
+  },
+  {
+   "id": "S100VN1C",
+   "filed": "2025-04-18",
+   "code": "9425",
+   "issuer": "ReYuu Japan",
+   "issuer_ja": "ReYuu Japan株式会社",
+   "stake": 8.71,
+   "as_of": "2025-03-25"
+  },
+  {
+   "id": "S100VKD6",
+   "filed": "2025-04-07",
+   "code": "6504",
+   "issuer": "富士電機株式会社",
+   "issuer_ja": "",
+   "stake": 4.49,
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "S100VEX7",
+   "filed": "2025-03-21",
+   "code": "3405",
+   "issuer": "株式会社クラレ",
+   "issuer_ja": "",
+   "stake": 5.99,
+   "as_of": "2025-03-14"
+  },
+  {
+   "id": "S100VC45",
+   "filed": "2025-03-05",
+   "code": "2743",
+   "issuer": "ピクセルカンパニーズ株式会社",
+   "issuer_ja": "",
+   "stake": 21.94,
+   "as_of": "2024-12-20"
+  },
+  {
+   "id": "S100V6SR",
+   "filed": "2025-02-07",
+   "code": "6997",
+   "issuer": "日本ケミコン株式会社",
+   "issuer_ja": "",
+   "stake": 4.75,
+   "as_of": "2025-01-31"
+  },
+  {
+   "id": "S100V76E",
+   "filed": "2025-02-06",
+   "code": "6573",
+   "issuer": "アジャイルメディア・ネットワーク株式会社",
+   "issuer_ja": "",
+   "stake": 15.81,
+   "as_of": "2025-01-30",
+   "as_of_original": "2024-11-28"
+  }
+ ]
+}

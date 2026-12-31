@@ -15,6 +15,7 @@ import edge  # 公開買付・アクティビスト追跡・サイト内検索
 import review  # アクティビストの1年のまとめ
 import timeline
 import tob as tob_mod
+import accuracy  # 原本との照合結果のページ
 import questions as qa_mod  # 読者の質問コーナー
 import ja as ja_mod  # 日本語版（主要ページ）
 import filers as filers_mod  # 提出者の名寄せ
@@ -586,6 +587,13 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
           ABOUT + layout.subscribe_box(SITE, "about"), crumbs=[(None, "About & methodology")], h1="About & methodology")
     urls.append((f"{SITE}/about.html", None))
 
+    acc = accuracy.load(os.path.join(root, "accuracy.json"))
+    if acc:
+        write("accuracy.html", "How accurate is this data? 50 filings checked against the originals",
+              f"We compared {len(acc['rows'])} randomly chosen reports with the original filings on EDINET: what matched, what was wrong, what we fixed and what the check cannot show.",
+              accuracy.page(SITE, acc, set(by_co)), crumbs=[("about.html", "About"), (None, "Accuracy")], h1="How accurate is this data?")
+        urls.append((f"{SITE}/accuracy.html", acc["checked"]))
+
     import legal
     write("privacy.html", "Privacy Policy", "How Japan Ownership Ledger collects and uses email addresses and other personal data.",
           legal.privacy(bool(layout.CF_BEACON)), crumbs=[(None, "Privacy Policy")])
@@ -711,6 +719,10 @@ def build(data_dir="data/filings", out="docs", codelist="codelist/EdinetcodeDlIn
     write_ja("ja/questions.html", "読者の質問：大量保有報告書・アクティビスト・TOB",
              "大量保有報告書やアクティビスト、公開買付についての読者の質問に、わかりやすくお答えします。",
              ja_mod.questions_page(SITE, qa_mod.load(os.path.join(root, "questions.json"))), crumbs=[(None, "読者の質問")])
+    if acc:
+        write_ja("ja/accuracy.html", "データはどのくらい正確か：50件を原本と照合した結果",
+                 f"無作為に選んだ{len(acc['rows'])}件の届け出をEDINETの原本と照合した結果。一致した項目、見つかった誤り、直したこと、残っている限界。",
+                 accuracy.page_ja(SITE, acc, set(by_co)), h1="データはどのくらい正確か", crumbs=[(None, "データの正確さ")])
     open(f"{out}/ledger.json", "w").write(explain.ledger_json(by_co, by_filer, newest))
     # データセットの構造化データ（Google Dataset Search 用）はデータの入口である downloads.html に置く（guides.downloads）
     site_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Japan Ownership Ledger",
@@ -834,7 +846,7 @@ It is written for investors, analysts and journalists outside Japan who follow o
 <li><b>English names.</b> Company names use, in order: the official English name registered on EDINET; the English name the company gives on the cover of its own annual or semi-annual report, or its listing registration statement, on EDINET; or the Latin-script part of the Japanese name (for example 株式会社GA technologies → GA technologies). If none exists, the name is shown as filed, in Japanese, with the securities code. Filer names use the English name given in the filing. Filers often spell their own name in more than one way, so filings under the same EDINET code are shown under one name: the English name used most often under the filer's current Japanese name. If the filer has since been renamed, the name at the time is shown beside the filing.</li>
 <li><b>Purpose.</b> The stated purpose of holding is mapped to a short English category (for example “Pure investment” or “Strategic / business-relationship holding”) by fixed rules, not by a language model. The category is taken from the main sentence of the stated purpose; supplementary notes (for example about collateral agreements) are ignored. Anything that does not match a rule is labelled “Other (see original filing)”.</li>
 <li><b>† Proposals.</b> A filing is flagged when the stated purpose says the filer makes, plans or may make important proposals (重要提案行為), or the dedicated field is filled in. Statements that no such proposals are intended are not flagged. This category includes activist investors, but also parent companies and tender offer bidders. It describes what the filer disclosed and is not a judgement about the filer.</li>
-<li><b>Quality checks.</b> Each filing is checked automatically before publishing. Filings whose values look inconsistent (for example, a stake outside 0–100%, or both the current and previous stake below 5%) are held back until verified. Filings whose stated previous stake does not match the last report we recorded from the same filer are shown with a “Check filing” note. If the API returns no filings, fewer than 70% of filings pass the checks, or more than 25% are held back, the weekly email is not sent.</li>
+<li><b>Quality checks.</b> Each filing is checked automatically before publishing. Filings whose values look inconsistent (for example, a stake outside 0–100%, or both the current and previous stake below 5%) are held back until verified. Filings whose stated previous stake does not match the last report we recorded from the same filer are shown with a “Check filing” note. If the API returns no filings, fewer than 70% of filings pass the checks, or more than 25% are held back, the weekly email is not sent. We also compare a random sample with the original documents and <a href='accuracy.html'>publish the result</a>.</li>
 </ol>
 
 <h2 id='limits'>Limitations</h2>
@@ -858,7 +870,7 @@ to buy or sell any security. Use the information at your own risk and verify it 
 The content has been translated, summarised and edited by Japan Ownership Ledger; it is not the original government data, and the Financial Services Agency is not responsible for it.</p>
 
 <h2 id='contact'>Corrections</h2>
-<p>Spotted an error? Reply to any digest email and we will review it.</p>
+<p>Spotted an error? Reply to any digest email and we will review it. What our own checks have found is on the <a href='accuracy.html'>accuracy page</a>.</p>
 </div>"""
 
 

@@ -289,7 +289,8 @@ function render(){var M=document.querySelectorAll('.mine'),S=document.querySelec
 render()})()</script>"""
 
 # 日本語版があるページ（英語のパス → 日本語のパス）。それ以外のページの「日本語」は日本語版トップへ
-ALT_JA = {"": "ja/", "start/": "ja/start/", "developing.html": "ja/developing.html", "questions.html": "ja/questions.html"}
+ALT_JA = {"": "ja/", "start/": "ja/start/", "developing.html": "ja/developing.html", "questions.html": "ja/questions.html",
+          "accuracy.html": "ja/accuracy.html"}
 
 
 def lang_switch(site: str, cur: str, en_path: str, ja_path: str) -> str:
@@ -397,7 +398,7 @@ def page(site: str, path: str, title: str, desc: str, body: str, crumbs: list[tu
         f"<li><a href='{site}/search.html'>Search</a></li>"
         f"<li><a href='{site}/filers.html'>All filers</a></li><li><a href='{site}/guide/'>Guides</a></li>"
         f"<li><a href='{site}/rankings/'>Annual rankings</a></li><li><a href='{site}/downloads.html'>Download data (CSV)</a></li></ul></div>"
-        f"<div><h4>About</h4><ul><li><a href='{site}/about.html'>About &amp; methodology</a></li><li><a href='{site}/about.html#disclaimer'>Disclaimer</a></li>"
+        f"<div><h4>About</h4><ul><li><a href='{site}/about.html'>About &amp; methodology</a></li><li><a href='{site}/accuracy.html'>How accurate is this data?</a></li><li><a href='{site}/about.html#disclaimer'>Disclaimer</a></li>"
         f"<li><a href='{site}/terms.html'>Terms of Use</a></li><li><a href='{site}/privacy.html'>Privacy Policy</a></li>"
         f"<li><a href='{site}/check/'>Checking a Japanese company?</a></li><li><a href='{site}/questions.html'>Reader questions</a></li><li><a href='{site}/#subscribe'>Free weekly digest</a></li><li><a href='{site}/pro/'>Pro (in preparation)</a></li></ul></div>"
         "</div></footer>" + JS + "</body></html>")
@@ -445,7 +446,7 @@ def page_ja(site: str, path: str, title: str, desc: str, body: str, hero: str = 
         "公開された届け出の事実のみを扱い、投資助言や特定の銘柄の売買の勧誘ではありません。</p>"
         "<p>出典：EDINET（金融庁）、公共データ利用規約（第1.0版）に基づき利用。Japan Ownership Ledger が加工・編集したもので、元の行政データそのものではありません。</p></div>"
         f"<div><h4>日本語で読む</h4><ul><li><a href='{site}/ja/start/'>はじめての方へ（3分でわかる読み方）</a></li><li><a href='{site}/ja/'>トップ</a></li>"
-        f"<li><a href='{site}/ja/developing.html'>進行中の動き</a></li><li><a href='{site}/ja/questions.html'>読者の質問</a></li></ul></div>"
+        f"<li><a href='{site}/ja/developing.html'>進行中の動き</a></li><li><a href='{site}/ja/questions.html'>読者の質問</a></li><li><a href='{site}/ja/accuracy.html'>データの正確さ</a></li></ul></div>"
         f"<div><h4>英語版（全ページ）</h4><ul><li><a href='{site}/companies.html'>会社一覧</a></li><li><a href='{site}/activists/'>アクティビスト一覧</a></li>"
         f"<li><a href='{site}/tender-offers.html'>公開買付（TOB）</a></li><li><a href='{site}/weeks.html'>週ごとの記録</a></li>"
         f"<li><a href='{site}/about.html'>集計方法・免責事項</a></li><li><a href='{site}/terms.html'>利用規約</a></li><li><a href='{site}/privacy.html'>プライバシーポリシー</a></li></ul></div>"
