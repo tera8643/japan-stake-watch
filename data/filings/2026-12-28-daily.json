@@ -282,7 +282,8 @@
 "event": "2026-11-27",
 "amends": "S100ZL9L",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZPHK",
@@ -355,7 +356,8 @@
 "event": "2025-02-20",
 "amends": "S100V8NL",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZQW5",
@@ -380,7 +382,8 @@
 "event": "2026-08-06",
 "amends": "S100YVRC",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZQND",
@@ -405,7 +408,8 @@
 "event": "2026-11-18",
 "amends": "S100ZHJR",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZQS5",
@@ -641,7 +645,8 @@
 "event": "2026-04-24",
 "amends": "S100Y40L",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZR1E",
@@ -665,7 +670,8 @@
 "event": "2026-12-21",
 "amends": "S100ZQX6",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZQZZ",
@@ -950,7 +956,8 @@
 "event": "2026-12-15",
 "amends": "S100ZPMU",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZPXQ",
@@ -1211,7 +1218,8 @@
 "event": "2026-10-25",
 "amends": "S100ZKZX",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZO3J",
@@ -1259,7 +1267,8 @@
 "event": "2026-12-08",
 "amends": "S100ZLVO",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZQQS",
@@ -1307,7 +1316,8 @@
 "event": "2026-12-08",
 "amends": "S100ZNVD",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZQHQ",
@@ -1519,7 +1529,8 @@
 "event": "2026-12-23",
 "amends": "S100ZPBN",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZQ7U",
@@ -1684,7 +1695,8 @@
 "event": "2026-12-02",
 "amends": "S100ZMPR",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZQWC",
@@ -1732,7 +1744,8 @@
 "event": "2026-12-04",
 "amends": "S100ZMR7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100ZR4P",

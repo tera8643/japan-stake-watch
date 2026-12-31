@@ -94,7 +94,8 @@
 "event": "2026-04-28",
 "amends": "S100Y1BX",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1IH",
@@ -141,7 +142,8 @@
 "event": "2026-04-20",
 "amends": "S100Y0JP",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1KA",
@@ -165,7 +167,8 @@
 "event": "2026-04-23",
 "amends": "S100XZ9N",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100Y1KF",
@@ -259,7 +262,8 @@
 "event": "2026-04-22",
 "amends": "S100XZYS",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100Y1JO",
@@ -282,7 +286,8 @@
 "event": "2026-04-22",
 "amends": "S100XZYM",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100Y1JM",
@@ -306,7 +311,8 @@
 "event": "2026-04-22",
 "amends": "S100XZRE",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100Y1JN",
@@ -329,7 +335,8 @@
 "event": "2026-04-22",
 "amends": "S100XZYR",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100Y1JP",
@@ -353,7 +360,8 @@
 "event": "2026-04-22",
 "amends": "S100XZZ4",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100Y1KI",
@@ -614,7 +622,8 @@
 "event": "2024-06-18",
 "amends": "S100TS7Z",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0PV",
@@ -778,7 +787,8 @@
 "event": "2026-04-22",
 "amends": "S100Y1LW",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1NE",
@@ -802,7 +812,8 @@
 "event": "2026-04-22",
 "amends": "S100Y1M7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0KU",
@@ -874,7 +885,8 @@
 "event": "2026-04-23",
 "amends": "S100Y17O",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1JS",
@@ -945,7 +957,8 @@
 "event": "2026-04-16",
 "amends": "S100XZW3",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0HV",
@@ -1205,7 +1218,8 @@
 "event": "2026-04-28",
 "amends": "S100Y1IB",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1RD",
@@ -1415,7 +1429,8 @@
 "event": "2026-04-01",
 "amends": "S100Y14R",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100Y18R",
@@ -1534,7 +1549,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0L",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y19C",
@@ -1559,7 +1575,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0M",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y19G",
@@ -1585,7 +1602,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0N",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y19I",
@@ -1610,7 +1628,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0Q",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y19J",
@@ -1636,7 +1655,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0R",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y19M",
@@ -1661,7 +1681,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0S",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y19P",
@@ -1687,7 +1708,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0T",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y19Q",
@@ -1712,7 +1734,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0U",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y19T",
@@ -1737,7 +1760,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0V",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y19W",
@@ -1763,7 +1787,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ0Y",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1A2",
@@ -1788,7 +1813,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ10",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1A3",
@@ -1813,7 +1839,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ14",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0NZ",
@@ -2048,7 +2075,8 @@
 "event": "2026-04-17",
 "amends": "S100Y0F2",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1G3",
@@ -2072,7 +2100,8 @@
 "event": "2026-04-21",
 "amends": "S100Y0H7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0BM",
@@ -2262,7 +2291,8 @@
 "event": "2026-04-24",
 "amends": "S100Y0WW",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1G1",
@@ -2286,7 +2316,8 @@
 "event": "2026-04-13",
 "amends": "S100XZ8H",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y1HF",
@@ -2567,7 +2598,8 @@
 "event": "2026-04-13",
 "amends": "S100XY3K",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0QM",
@@ -2731,7 +2763,8 @@
 "event": "2026-04-20",
 "amends": "S100XXEA",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y114",
@@ -3555,7 +3588,8 @@
 "event": "2026-04-14",
 "amends": "S100XZE0",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0JP",
@@ -3603,7 +3637,8 @@
 "event": "2026-04-14",
 "amends": "S100XZSJ",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100Y0A9",
@@ -3746,7 +3781,8 @@
 "event": "2026-04-16",
 "amends": "S100XZMS",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0D3",
@@ -3938,7 +3974,8 @@
 "event": "2025-04-18",
 "amends": "S100VPHN",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZMR",
@@ -3985,7 +4022,8 @@
 "event": "2022-02-21",
 "amends": "S100NLFQ",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0NR",
@@ -4103,7 +4141,8 @@
 "event": "2026-02-27",
 "amends": "S100XYVJ",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0C8",
@@ -4222,7 +4261,8 @@
 "event": "2026-04-15",
 "amends": "S100XZC4",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0IM",
@@ -4246,7 +4286,8 @@
 "event": "2026-03-27",
 "amends": "S100XVH7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0IL",
@@ -4270,7 +4311,8 @@
 "event": "2026-03-27",
 "amends": "S100Y04Z",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0JF",
@@ -4716,7 +4758,8 @@
 "event": "2025-03-18",
 "amends": "S100VGOU",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0BI",
@@ -4766,7 +4809,8 @@
 "event": "2026-02-24",
 "amends": "S100XOAF",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0K1",
@@ -4791,7 +4835,8 @@
 "event": "2026-03-02",
 "amends": "S100XPCM",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y0HQ",
@@ -4862,7 +4907,8 @@
 "event": "2026-03-18",
 "amends": "S100XUDN",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y04I",
@@ -5557,7 +5603,8 @@
 "event": "2026-04-15",
 "amends": "S100XZT7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZVN",
@@ -5677,7 +5724,8 @@
 "event": "2026-03-16",
 "amends": "S100XST5",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZYY",
@@ -7294,7 +7342,8 @@
 "event": "2026-04-18",
 "amends": "S100Y08J",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y099",
@@ -8511,7 +8560,8 @@
 "event": "2026-04-15",
 "amends": "S100XZGR",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZKE",
@@ -8631,7 +8681,8 @@
 "event": "2026-04-16",
 "amends": "S100Y077",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y05U",
@@ -10213,7 +10264,8 @@
 "event": "2024-07-01",
 "amends": "S100WQS0",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100Y028",
@@ -10425,7 +10477,8 @@
 "event": "2026-04-15",
 "amends": "S100XZWE",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100XZDM",
@@ -10545,7 +10598,8 @@
 "event": "2025-10-30",
 "amends": "S100WYQH",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZQM",
@@ -11381,7 +11435,8 @@
 "event": "2026-02-19",
 "amends": "S100XMKV",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZJS",
@@ -11429,7 +11484,8 @@
 "event": "2026-04-16",
 "amends": "S100XZNG",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZJJ",
@@ -11595,7 +11651,8 @@
 "event": "2023-12-21",
 "amends": "S100SJWW",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZHJ",
@@ -11620,7 +11677,8 @@
 "event": "2024-12-20",
 "amends": "S100V0BW",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZKI",
@@ -11668,7 +11726,8 @@
 "event": "2026-03-30",
 "amends": "S100XX0H",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZDZ",
@@ -11811,7 +11870,8 @@
 "event": "2025-10-10",
 "amends": "S100WW2G",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZT3",
@@ -12433,7 +12493,8 @@
 "event": "2026-04-14",
 "amends": "S100XLS1",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZHP",
@@ -12504,7 +12565,8 @@
 "event": "2026-03-31",
 "amends": "S100XX2N",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZK6",
@@ -12528,7 +12590,8 @@
 "event": "2026-03-31",
 "amends": "S100XX68",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZKA",
@@ -12552,7 +12615,8 @@
 "event": "2026-03-31",
 "amends": "S100XXCG",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZMH",
@@ -13100,7 +13164,8 @@
 "event": "2026-04-03",
 "amends": "S100XXGX",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZ79",
@@ -13313,7 +13378,8 @@
 "event": "2026-04-07",
 "amends": "S100XY2Y",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZ1V",
@@ -13455,7 +13521,8 @@
 "event": "2026-02-02",
 "amends": "S100XHTM",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYT2",
@@ -13527,7 +13594,8 @@
 "event": "2026-04-08",
 "amends": "S100XYPE",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XY83",
@@ -13645,7 +13713,8 @@
 "event": "2026-04-15",
 "amends": "S100XZ75",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZEK",
@@ -13670,7 +13739,8 @@
 "event": "2026-04-15",
 "amends": "S100XZ77",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZEU",
@@ -14026,7 +14096,8 @@
 "event": "2026-04-01",
 "amends": "S100XXM4",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYBZ",
@@ -14074,7 +14145,8 @@
 "event": "2026-03-24",
 "amends": "S100XT6W",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZ0O",
@@ -14121,7 +14193,8 @@
 "event": "2026-03-31",
 "amends": "S100XXX3",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100XYUT",
@@ -14145,7 +14218,8 @@
 "event": "2026-04-06",
 "amends": "S100XXQ2",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYKR",
@@ -14171,7 +14245,8 @@
 "event": "2026-03-25",
 "amends": "S100XWA1",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XX7P",
@@ -14195,7 +14270,8 @@
 "event": "2026-03-25",
 "amends": "S100XVT7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZ1A",
@@ -14219,7 +14295,8 @@
 "event": "2026-03-31",
 "amends": "S100XXXE",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100XYNB",
@@ -14267,7 +14344,8 @@
 "event": "2026-03-31",
 "amends": "S100XXXL",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100XYW9",
@@ -14291,7 +14369,8 @@
 "event": "2026-04-07",
 "amends": "S100XYR9",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XZ24",
@@ -14384,7 +14463,8 @@
 "event": "2025-12-24",
 "amends": "S100X55R",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYP5",
@@ -14408,7 +14488,8 @@
 "event": "2026-03-26",
 "amends": "S100XVDH",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYDW",
@@ -14503,7 +14584,8 @@
 "event": "2026-04-06",
 "amends": "S100XXPV",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYD1",
@@ -14740,7 +14822,8 @@
 "event": "2026-04-01",
 "amends": "S100XYZ7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYLB",
@@ -14788,7 +14871,8 @@
 "event": "2026-04-06",
 "amends": "S100XYAO",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XY6E",
@@ -14907,7 +14991,8 @@
 "event": "2026-04-07",
 "amends": "S100XXZE",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYF6",
@@ -15121,7 +15206,8 @@
 "event": "2026-04-10",
 "amends": "S100XYF6",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYRM",
@@ -15145,7 +15231,8 @@
 "event": "2026-04-09",
 "amends": "S100XYEY",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYM0",
@@ -15540,7 +15627,8 @@
 "event": "2026-04-06",
 "amends": "S100XX0N",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYFN",
@@ -15684,7 +15772,8 @@
 "event": "2026-03-25",
 "amends": "S100XV91",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYCZ",
@@ -15709,7 +15798,8 @@
 "event": "2026-03-31",
 "amends": "S100XX8Y",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYDU",
@@ -15780,7 +15870,8 @@
 "event": "2026-04-01",
 "amends": "S100XWMZ",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXD4",
@@ -16156,7 +16247,8 @@
 "event": "2026-04-13",
 "amends": "S100XX5V",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XYB9",
@@ -16322,7 +16414,8 @@
 "event": "2026-04-03",
 "amends": "S100XXGX",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXLO",
@@ -16416,7 +16509,8 @@
 "event": "2026-02-13",
 "amends": "S100XXYB",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXUW",
@@ -16488,7 +16582,8 @@
 "event": "2024-04-16",
 "amends": "S100V9LE",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XY4S",
@@ -16629,7 +16724,8 @@
 "event": "2026-03-30",
 "amends": "S100XWTV",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XY6I",
@@ -17049,7 +17145,8 @@
 "event": "2026-02-13",
 "amends": "S100XMN2",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XY7E",
@@ -17074,7 +17171,8 @@
 "event": "2026-04-02",
 "amends": "S100XXY7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XY7I",
@@ -17122,7 +17220,8 @@
 "event": "2026-04-03",
 "amends": "S100XWY8",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XX0X",
@@ -17193,7 +17292,8 @@
 "event": "2026-04-08",
 "amends": "S100XXWT",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXW7",
@@ -17217,7 +17317,8 @@
 "event": "2026-04-01",
 "amends": "S100XXR4",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100XY7W",
@@ -17265,7 +17366,8 @@
 "event": "2026-03-10",
 "amends": "S100XRGE",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XY8E",
@@ -17455,7 +17557,8 @@
 "event": "2025-11-17",
 "amends": "S100XLLX",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXV1",
@@ -17479,7 +17582,8 @@
 "event": "2026-03-31",
 "amends": "S100XWGU",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXNO",
@@ -17576,7 +17680,8 @@
 "event": "2026-03-31",
 "amends": "S100XXJW",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXX1",
@@ -17647,7 +17752,8 @@
 "event": "2025-11-17",
 "amends": "S100XLLX",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXQ7",
@@ -17671,7 +17777,8 @@
 "event": "2026-04-06",
 "amends": "S100XXNR",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXX3",
@@ -17787,7 +17894,8 @@
 "event": "2026-03-31",
 "amends": "S100XWEH",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXXL",
@@ -17857,7 +17965,8 @@
 "event": "2026-03-31",
 "amends": "S100XWH0",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXYR",
@@ -17999,7 +18108,8 @@
 "event": "2026-03-30",
 "amends": "S100XWJH",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXXN",
@@ -18024,7 +18134,8 @@
 "event": "2026-04-06",
 "amends": "S100XXNO",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXLT",
@@ -18329,7 +18440,8 @@
 "event": "2026-04-03",
 "amends": "S100XWXH",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XW5U",
@@ -18666,7 +18778,8 @@
 "event": "2026-04-01",
 "amends": "S100XX9U",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100XXEV",
@@ -18762,7 +18875,8 @@
 "event": "2026-03-31",
 "amends": "S100XWK0",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXQI",
@@ -18810,7 +18924,8 @@
 "event": "2026-03-31",
 "amends": "S100XWQO",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXOA",
@@ -18858,7 +18973,8 @@
 "event": "2026-03-26",
 "amends": "S100XVHA",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXO9",
@@ -19240,7 +19356,8 @@
 "event": "2026-03-11",
 "amends": "S100XQGV",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XJMQ",
@@ -19958,7 +20075,8 @@
 "event": "2025-01-16",
 "amends": "S100V6R7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XX40",
@@ -20978,7 +21096,8 @@
 "event": "2026-01-15",
 "amends": "S100XGMO",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWNQ",
@@ -22193,7 +22312,8 @@
 "event": "2026-03-11",
 "amends": "S100XT4E",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXJV",
@@ -22337,7 +22457,8 @@
 "event": "2026-03-31",
 "amends": "S100XX80",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXFA",
@@ -22361,7 +22482,8 @@
 "event": "2025-12-26",
 "amends": "S100XEE2",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWDH",
@@ -22385,7 +22507,8 @@
 "event": "2026-03-04",
 "amends": "S100XR3O",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXKD",
@@ -23944,7 +24067,8 @@
 "event": "2026-04-01",
 "amends": "S100XWGN",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XX81",
@@ -24015,7 +24139,8 @@
 "event": "2026-04-06",
 "amends": "S100XWNR",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100XWHS",
@@ -24670,7 +24795,8 @@
 "event": "2026-02-18",
 "amends": "S100XWVS",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XX3J",
@@ -25965,7 +26091,8 @@
 "event": "2026-03-05",
 "amends": "S100XWLX",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWVN",
@@ -26877,7 +27004,8 @@
 "event": "2026-03-04",
 "amends": "S100XPUV",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXA8",
@@ -26901,7 +27029,8 @@
 "event": "2026-03-05",
 "amends": "S100XQN8",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWN5",
@@ -27020,7 +27149,8 @@
 "event": "2026-03-13",
 "amends": "S100XS3G",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWF8",
@@ -27090,7 +27220,8 @@
 "event": "2026-03-11",
 "amends": "S100XQYB",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWFI",
@@ -27184,7 +27315,8 @@
 "event": "2026-03-13",
 "amends": "S100XR86",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XXAH",
@@ -27208,7 +27340,8 @@
 "event": "2026-03-16",
 "amends": "S100XSAD",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWFU",
@@ -27563,7 +27696,8 @@
 "event": "2026-03-19",
 "amends": "S100XV97",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWRY",
@@ -27635,7 +27769,8 @@
 "event": "2026-03-23",
 "amends": "S100XVGS",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWX4",
@@ -27659,7 +27794,8 @@
 "event": "2026-03-24",
 "amends": "S100XVGX",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XX56",
@@ -27778,7 +27914,8 @@
 "event": "2026-03-26",
 "amends": "S100XVHA",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWVE",
@@ -27875,7 +28012,8 @@
 "event": "2026-03-23",
 "amends": "S100XVFN",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XX9N",
@@ -28042,7 +28180,8 @@
 "event": "2026-02-27",
 "amends": "S100XP3W",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWPU",
@@ -28091,7 +28230,8 @@
 "event": "2026-03-03",
 "amends": "S100XP5Q",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWSR",
@@ -28236,7 +28376,8 @@
 "event": "2026-03-27",
 "amends": "S100XWN2",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XX04",
@@ -28307,7 +28448,8 @@
 "event": "2025-12-26",
 "amends": "S100XEE2",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XX80",
@@ -28789,7 +28931,8 @@
 "event": "2025-07-10",
 "amends": "S100WCCR",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWM0",
@@ -28813,7 +28956,8 @@
 "event": "2024-11-15",
 "amends": "S100V2T4",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWA8",
@@ -29673,7 +29817,8 @@
 "event": "2026-04-01",
 "amends": "S100XWA8",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWNF",
@@ -29746,7 +29891,8 @@
 "event": "2026-02-02",
 "amends": "S100XFUC",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XVNY",
@@ -29771,7 +29917,8 @@
 "event": "2026-02-16",
 "amends": "S100XKGL",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XVNZ",
@@ -29796,7 +29943,8 @@
 "event": "2026-03-19",
 "amends": "S100XRSF",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWT5",
@@ -29820,7 +29968,8 @@
 "event": "2026-04-01",
 "amends": "S100XWA8",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWT9",
@@ -29844,7 +29993,8 @@
 "event": "2026-04-01",
 "amends": "S100XWBB",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWTE",
@@ -29868,7 +30018,8 @@
 "event": "2026-04-01",
 "amends": "S100XWBG",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWTB",
@@ -29892,7 +30043,8 @@
 "event": "2024-11-15",
 "amends": "S100V2T4",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XO7D",
@@ -30032,7 +30184,8 @@
 "event": "2026-04-01",
 "amends": "S100XW46",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWFJ",
@@ -30178,7 +30331,8 @@
 "event": "2026-03-05",
 "amends": "S100XPHM",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XVYA",
@@ -30225,7 +30379,8 @@
 "event": "2026-03-02",
 "amends": "S100XOW7",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWV6",
@@ -30250,7 +30405,8 @@
 "event": "2026-04-01",
 "amends": "S100XWOR",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": true
 },
 {
 "doc_id": "S100XWNH",
@@ -30297,7 +30453,8 @@
 "event": "2024-11-15",
 "amends": "S100V2T4",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWTV",
@@ -30438,7 +30595,8 @@
 "event": "2026-03-19",
 "amends": "S100XV97",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWM7",
@@ -30531,7 +30689,8 @@
 "event": "2026-02-24",
 "amends": "S100XNYB",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWDJ",
@@ -30627,7 +30786,8 @@
 "event": "2026-03-25",
 "amends": "S100XW0D",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWX0",
@@ -31114,7 +31274,8 @@
 "event": "2026-03-10",
 "amends": "S100XRAL",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWTD",
@@ -31349,7 +31510,8 @@
 "event": "2026-02-18",
 "amends": "S100XWVS",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XWY2",
@@ -31421,7 +31583,8 @@
 "event": "2026-03-17",
 "amends": "S100XSTT",
 "v": 3,
-"check": null
+"check": null,
+"withdraws": false
 },
 {
 "doc_id": "S100XU4D",

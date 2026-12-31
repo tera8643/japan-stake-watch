@@ -1,8 +1,9 @@
 {
- "next": "2026-12-28",
- "days": 737,
+ "next": "2026-04-02",
+ "days": 1007,
  "filings": 0,
  "no_csv_days": 0,
  "rechecked": 32893,
- "pass": 2
+ "pass": 2,
+ "amendments_checked": 2085
 }
